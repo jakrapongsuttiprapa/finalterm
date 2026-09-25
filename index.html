@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <title>ระบบสอบปลายภาค - โรงเรียนธนาคารออมสิน</title>
@@ -16,10 +16,29 @@
     if(p[0]==='imgMobile'&&!v)v=localStorage.getItem('imgLogin');  // ไม่ได้ตั้งรูปมือถือ ใช้รูป login แทน
     if(v&&R.test(v))d.style.setProperty(p[1],"url('"+v+"')");
   });
+  // สั่งโหลดรูปแบนเนอร์ล่วงหน้าแบบความสำคัญสูง — รูปพื้นหลัง CSS ปกติเบราว์เซอร์จะเริ่มโหลดช้ากว่ารูป <img>
+  // เลือกโหลดเฉพาะรูปที่จอนี้จะแสดงจริง มือถือไม่ต้องโหลดแบนเนอร์จอคอม
+  // ใช้ setAttribute ไม่ใช่ l.as=... เพราะ Safari ก่อน 11.1 ไม่รู้จัก property "as" -> preload จะไม่มีผล
+  function pre(u){if(!u||!R.test(u))return;var l=document.createElement('link');l.setAttribute('rel','preload');l.setAttribute('as','image');l.setAttribute('href',u);document.head.appendChild(l);}
+  var mm=function(q){return !!(window.matchMedia&&window.matchMedia(q).matches);};
+  if(mm('(max-width:768px)')){pre(localStorage.getItem('imgMobile')||localStorage.getItem('imgLogin'));}
+  else{pre(localStorage.getItem('imgHero'));if(!window.matchMedia||mm('(min-width:821px)'))pre(localStorage.getItem('imgLogin'));}
+  }catch(e){}
+  // เบราว์เซอร์เก่า (Safari < 14.1 / Chrome < 84) ไม่รองรับ gap ใน flexbox -> เปิดโหมดสำรองที่ใช้ margin แทน
+  try{var f=document.createElement('div');f.style.display='flex';f.style.flexDirection='column';f.style.rowGap='1px';
+    f.appendChild(document.createElement('div'));f.appendChild(document.createElement('div'));
+    document.documentElement.appendChild(f);var okGap=f.scrollHeight===1;f.parentNode.removeChild(f);
+    if(!okGap)document.documentElement.classList.add('no-flexgap');
+  }catch(e){}
+  try{
   }catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800;900&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- เปิดการเชื่อมต่อล่วงหน้า: รูป / API ของ Google Apps Script / SweetAlert — ลดเวลารอครั้งแรกได้หลายร้อยมิลลิวินาที -->
+  <link rel="preconnect" href="https://i.postimg.cc"><link rel="dns-prefetch" href="https://i.postimg.cc">
+  <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800;900&family=Sarabun:wght@700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
   <style>
     /* ═══════════════════════════════════════════════════════════════
@@ -92,12 +111,12 @@
     .nb-btn-ghost:hover{background:rgba(255,255,255,.12);}
     .nb-input{width:100%;font-family:'Prompt',sans-serif;font-weight:600;font-size:14px;padding:10px 14px;border:var(--border);border-radius:var(--radius);background:var(--white);color:var(--black);outline:none;transition:box-shadow .15s;}
     .nb-input:focus{box-shadow:3px 3px 0 var(--main);}
-    .nb-select{width:100%;font-family:'Prompt',sans-serif;font-weight:700;font-size:14px;padding:10px 14px;border:var(--border);border-radius:var(--radius);background:var(--white);color:var(--black);cursor:pointer;outline:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231a1a2e' stroke-width='3'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;}
+    .nb-select{width:100%;font-family:'Prompt',sans-serif;font-weight:700;font-size:14px;padding:10px 14px;border:var(--border);border-radius:var(--radius);background:var(--white);color:var(--black);cursor:pointer;outline:none;-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231a1a2e' stroke-width='3'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;}
     .nb-label{display:block;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;color:var(--black);}
     .tag-strip{height:5px;border-radius:var(--radius-xl) var(--radius-xl) 0 0;border-bottom:var(--border);}
 
     /* ── HEADER ── */
-    #app-header{position:sticky;top:0;z-index:100;background:var(--black);border-bottom:2px solid var(--yellow);padding:11px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    #app-header{position:-webkit-sticky;position:sticky;top:0;z-index:100;background:var(--black);border-bottom:2px solid var(--yellow);padding:11px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
     .header-logo{display:flex;align-items:center;gap:12px;}
     .header-logo img{width:36px;height:36px;border:2px solid var(--yellow);border-radius:50%;background:var(--white);padding:2px;}
     .header-title{color:var(--white);font-weight:800;font-size:15px;line-height:1.25;letter-spacing:-.2px;}
@@ -107,13 +126,13 @@
     #login-view{display:flex;align-items:center;justify-content:center;padding:20px 16px 32px;}
     .login-shell{width:100%;max-width:1140px;animation:fadeIn .3s ease;}
     .login-card-split{display:grid;grid-template-columns:1fr 1.15fr;border:3px solid var(--black);border-radius:var(--radius-xl);box-shadow:8px 8px 0 var(--black);overflow:hidden;background:var(--white);}
-    .login-side{background-color:#241703;background-image:linear-gradient(150deg,rgba(58,38,10,.42) 0%,rgba(30,20,5,.62) 100%),var(--img-login),var(--login-fallback);background-size:cover;background-position:center;color:#fff;padding:44px 38px;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;}
+    .login-side{background-color:#241703;background-image:linear-gradient(150deg,rgba(58,38,10,.42) 0%,rgba(30,20,5,.62) 100%),var(--img-login),var(--login-fallback);background-size:cover;background-position:center;color:#fff;padding:44px 38px;display:flex;flex-direction:column;justify-content:center;grid-gap:16px;gap:16px;position:relative;}
     .login-side-sub,.login-side-title,.login-side-desc{text-shadow:0 2px 10px rgba(0,0,0,.65);}
     .login-side-title{font-weight:900;font-size:30px;line-height:1.2;letter-spacing:-.5px;}
     .login-side-sub{font-weight:700;font-size:13px;color:var(--main);text-transform:uppercase;letter-spacing:.4px;}
     .login-side-desc{font-size:13.5px;color:rgba(255,255,255,.78);line-height:1.75;font-weight:500;max-width:340px;}
     .login-side-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-    .login-side-pill{font-size:11px;font-weight:700;color:#fff;background:rgba(0,10,6,.55);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 12px;backdrop-filter:blur(2px);text-shadow:0 1px 4px rgba(0,0,0,.5);}
+    .login-side-pill{font-size:11px;font-weight:700;color:#fff;background:rgba(0,10,6,.55);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 12px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);text-shadow:0 1px 4px rgba(0,0,0,.5);}
     .login-form-side{padding:40px 40px;display:flex;flex-direction:column;justify-content:center;}
     .login-form-inner{width:100%;max-width:400px;margin:0 auto;}
     .role-toggle{display:flex;gap:6px;background:#f0ede4;border:2px solid var(--black);border-radius:14px;padding:5px;margin-bottom:20px;}
@@ -144,7 +163,7 @@
     #hero-section{position:relative;border:3.5px solid var(--black);border-radius:24px;box-shadow:7px 7px 0 var(--black);overflow:hidden;background:#241703;}
     .hero-img-desktop{width:100%;display:block;height:380px;background-image:var(--img-hero),var(--hero-fallback);background-size:cover;background-position:80% center;}
     .hero-img-mobile{display:none;}
-    .hero-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.05) 30%,transparent 55%);}
+    .hero-overlay{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.05) 30%,transparent 55%);}
     .hero-logo-row{position:absolute;top:16px;left:20px;display:flex;align-items:center;gap:10px;}
     .hero-logo-img{width:42px;height:42px;border:2px solid var(--yellow);border-radius:50%;background:#fff;padding:2px;}
     .hero-school-name{font-weight:700;font-size:13px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7);}
@@ -163,12 +182,12 @@
     /* ── SECTION / LANDING ── */
     .section-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);border:var(--border);border-radius:99px;box-shadow:var(--shadow);font-weight:700;font-size:13px;padding:7px 18px;margin-bottom:20px;letter-spacing:.1px;}
     .section-eyebrow span{font-size:15px;}
-    .class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;}
+    .class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-gap:14px;gap:14px;}
     .class-card{cursor:pointer;border:var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow);overflow:hidden;transition:transform .14s,box-shadow .14s;text-align:left;background:linear-gradient(165deg,#fff 0%,#fbf6ea 100%);position:relative;}
     .class-card:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--black);}
     .class-card:hover .class-icon-wrap{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--black);}
     .class-card:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--black);}
-    .class-card-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:var(--radius-xl);opacity:.11;}
+    .class-card-bg{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;border-radius:var(--radius-xl);opacity:.11;}
     .class-card-bg svg{width:100%;height:100%;}
     .class-card-top{padding:16px 16px 10px;position:relative;z-index:1;}
     .class-icon-wrap{width:50px;height:50px;display:flex;align-items:center;justify-content:center;border:var(--border);border-radius:15px;font-size:25px;margin-bottom:11px;box-shadow:2px 2px 0 var(--black);transition:transform .14s,box-shadow .14s;}
@@ -193,7 +212,7 @@
     .exam-section-header .sep-line{flex:1;height:2px;background:#e0dbd0;border-radius:99px;}
     html.dark .exam-section-header .sep-line{background:#2e2e50;}
     .exam-section-header.other-days{margin-top:8px;padding-top:6px;}
-    .exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;}
+    .exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-gap:18px;gap:18px;}
     .exam-card{border:var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);overflow:hidden;background:var(--white);display:flex;flex-direction:column;transition:transform .14s,box-shadow .14s;}
     .exam-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--black);}
     .exam-card-body{padding:18px 20px;flex:1;}
@@ -229,11 +248,12 @@
     .img-preview{margin-top:8px;border:var(--border);border-radius:12px;overflow:hidden;background:#f5f3ee;}
     .img-preview:empty{display:none;}
     .img-preview img{display:block;width:100%;max-height:170px;object-fit:cover;}
+    .img-dim{font-size:11px;font-weight:700;padding:6px 10px;}
     html.dark .img-preview{background:#1e1e38;}
-    .swal-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 0;text-align:left;}
+    .swal-edit-grid{display:grid;grid-template-columns:1fr 1fr;grid-gap:12px;gap:12px;padding:4px 0;text-align:left;}
     @media(max-width:600px){.swal-edit-grid{grid-template-columns:1fr!important;}}
     /* ── EXAM TABLE VIEW ── */
-    .table-scroll{overflow-x:auto;animation:fadeIn .3s ease;grid-column:1/-1;}
+    .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;animation:fadeIn .3s ease;grid-column:1/-1;}
     .exam-table{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;background:var(--white);border:3px solid var(--black);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--black);font-size:13px;}
     .exam-table th{background:var(--black);color:#fff;padding:10px 12px;text-align:left;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;}
     .exam-table td{padding:10px 12px;border-top:2px solid #eee;font-weight:600;vertical-align:middle;}
@@ -428,17 +448,17 @@
     html.neon .stat-nb-card{box-shadow:0 0 10px rgba(0,229,255,.15)!important;}
 
     /* ── PROJECTOR MODE ── */
-    #projector-overlay{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 30%,#3A2410 0%,#140C04 70%);display:flex;align-items:center;justify-content:center;animation:fadeIn .25s ease;}
+    #projector-overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:radial-gradient(circle at 50% 30%,#3A2410 0%,#140C04 70%);display:flex;align-items:center;justify-content:center;animation:fadeIn .25s ease;}
     #projector-overlay.prj-live{background:radial-gradient(circle at 50% 30%,#7C3D0C 0%,#2A1505 70%);}
     .prj-inner{text-align:center;color:#fff;padding:24px;max-width:90vw;}
-    .prj-class{font-size:clamp(20px,3vw,32px);font-weight:800;letter-spacing:1px;opacity:.85;margin-bottom:8px;text-transform:uppercase;}
-    .prj-subject{font-size:clamp(28px,5vw,52px);font-weight:900;margin-bottom:28px;line-height:1.15;}
-    .prj-pw-label{font-size:clamp(14px,1.6vw,18px);font-weight:700;text-transform:uppercase;letter-spacing:3px;opacity:.7;margin-bottom:10px;}
-    .prj-pw{font-family:'Sarabun',monospace;font-weight:900;font-size:clamp(64px,14vw,160px);letter-spacing:.06em;line-height:1;color:#ffd166;text-shadow:0 0 40px rgba(255,209,102,.55);margin-bottom:24px;word-break:break-all;}
+    .prj-class{font-size:26px;font-size:clamp(20px,3vw,32px);font-weight:800;letter-spacing:1px;opacity:.85;margin-bottom:8px;text-transform:uppercase;}
+    .prj-subject{font-size:40px;font-size:clamp(28px,5vw,52px);font-weight:900;margin-bottom:28px;line-height:1.15;}
+    .prj-pw-label{font-size:16px;font-size:clamp(14px,1.6vw,18px);font-weight:700;text-transform:uppercase;letter-spacing:3px;opacity:.7;margin-bottom:10px;}
+    .prj-pw{font-family:'Sarabun',monospace;font-weight:900;font-size:112px;font-size:clamp(64px,14vw,160px);letter-spacing:.06em;line-height:1;color:#ffd166;text-shadow:0 0 40px rgba(255,209,102,.55);margin-bottom:24px;word-break:break-all;}
     #projector-overlay.prj-live .prj-pw{color:#FFE8C2;text-shadow:0 0 40px rgba(255,200,120,.55);}
-    .prj-cd{font-size:clamp(22px,3.4vw,40px);font-weight:800;font-variant-numeric:tabular-nums;opacity:.92;margin-bottom:14px;}
-    .prj-att{font-size:clamp(15px,1.8vw,20px);font-weight:700;opacity:.8;}
-    #prj-exit-btn{position:absolute;top:22px;right:26px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-family:'Prompt',sans-serif;font-weight:700;font-size:13px;padding:9px 16px;border-radius:99px;cursor:pointer;backdrop-filter:blur(6px);}
+    .prj-cd{font-size:31px;font-size:clamp(22px,3.4vw,40px);font-weight:800;font-variant-numeric:tabular-nums;opacity:.92;margin-bottom:14px;}
+    .prj-att{font-size:18px;font-size:clamp(15px,1.8vw,20px);font-weight:700;opacity:.8;}
+    #prj-exit-btn{position:absolute;top:22px;right:26px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.4);color:#fff;font-family:'Prompt',sans-serif;font-weight:700;font-size:13px;padding:9px 16px;border-radius:99px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
     #prj-exit-btn:hover{background:rgba(255,255,255,.22);}
     @media(max-width:640px){#prj-exit-btn{font-size:11px;padding:7px 12px;top:14px;right:14px;}}
 
@@ -466,9 +486,9 @@
     .admin-card-footer{padding:12px 18px;border-top:var(--border);display:flex;gap:6px;flex-wrap:wrap;}
     .pw-box{background:#f5f3ee;border:1.5px solid #dbd8d0;border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;margin:10px 0;gap:8px;}
     .pw-value{font-family:'Sarabun',monospace;font-weight:800;font-size:18px;color:var(--main-dark);letter-spacing:2px;}
-    #admin-stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+    #admin-stats-bar{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:12px;gap:12px;margin-bottom:20px;}
     .stat-nb-card{border:2px solid #1a1a2e;border-radius:var(--radius-lg);box-shadow:3px 3px 0 #1a1a2e;padding:14px 12px;text-align:center;}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}.form-full{grid-column:1/-1;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;grid-gap:14px;gap:14px;}.form-full{grid-column:1/-1;}
     .filter-bar{background:var(--white);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:20px;}
     .filter-bar>*{flex:1;min-width:150px;}.filter-bar .clear-btn{flex:0 0 auto;}
 
@@ -479,7 +499,7 @@
     .nec-subject{font-size:22px;font-weight:900;line-height:1.2;margin-bottom:6px;letter-spacing:-.3px;text-shadow:0 2px 8px rgba(0,0,0,.5);}
     .nec-meta{font-size:13.5px;font-weight:800;color:#fff;margin-bottom:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;text-shadow:0 1px 6px rgba(0,0,0,.6);}
     .nec-count-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;}
-    .nec-count-box{background:rgba(0,0,0,.32);border:2px solid var(--yellow);border-radius:14px;padding:10px 18px;backdrop-filter:blur(6px);}
+    .nec-count-box{background:rgba(0,0,0,.32);border:2px solid var(--yellow);border-radius:14px;padding:10px 18px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
     .nec-count-label{font-size:10.5px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;text-shadow:0 1px 4px rgba(0,0,0,.6);}
     .nec-count-time{font-family:'Sarabun',monospace;font-weight:900;font-size:30px;color:var(--yellow);letter-spacing:2px;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.4);}
     .nec-enter-btn{background:var(--main)!important;color:var(--black)!important;border:2px solid var(--black)!important;box-shadow:3px 3px 0 rgba(0,0,0,.4)!important;font-size:14px;padding:12px 22px;}
@@ -529,7 +549,7 @@
     .skeleton{background:linear-gradient(90deg,#f0ede4 25%,#e4e1d8 50%,#f0ede4 75%);background-size:800px 100%;animation:shimmer 1.5s infinite;border-radius:8px;}
 
     /* ── FOOTER ── */
-    .landing-footer{background:rgba(30,22,10,.88);border-top:3px solid var(--yellow);margin-top:16px;backdrop-filter:blur(8px);}
+    .landing-footer{background:rgba(30,22,10,.88);border-top:3px solid var(--yellow);margin-top:16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
     .landing-footer-inner{max-width:1140px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
     .footer-title{font-weight:900;font-size:13px;color:var(--yellow);}.footer-sep{color:rgba(255,255,255,.3);font-size:13px;}.footer-school{font-weight:600;font-size:12px;color:rgba(255,255,255,.7);}
     .footer-pills{display:flex;gap:8px;flex-wrap:wrap;}.footer-pill{font-size:11px;font-weight:700;color:rgba(255,255,255,.8);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:4px 11px;}
@@ -560,7 +580,7 @@
     /* ── HERO MOBILE ── */
     .hero-text-mobile{display:none;}
     .htm-period-badge{position:absolute;top:12px;right:12px;z-index:2;background:var(--yellow);border:2px solid var(--black);border-radius:99px;box-shadow:3px 3px 0 var(--black);font-weight:900;font-size:12px;color:var(--black);padding:6px 14px;}
-    .htm-clock-box{position:absolute;bottom:12px;left:12px;z-index:2;display:flex;flex-direction:column;gap:2px;background:rgba(10,15,30,.55);border:2px solid var(--yellow);border-radius:12px;box-shadow:3px 3px 0 rgba(0,0,0,.45);padding:8px 14px;backdrop-filter:blur(6px);}
+    .htm-clock-box{position:absolute;bottom:12px;left:12px;z-index:2;display:flex;flex-direction:column;gap:2px;background:rgba(10,15,30,.55);border:2px solid var(--yellow);border-radius:12px;box-shadow:3px 3px 0 rgba(0,0,0,.45);padding:8px 14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
     .htm-clock-time{display:flex;align-items:center;gap:6px;font-family:'Sarabun',monospace;font-weight:800;font-size:18px;color:var(--yellow);letter-spacing:2px;line-height:1;}
     .htm-clock-dot{width:7px;height:7px;border-radius:50%;background:var(--main);box-shadow:0 0 6px var(--main);animation:pulse-dot 1.2s infinite;flex-shrink:0;}
     .htm-clock-date{font-weight:700;font-size:10px;color:rgba(255,255,255,.9);letter-spacing:.3px;}
@@ -582,12 +602,86 @@
     }
     @media(max-width:400px){.class-grid{grid-template-columns:repeat(2,1fr);}}
     @media(max-width:600px){.form-grid{grid-template-columns:1fr;}.landing-footer-inner{flex-direction:column;align-items:flex-start;}.footer-pills{gap:6px;}.footer-pill{font-size:10px;padding:3px 9px;}}
+
+    /* ═══════════ ความเข้ากันได้: iPad (iOS 12+) / Chromebook รุ่นเก่า ═══════════ */
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+    /* แตะแล้วตอบสนองทันที (ตัดดีเลย์ 300ms ของ iOS เก่า) และไม่ซูมเมื่อแตะสองครั้ง */
+    button,a,label,select,input,textarea,.class-card,.nb-btn,.sidebar-btn,.role-btn{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0);}
+    /* iOS ซูมหน้าจอเองเมื่อแตะช่องกรอกที่ตัวอักษรเล็กกว่า 16px — ใช้กับ iPad/iPhone เท่านั้น */
+    @supports (-webkit-touch-callout:none){.nb-input,.nb-select,textarea.nb-input,.swal2-input,.swf-input{font-size:16px!important;}}
+    /* คีย์บอร์ด Chromebook: เห็นชัดว่ากำลังโฟกัสปุ่มไหน */
+    .nb-btn:focus-visible,.sidebar-btn:focus-visible,.role-btn:focus-visible,.class-card:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;}
+    .nb-input:focus-visible,.nb-select:focus-visible{outline:2px solid var(--main);outline-offset:1px;}
+    /* ผู้ใช้ที่ตั้งค่า "ลดการเคลื่อนไหว" */
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;}}
+    /* aspect-ratio ต้องการ Safari 15 — iPad รุ่นเก่าคำนวณความสูงเอง (16:10) */
+    @media(max-width:768px){@supports not (aspect-ratio:1/1){.hero-text-mobile{height:calc((100vw - 20px) * .625);}}}
+    /* flex gap ต้องการ Safari 14.1 / Chrome 84 — เบราว์เซอร์เก่าใช้ margin แทน (สคริปต์ใน head ตรวจให้) */
+    html.no-flexgap .nb-btn>*+*{margin-left:6px;}
+    html.no-flexgap :-webkit-any(.header-logo,.hero-logo-row,.hero-badge-corner,.hcd-time-row,.htm-clock-time,.clock-box,.exam-card-footer,.admin-card-footer,.pw-box,.pr-pw-box,.today-alert-box,.quick-access-card,.section-eyebrow,.exam-info-row,.exam-section-header,.nec-meta,.nec-eyebrow,.nec-count-wrap,.tl-day-head,.tl-row-foot,.sidebar-btn,.pr-title,.role-toggle,.mobile-tab-bar,.filter-bar,.sf-brand,.sf-credit)>*+*{margin-left:8px;}
+    html.no-flexgap .header-logo>*+*,html.no-flexgap .hero-logo-row>*+*,html.no-flexgap .exam-card-footer>*+*,html.no-flexgap .admin-card-footer>*+*,html.no-flexgap .pw-box>*+*,html.no-flexgap .pr-pw-box>*+*,html.no-flexgap .today-alert-box>*+*,html.no-flexgap .quick-access-card>*+*,html.no-flexgap .section-eyebrow>*+*,html.no-flexgap .exam-info-row>*+*,html.no-flexgap .exam-section-header>*+*,html.no-flexgap .nec-count-wrap>*+*,html.no-flexgap .tl-row-foot>*+*,html.no-flexgap .sidebar-btn>*+*,html.no-flexgap .role-toggle>*+*,html.no-flexgap .mobile-tab-bar>*+*,html.no-flexgap .filter-bar>*+*,html.no-flexgap .sf-brand>*+*,html.no-flexgap .sf-credit>*+*,html.no-flexgap .clock-box>*+*{margin-left:8px;}
+    html.no-flexgap .login-side-pills>*,html.no-flexgap .footer-pills>*,html.no-flexgap .pr-controls>*,html.no-flexgap .sf-top>*{margin:0 8px 8px 0;}
+    html.no-flexgap .login-side>*+*,html.no-flexgap .schedule-header-inner>*+*,html.no-flexgap .proctor-header-inner>*+*,html.no-flexgap .sidebar-nav>*+*{margin-top:8px;}
+    html.no-flexgap .role-btn>*+*,html.no-flexgap .htm-clock-box>*+*{margin-top:3px;}
+    html.no-flexgap [style*="display:flex"]:not([style*="column"])>*+*{margin-left:8px;}
+    html.no-flexgap [style*="display:flex"][style*="flex-wrap:wrap"]>*{margin:0 8px 8px 0;}
+    html.no-flexgap [style*="flex-direction:column"]>*+*{margin-top:6px;}
+
+    /* ═══════════ FOOTER — created by T.OAT ═══════════ */
+    :root{--footer-bg:#16213e;--footer-bg2:#0b1226;}
+    html.pixar{--footer-bg:#1d2d52;--footer-bg2:#111b33;}
+    html.gsb{--footer-bg:#6d0a42;--footer-bg2:#3f0526;}
+    html.caramel{--footer-bg:#3E2A12;--footer-bg2:#231605;}
+    html.neon{--footer-bg:#0b1122;--footer-bg2:#05060d;}
+    .site-footer{margin-top:30px;background:#16213e;background:linear-gradient(180deg,var(--footer-bg) 0%,var(--footer-bg2) 100%);color:#fff;border-top:3px solid var(--yellow);padding:24px 20px 18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));position:relative;overflow:hidden;}
+    .site-footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,216,107,.7),transparent);}
+    .site-footer::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,207,0,.10),transparent 70%);pointer-events:none;}
+    .sf-top{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;position:relative;z-index:1;}
+    .sf-brand{display:flex;align-items:center;gap:12px;}
+    .sf-logo{width:38px;height:38px;border-radius:50%;background:#fff;padding:2px;border:2px solid var(--yellow);-ms-flex-negative:0;flex-shrink:0;box-shadow:0 0 0 4px rgba(255,207,0,.12);}
+    .sf-title{font-weight:900;font-size:14px;color:var(--yellow);line-height:1.25;}
+    .sf-school{font-weight:600;font-size:12px;color:rgba(255,255,255,.72);}
+    .site-footer .footer-pills{display:flex;gap:8px;flex-wrap:wrap;}
+    .site-footer .footer-pill{font-size:11px;font-weight:700;color:rgba(255,255,255,.82);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:4px 11px;}
+    .sf-credit{max-width:1140px;margin:20px auto 8px;display:flex;align-items:center;gap:14px;position:relative;z-index:1;}
+    .sf-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.30),transparent);}
+    .sf-sign{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.72);letter-spacing:.8px;white-space:nowrap;}
+    .sf-name{font-weight:900;font-size:16px;letter-spacing:1.6px;color:#FFD86B;margin-left:3px;}
+    @supports (-webkit-background-clip:text) or (background-clip:text){
+      .sf-name{background:linear-gradient(100deg,#FFF1C7 0%,#FFD86B 25%,#BE8324 50%,#FFD86B 75%,#FFF1C7 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-animation:sf-shine 5s linear infinite;animation:sf-shine 5s linear infinite;}
+    }
+    @-webkit-keyframes sf-shine{0%{background-position:110% 0}100%{background-position:-110% 0}}
+    @keyframes sf-shine{0%{background-position:110% 0}100%{background-position:-110% 0}}
+    .sf-copy{text-align:center;font-size:11px;font-weight:600;color:rgba(255,255,255,.45);letter-spacing:.4px;position:relative;z-index:1;}
+    .sb-credit{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.45);text-align:center;letter-spacing:.6px;margin-bottom:8px;}
+    .sb-credit b{color:var(--yellow);letter-spacing:1px;}
+    @media(max-width:600px){.sf-top{flex-direction:column;align-items:flex-start;}.sf-credit{margin-top:16px;}}
+    @media print{.site-footer,#net-banner{display:none!important;}}
+
+    /* ═══════════ แถบออฟไลน์ + ตัวสำรอง SweetAlert ═══════════ */
+    #net-banner{display:none;position:fixed;left:50%;top:10px;top:calc(10px + env(safe-area-inset-top,0px));-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:10002;background:#8A3116;color:#fff;font-weight:800;font-size:13px;padding:9px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.28);max-width:92vw;text-align:center;}
+    .swf-ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000;background:rgba(10,12,20,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;-webkit-overflow-scrolling:touch;}
+    .swf-box{position:relative;background:var(--white);color:var(--black);border:var(--border);border-radius:18px;box-shadow:var(--shadow-lg);width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:24px 22px 20px;text-align:center;font-family:'Prompt','Sarabun',sans-serif;}
+    .swf-icon{font-size:40px;margin-bottom:8px;}
+    .swf-title{font-weight:900;font-size:19px;margin-bottom:10px;line-height:1.35;}
+    .swf-text{font-size:14px;font-weight:600;color:#555;line-height:1.6;}
+    .swf-html{text-align:center;}
+    .swf-input{margin-top:14px;}
+    .swf-err{display:none;margin-top:10px;font-size:13px;font-weight:700;color:var(--red);}
+    .swf-btns{margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+    .swf-x{position:absolute;top:10px;right:12px;border:none;background:transparent;font-size:20px;cursor:pointer;color:#888;}
+    .swf-spin{width:34px;height:34px;border:4px solid rgba(0,0,0,.12);border-top-color:var(--main);border-radius:50%;-webkit-animation:swf-rot .8s linear infinite;animation:swf-rot .8s linear infinite;}
+    @-webkit-keyframes swf-rot{to{-webkit-transform:rotate(360deg);}}
+    @keyframes swf-rot{to{transform:rotate(360deg);}}
+    .swf-toast{position:fixed;top:14px;right:14px;z-index:10003;background:var(--black);color:#fff;font-weight:700;font-size:13px;padding:10px 16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:80vw;}
+    html.dark .swf-box{background:#16162e;color:#e0ddf4;}
   </style>
 </head>
 <body class="bg-pattern" onload="initApp()">
+<div id="net-banner" role="status" aria-live="polite"></div>
 <header id="app-header">
   <div class="header-logo">
-    <img src="https://i.postimg.cc/ydtX6mMS/logo.png" alt="Logo">
+    <img src="https://i.postimg.cc/ydtX6mMS/logo.png" alt="Logo" width="36" height="36" decoding="async" fetchpriority="high">
     <div><div class="header-title" data-i18n="appTitle">ระบบสอบปลายภาค</div><div class="header-subtitle" data-i18n="schoolName">โรงเรียนธนาคารออมสิน</div></div>
   </div>
   <div style="display:flex;align-items:center;gap:8px;">
@@ -607,7 +701,7 @@
   <section id="hero-section">
     <div class="hero-img-desktop" role="img" aria-label="แบนเนอร์สอบปลายภาค"></div>
     <div class="hero-overlay"></div>
-    <div class="hero-logo-row"><img src="https://i.postimg.cc/ydtX6mMS/logo.png" class="hero-logo-img" alt="logo"><span class="hero-school-name">โรงเรียนธนาคารออมสิน</span></div>
+    <div class="hero-logo-row"><img src="https://i.postimg.cc/ydtX6mMS/logo.png" class="hero-logo-img" alt="logo" width="42" height="42" decoding="async"><span class="hero-school-name">โรงเรียนธนาคารออมสิน</span></div>
     <div class="hero-badge-corner"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>FINAL EXAM</div>
     <div class="hero-clock-desktop">
       <div class="hcd-time-row"><span class="hcd-dot"></span><svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="hero-clock-desktop">00:00:00</span></div>
@@ -703,12 +797,6 @@
     </div>
     <div id="class-cards-grid" class="class-grid"></div>
   </div>
-  <footer class="landing-footer">
-    <div class="landing-footer-inner">
-      <div style="display:flex;align-items:center;gap:10px;"><span class="footer-title">Final Exam Portal</span><span class="footer-sep">|</span><span class="footer-school" data-i18n="schoolName">โรงเรียนธนาคารออมสิน</span></div>
-      <div class="footer-pills"><span class="footer-pill" data-i18n="pillSafe">🛡️ ปลอดภัย</span><span class="footer-pill" data-i18n="pillReliable">✅ เชื่อถือได้</span><span class="footer-pill" data-i18n="fpEasy">👍 ใช้งานง่าย</span><span class="footer-pill" data-i18n="fpStudents">🎓 พัฒนาสำหรับนักเรียน</span></div>
-    </div>
-  </footer>
 </div>
 
 <!-- SCHEDULE VIEW -->
@@ -815,7 +903,7 @@
 <div id="admin-view" style="display:none;flex-direction:row;min-height:100vh;">
   <aside class="admin-sidebar">
     <div class="admin-sidebar-head">
-      <div class="logo-row"><img src="https://i.postimg.cc/ydtX6mMS/logo.png" alt="Logo"><div><div class="admin-title">Admin Panel</div><div class="admin-sub" data-i18n="admSub">จัดการข้อสอบปลายภาค</div></div></div>
+      <div class="logo-row"><img src="https://i.postimg.cc/ydtX6mMS/logo.png" alt="Logo" width="36" height="36" loading="lazy" decoding="async"><div><div class="admin-title">Admin Panel</div><div class="admin-sub" data-i18n="admSub">จัดการข้อสอบปลายภาค</div></div></div>
     </div>
     <nav class="sidebar-nav">
       <button onclick="switchAdminTab('list')" id="btn-tab-list" class="sidebar-btn active"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg><span data-i18n="admList">รายการข้อสอบทั้งหมด</span></button>
@@ -823,7 +911,7 @@
       <button onclick="switchAdminTab('announce')" id="btn-tab-announce" class="sidebar-btn"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 0 1-5.8-1.6"/></svg><span data-i18n="admAnnounce">ประกาศ</span></button>
       <button onclick="switchAdminTab('settings')" id="btn-tab-settings" class="sidebar-btn"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span data-i18n="admSettings">ตั้งค่าระบบ</span></button>
     </nav>
-    <div class="sidebar-footer"><button onclick="logoutAdmin()" class="sidebar-btn" style="color:#f87171;"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg><span data-i18n="logout">ออกจากระบบ</span></button></div>
+    <div class="sidebar-footer"><div class="sb-credit">created by <b>T.OAT</b></div><button onclick="logoutAdmin()" class="sidebar-btn" style="color:#f87171;"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg><span data-i18n="logout">ออกจากระบบ</span></button></div>
   </aside>
   <div class="admin-content-wrap">
     <div class="mobile-tab-bar">
@@ -893,7 +981,7 @@
               <input type="checkbox" id="announce-select-all" onchange="toggleAnnounceSelectAll(this.checked)"> <span data-i18n="announceSelectAll">เลือกทุกห้อง</span>
             </label>
           </div>
-          <div id="announce-class-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-bottom:18px;"></div>
+          <div id="announce-class-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));grid-gap:8px;gap:8px;margin-bottom:18px;"></div>
           <button onclick="submitAnnouncement()" class="nb-btn nb-btn-main" style="width:100%;font-size:15px;padding:14px;"><span data-i18n="btnPostAnnounce">📢 โพสต์ประกาศ</span></button>
         </div>
         <div class="nb-card" style="padding:28px;margin-top:20px;">
@@ -953,6 +1041,25 @@
     </div>
   </div>
 </div>
+<!-- FOOTER (แสดงทุกหน้า) -->
+<footer id="site-footer" class="site-footer">
+  <div class="sf-top">
+    <div class="sf-brand">
+      <img src="https://i.postimg.cc/ydtX6mMS/logo.png" alt="" width="38" height="38" loading="lazy" decoding="async" class="sf-logo">
+      <div>
+        <div class="sf-title" data-i18n="appTitle">ระบบสอบปลายภาค</div>
+        <div class="sf-school" data-i18n="schoolName">โรงเรียนธนาคารออมสิน</div>
+      </div>
+    </div>
+    <div class="footer-pills"><span class="footer-pill" data-i18n="pillSafe">🛡️ ปลอดภัย</span><span class="footer-pill" data-i18n="pillReliable">✅ เชื่อถือได้</span><span class="footer-pill" data-i18n="fpEasy">👍 ใช้งานง่าย</span><span class="footer-pill" data-i18n="fpStudents">🎓 พัฒนาสำหรับนักเรียน</span></div>
+  </div>
+  <div class="sf-credit">
+    <span class="sf-line"></span>
+    <span class="sf-sign">created by <b class="sf-name">T.OAT</b></span>
+    <span class="sf-line"></span>
+  </div>
+  <div class="sf-copy">© <span id="sf-year"></span> · Final Exam Portal</div>
+</footer>
 <script>
 /* ═══════════════════════════════════════════════════════════════
    🔗 วาง URL ของ Web App (Apps Script) "ระบบปลายภาค" ตรงนี้
@@ -962,7 +1069,49 @@
    ⚠️ ห้ามใช้ URL ของระบบปลายภาค ไม่งั้นข้อมูลจะไปปนกัน
    ═══════════════════════════════════════════════════════════════ */
 const API_URL='https://script.google.com/macros/s/AKfycbzi5zipyRAP4sfW9JPghV6tvH2C89jYbAa6owcZGyqdQj6tu3LeoMCuivtgcJ6LL72Obw/exec';
-async function callAPI(action,payload={}){const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...payload})});if(!res.ok)throw new Error('เครือข่ายผิดพลาด (HTTP '+res.status+')');return res.json();}
+// ── เรียก API แบบทนทาน ─────────────────────────────────────────────────
+// 1) มี timeout: เดิมถ้า Apps Script ค้าง หน้าจอ "กำลังโหลด..." จะหมุนค้างตลอดไป
+// 2) ลองใหม่อัตโนมัติ 2 ครั้ง (เฉพาะคำสั่งที่อ่านข้อมูล/ทำซ้ำได้ปลอดภัย)
+//    คำสั่งที่ทำซ้ำแล้วเกิดผลซ้ำ เช่น เพิ่มวิชา ลบวิชา โพสต์ประกาศ จะไม่ลองใหม่เด็ดขาด
+// 3) Apps Script ตอบกลับเป็นหน้า HTML แทน JSON เมื่อโควตาเต็ม -> แปลเป็นข้อความที่อ่านเข้าใจ
+// 4) ไม่ใช้ object spread (...) เพื่อให้ iPad iOS 10.3+ และ Chromebook รุ่นเก่ารันได้
+const RETRY_SAFE_ACTIONS={getScheduleForClass:1,getStudentsForClass:1,getBroadcast:1,getAnnouncementsForClass:1,
+  getSettings:1,getClassSummary:1,getAdminExams:1,getProctorExams:1,getAttendance:1,getAuditLog:1,
+  getAllAnnouncements:1,getClassSessions:1,verifyAdmin:1,verifyStudentLogin:1,verifyAndGetExamLink:1};
+function apiFetchOnce(action,payload,timeoutMs){
+  return new Promise(function(resolve,reject){
+    let done=false,ctrl=null;
+    try{if(typeof AbortController!=='undefined')ctrl=new AbortController();}catch(e){}
+    const timer=setTimeout(function(){
+      if(done)return;done=true;try{if(ctrl)ctrl.abort();}catch(e){}
+      reject(new Error(t('errTimeout')));
+    },timeoutMs);
+    const opts={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action},payload||{}))};
+    if(ctrl)opts.signal=ctrl.signal;
+    fetch(API_URL,opts).then(function(res){
+      if(!res.ok)throw new Error(t('errHttp')+' (HTTP '+res.status+')');
+      return res.text();
+    }).then(function(txt){
+      let data;
+      try{data=JSON.parse(txt);}catch(e){throw new Error(t('errBusy'));}
+      if(done)return;done=true;clearTimeout(timer);resolve(data);
+    }).catch(function(err){
+      if(done)return;done=true;clearTimeout(timer);
+      reject((err&&err.name==='TypeError')?new Error(t('errNetwork')):err);
+    });
+  });
+}
+async function callAPI(action,payload){
+  if(String(API_URL).indexOf('PASTE_')===0)throw new Error(t('errNoApi'));
+  const safe=!!RETRY_SAFE_ACTIONS[action];
+  const tries=safe?3:1, timeoutMs=safe?25000:45000;
+  let lastErr=null;
+  for(let i=0;i<tries;i++){
+    try{return await apiFetchOnce(action,payload,timeoutMs);}
+    catch(e){lastErr=e;if(i<tries-1)await new Promise(function(r){setTimeout(r,900*Math.pow(2,i));});}
+  }
+  throw lastErr;
+}
 
 const planPatterns={
 sci:`<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M30 10 Q50 30 30 50 Q10 70 30 90 Q50 110 30 130" stroke-width="2.5"/><path d="M50 10 Q30 30 50 50 Q70 70 50 90 Q30 110 50 130" stroke-width="2.5"/><line x1="30" y1="30" x2="50" y2="30"/><line x1="30" y1="50" x2="50" y2="50"/><line x1="30" y1="70" x2="50" y2="70"/><line x1="30" y1="90" x2="50" y2="90"/><circle cx="115" cy="60" r="8"/><ellipse cx="115" cy="60" rx="30" ry="10"/><ellipse cx="115" cy="60" rx="30" ry="10" transform="rotate(60 115 60)"/><ellipse cx="115" cy="60" rx="30" ry="10" transform="rotate(120 115 60)"/><text x="85" y="130" font-size="18" font-weight="bold" fill="#1d4ed8" stroke="none">∑</text><text x="110" y="148" font-size="14" font-weight="bold" fill="#1d4ed8" stroke="none">π</text></svg>`,
@@ -999,7 +1148,8 @@ const STRIP_COLORS=['#FFE135','#BE8324','#4169E1','#FF6B35','#7B5EA7','#8A5A12',
 /* ── i18n ── */
 let uiLang=(typeof localStorage!=='undefined'&&localStorage.getItem('uiLang'))||'th';
 const I18N={
-th:{appTitle:'ระบบสอบปลายภาค',schoolName:'โรงเรียนธนาคารออมสิน',logout:'ออกจากระบบ',
+th:{errTimeout:'เซิร์ฟเวอร์ตอบช้าเกินไป กรุณาลองใหม่อีกครั้ง',errHttp:'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ',errBusy:'ระบบมีผู้ใช้งานพร้อมกันจำนวนมาก กรุณารอสักครู่แล้วลองใหม่',errNetwork:'ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้ กรุณาตรวจสอบ Wi-Fi แล้วลองใหม่',errNoApi:'ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html',netOffline:'📡 ไม่มีการเชื่อมต่ออินเทอร์เน็ต — ระบบจะทำงานต่อเองเมื่อเน็ตกลับมา',netBack:'กลับมาออนไลน์แล้ว ✅',netUsingCache:'เน็ตไม่เสถียร — กำลังแสดงตารางสอบที่บันทึกไว้ล่าสุด',copyManual:'กดค้างที่รหัสเพื่อคัดลอก',imgDimOk:'✓ ขนาดรูป {w} x {h} px',imgDimBig:'⚠ รูปใหญ่ {w} x {h} px เกินจำเป็น (แนะนำกว้าง {r} px) ย่อรูปก่อนจะโหลดเร็วขึ้นมาก',imgDimSmall:'⚠ รูปเล็ก {w} x {h} px อาจแตกบนจอใหญ่ (แนะนำกว้าง {r} px)',
+appTitle:'ระบบสอบปลายภาค',schoolName:'โรงเรียนธนาคารออมสิน',logout:'ออกจากระบบ',
 welcome:'ยินดีต้อนรับ',sideTitle:'ระบบสอบปลายภาค<br>โรงเรียนธนาคารออมสิน',sideDesc:'เข้าสู่ระบบเพื่อดูตารางสอบปลายภาคของคุณ ตั้งแจ้งเตือนก่อนสอบ และเข้าห้องสอบได้ทันทีเมื่อถึงเวลา',
 pillSafe:'🛡️ ปลอดภัย',pillReliable:'✅ เชื่อถือได้',pillFor:'🎓 สำหรับนักเรียนและคุณครู',fpEasy:'👍 ใช้งานง่าย',fpStudents:'🎓 พัฒนาสำหรับนักเรียน',
 roleStudent:'นักเรียน',roleTeacher:'คุณครู',roleProctor:'ผู้คุมสอบ',
@@ -1057,7 +1207,8 @@ announceListEyebrow:'ประกาศที่มีอยู่',announceEmpt
 studentAnnounceTitle:'📢 ประกาศ',studentAnnounceEmpty:'ยังไม่มีประกาศสำหรับห้องนี้',
 actAnnounce:'📢 โพสต์ประกาศ',actDeleteAnnounce:'🗑️ ลบประกาศ',actMakeup:'🔓 ให้สอบย้อนหลัง',
 btnMakeup:'🔓 สอบย้อนหลัง',makeupPwModalTitle:'🔓 สอบย้อนหลัง — ให้คุณครูพิมพ์รหัส',makeupPwPh:'รหัสจากคุณครู (สำหรับสอบย้อนหลัง)'},
-en:{appTitle:'Final Exam System',schoolName:'Thanakhan Oomsin School',logout:'Log out',
+en:{errTimeout:'The server took too long to respond — please try again',errHttp:'Could not reach the server',errBusy:'The system is busy with many users right now — please wait a moment and try again',errNetwork:'No internet connection — please check your Wi-Fi and try again',errNoApi:'API_URL has not been set in index.html',netOffline:'📡 You are offline — the page will resume automatically when the connection returns',netBack:'Back online ✅',netUsingCache:'Unstable connection — showing the last saved schedule',copyManual:'Press and hold the code to copy it',imgDimOk:'✓ Image size {w} x {h} px',imgDimBig:'⚠ Image is {w} x {h} px — larger than needed (recommended {r} px wide). Resize it to load much faster',imgDimSmall:'⚠ Image is only {w} x {h} px and may look blurry on large screens (recommended {r} px wide)',
+appTitle:'Final Exam System',schoolName:'Thanakhan Oomsin School',logout:'Log out',
 welcome:'WELCOME',sideTitle:'Final Exam System<br>Thanakhan Oomsin School',sideDesc:'Log in to view your final exam schedule, set reminders before each exam, and enter the exam room right on time.',
 pillSafe:'🛡️ Secure',pillReliable:'✅ Reliable',pillFor:'🎓 For students & teachers',fpEasy:'👍 Easy to use',fpStudents:'🎓 Built for students',
 roleStudent:'Student',roleTeacher:'Teacher',roleProctor:'Proctor',
@@ -1128,7 +1279,9 @@ function applyI18n(){
   var sb=document.getElementById('sound-toggle');if(sb){sb.title=uiLang==='th'?'เสียงแจ้งเตือน':'Sound alerts';}
   document.documentElement.lang=uiLang;
   document.title=t('appTitle')+' - '+t('schoolName');
+  updateFooterYear();
 }
+function updateFooterYear(){const y=document.getElementById('sf-year');if(y){const n=new Date().getFullYear();y.textContent=String(uiLang==='en'?n:n+543);}}
 function toggleLanguage(){uiLang=uiLang==='th'?'en':'th';try{localStorage.setItem('uiLang',uiLang);}catch(e){}applyI18n();refreshDynamicForLang();}
 function classOptionsHtml(withPlan){return classData.map(function(cd){return '<option value="'+cd.cls+'">'+cd.cls+(withPlan?' ('+planName(cd)+')':'')+'</option>';}).join('');}
 function rebuildClassSelect(id,phKey,withPlan,allKey){
@@ -1213,11 +1366,81 @@ function checkStatusTransition(key,code,subject){
   lastStatusByKey[key]=code;
 }
 
+/* ── ความเสถียร: ออฟไลน์ / กลับมาที่หน้าเว็บ ── */
+function catchUpNow(){
+  // กลับมาที่หน้าเว็บ (ปลดล็อก iPad / เปิดฝา Chromebook / เน็ตกลับมา) -> ดึงข้อมูลล่าสุดทันที ไม่ต้องรอรอบถัดไป
+  updateClock();
+  if(currentSession&&currentSession.role==='student'&&document.getElementById('schedule-view').style.display!=='none'){
+    pollBroadcast();pollAnnouncements(currentStudentClass);silentReloadSchedule(currentStudentClass);
+  }
+}
+function updateNetBanner(){
+  const b=document.getElementById('net-banner');if(!b)return;
+  if(navigator.onLine===false){b.textContent=t('netOffline');b.style.display='block';}
+  else b.style.display='none';
+}
+
+/* ── ตัวสำรองเมื่อโหลด SweetAlert2 จาก CDN ไม่ได้ ──
+   บางโรงเรียนมีระบบกรองเว็บที่บล็อก cdn.jsdelivr.net ถ้าไม่มีตัวนี้
+   ทุกปุ่มที่เรียก Swal จะพังทันที (กดเข้าสู่ระบบแล้วไม่เกิดอะไรขึ้นเลย)
+   ตัวสำรองนี้หน้าตาเรียบกว่า แต่ทำงานได้ครบ: ข้อความ, ช่องกรอกรหัส, ยืนยัน/ยกเลิก, toast, กำลังโหลด */
+function installSwalFallback(){
+  let ov=null,box=null;
+  function close(){if(ov&&ov.parentNode)ov.parentNode.removeChild(ov);ov=null;box=null;}
+  function toast(o){
+    const el=document.createElement('div');el.className='swf-toast';el.textContent=String(o.title||'');
+    document.body.appendChild(el);
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},o.timer||2200);
+    return Promise.resolve({isConfirmed:false,isDismissed:true});
+  }
+  function fire(a,b,c){
+    const o=(a&&typeof a==='object')?a:{title:a,text:b,icon:c};
+    if(o.toast)return toast(o);
+    close();
+    return new Promise(function(resolve){
+      ov=document.createElement('div');ov.className='swf-ov';
+      box=document.createElement('div');box.className='swf-box';
+      if(o.width)box.style.maxWidth=(typeof o.width==='number'?o.width+'px':o.width);
+      const icons={success:'✅',error:'⛔',warning:'⚠️',info:'ℹ️',question:'❓'};
+      let html='';
+      if(o.showCloseButton)html+='<button type="button" class="swf-x" aria-label="close">✕</button>';
+      if(o.icon&&icons[o.icon])html+='<div class="swf-icon">'+icons[o.icon]+'</div>';
+      if(o.title)html+='<div class="swf-title">'+o.title+'</div>';
+      if(o.html)html+='<div class="swf-html">'+o.html+'</div>';
+      else if(o.text)html+='<div class="swf-text">'+escHtml(o.text)+'</div>';
+      if(o.input)html+='<input class="swf-input nb-input" type="'+(o.input==='password'?'password':'text')+'" placeholder="'+encAttr(o.inputPlaceholder||'')+'" autocomplete="off">';
+      html+='<div class="swf-err"></div><div class="swf-btns">';
+      if(o.showCancelButton)html+='<button type="button" class="nb-btn nb-btn-white swf-cancel">'+(o.cancelButtonText||'Cancel')+'</button>';
+      if(o.showConfirmButton!==false)html+='<button type="button" class="nb-btn swf-ok" style="background:'+(o.confirmButtonColor||'var(--main)')+';color:#fff;">'+(o.confirmButtonText||'OK')+'</button>';
+      html+='</div>';
+      box.innerHTML=html;ov.appendChild(box);document.body.appendChild(ov);
+      let finished=false;
+      const finish=function(r){if(finished)return;finished=true;if(o.willClose){try{o.willClose();}catch(e){}}close();resolve(r);};
+      const okB=box.querySelector('.swf-ok'),cB=box.querySelector('.swf-cancel'),xB=box.querySelector('.swf-x'),inp=box.querySelector('.swf-input');
+      if(okB)okB.onclick=function(){
+        let v=inp?inp.value:true;
+        if(o.preConfirm){const p=o.preConfirm(v);if(p===false)return;if(p!==undefined)v=p;}
+        finish({isConfirmed:true,isDismissed:false,value:v});
+      };
+      if(cB)cB.onclick=function(){finish({isConfirmed:false,isDismissed:true});};
+      if(xB)xB.onclick=function(){finish({isConfirmed:false,isDismissed:true});};
+      if(inp)inp.onkeydown=function(e){if(e.key==='Enter'&&okB)okB.click();};
+      if(o.allowOutsideClick!==false)ov.onclick=function(e){if(e.target===ov)finish({isConfirmed:false,isDismissed:true});};
+      if(o.didOpen){try{o.didOpen();}catch(e){}}
+      if(o.timer)setTimeout(function(){finish({isConfirmed:false,isDismissed:true});},o.timer);
+      if(inp)setTimeout(function(){try{inp.focus();}catch(e){}},30);
+    });
+  }
+  window.Swal={fire:fire,close:close,
+    showLoading:function(){if(box){const b=box.querySelector('.swf-btns');if(b)b.innerHTML='<div class="swf-spin"></div>';}},
+    showValidationMessage:function(m){const e=box&&box.querySelector('.swf-err');if(e){e.textContent=m;e.style.display='block';}}};
+}
+
 /* ── DARK MODE ── */
 function toggleDarkMode(){
   if(document.documentElement.classList.contains('neon')){showToast('info',t('neonAlwaysDark'));return;}
   const isDark=document.documentElement.classList.toggle('dark');
-  localStorage.setItem('darkMode',isDark?'1':'0');
+  try{localStorage.setItem('darkMode',isDark?'1':'0');}catch(e){}
   document.getElementById('dark-toggle').innerText=isDark?'☀️':'🌙';
 }
 
@@ -1306,9 +1529,34 @@ function printSchedule(){
 /* ── COPY TEXT ── */
 function copyText(text,btn){
   const ok=function(){showToast('success',t('toastCopied'));if(btn){const o=btn.innerHTML;btn.innerHTML='✓';setTimeout(function(){btn.innerHTML=o;},1500);}};
-  if(navigator.clipboard){navigator.clipboard.writeText(text).then(ok).catch(function(){fbCopy(text);ok();});}else{fbCopy(text);ok();}
+  // ถ้าคัดลอกอัตโนมัติไม่ได้ (iPad รุ่นเก่า/เบราว์เซอร์บล็อก) ให้แสดงรหัสตัวใหญ่ให้กดค้างคัดลอกเอง แทนที่จะขึ้นว่าคัดลอกแล้วทั้งที่ไม่ได้
+  const fallback=function(){
+    if(fbCopy(text)){ok();return;}
+    Swal.fire({title:t('copyManual'),confirmButtonColor:'#8A5A12',
+      html:`<div style="font-family:'Sarabun',monospace;font-weight:900;font-size:26px;letter-spacing:3px;padding:12px;border:2px dashed var(--main);border-radius:12px;-webkit-user-select:all;user-select:all;">${escHtml(text)}</div>`});
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext!==false){navigator.clipboard.writeText(text).then(ok).catch(fallback);}
+  else fallback();
 }
-function fbCopy(txt){const el=document.createElement('textarea');el.value=txt;el.style.cssText='position:fixed;opacity:0;';document.body.appendChild(el);el.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(el);}
+function fbCopy(txt){
+  const el=document.createElement('textarea');
+  el.value=txt;el.setAttribute('readonly','');
+  el.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
+  document.body.appendChild(el);
+  let ok=false;
+  try{
+    const isIOS=/ipad|iphone|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(isIOS){
+      el.contentEditable='true';el.readOnly=false;
+      const range=document.createRange();range.selectNodeContents(el);
+      const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+      el.setSelectionRange(0,999999);
+    }else{el.select();}
+    ok=document.execCommand('copy');
+  }catch(e){ok=false;}
+  document.body.removeChild(el);
+  return ok;
+}
 
 /* ── QUICK ACCESS ── */
 function saveLastClass(cls,plan){try{localStorage.setItem('lastClass',JSON.stringify({cls,plan}));}catch(e){}}
@@ -1324,6 +1572,11 @@ function renderQuickAccess(){
 
 /* ── INIT ── */
 function initApp(){
+  if(typeof window.Swal==='undefined')installSwalFallback();
+  window.addEventListener('offline',updateNetBanner);
+  window.addEventListener('online',function(){updateNetBanner();showToast('success',t('netBack'));catchUpNow();});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)catchUpNow();});
+  updateNetBanner();
   try{const _th=localStorage.getItem('uiTheme');if(_th==='neon'){document.documentElement.classList.add('neon','dark');}else if(_th&&_th!=='neo'){document.documentElement.classList.add(_th);}}catch(e){}
   if(document.documentElement.classList.contains('dark'))document.getElementById('dark-toggle').innerText='☀️';
   refreshClassSelects();renderLandingCards();startClock();
@@ -1338,7 +1591,8 @@ function initApp(){
   }
   renderLoginQuickAccess();
   loadPortalImages();
-  document.addEventListener('pointerdown',function(){ensureAudio();},{once:true});
+  // iOS 12 ไม่มี pointerdown — ฟังหลายเหตุการณ์ อันไหนมาก่อนก็ปลดล็อกเสียงได้
+  ['pointerdown','touchstart','mousedown','keydown'].forEach(function(ev){document.addEventListener(ev,ensureAudio,{once:true,passive:true});});
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&projectorRow!==null)closeProjector();});
   try{history.replaceState({},'',window.location.pathname);}catch(e){}
   window.addEventListener('popstate',function(){
@@ -1631,6 +1885,7 @@ function pollBroadcast(){
   if(!currentSession||currentSession.role!=='student'){stopBroadcastPolling();return;}
   if(document.getElementById('schedule-view').style.display==='none')return;
   if(!inBroadcastWindow())return;
+  if(document.hidden)return;   // หน้าจอไม่ได้แสดงอยู่ ไม่ต้องยิง API ให้เปลืองโควตา/แบตเตอรี่
   callAPI('getBroadcast',{className:currentSession.className}).then(function(res){
     if(!res||!res.success||!res.broadcast)return;
     const b=res.broadcast;
@@ -1672,7 +1927,7 @@ function updateAnnounceBadge(n){
   if(n>0){b.style.display='';b.innerText=n>99?'99+':String(n);}else{b.style.display='none';}
 }
 function pollAnnouncements(className){
-  if(!className)return;
+  if(!className||document.hidden)return;
   callAPI('getAnnouncementsForClass',{className:className}).then(function(res){
     if(!res||!res.success)return;
     const seen=getSeenAnnounceIds(className);
@@ -1719,7 +1974,7 @@ function openAttendance(examRow){
     html:`<div style="font-weight:700;color:#555;font-size:13px;margin-bottom:10px;">${escHtml(subject)}</div><div id="att-body" style="text-align:left;max-height:50vh;overflow:auto;">${t('loadingShort')}</div>`,
     width:Math.min(520,window.innerWidth-24),
     showConfirmButton:false,showCloseButton:true,
-    didOpen:function(){loadAttendance(cls,examRow);attTimer=setInterval(function(){loadAttendance(cls,examRow,true);},20000);},
+    didOpen:function(){loadAttendance(cls,examRow);attTimer=setInterval(function(){if(!document.hidden)loadAttendance(cls,examRow,true);},20000);},
     willClose:function(){if(attTimer){clearInterval(attTimer);attTimer=null;}}
   });
 }
@@ -1753,13 +2008,13 @@ function openProjector(examRow){
   updateProjector();
   loadPrjAttendance();
   prjAttTimer=setInterval(loadPrjAttendance,30000);
-  try{const el=document.getElementById('projector-overlay');if(el.requestFullscreen)el.requestFullscreen().catch(function(){});}catch(e){}
+  try{const el=document.getElementById('projector-overlay');const rf=el.requestFullscreen||el.webkitRequestFullscreen;if(rf){const p=rf.call(el);if(p&&p.catch)p.catch(function(){});}}catch(e){}
 }
 function closeProjector(){
   projectorRow=null;projectorClass=null;
   if(prjAttTimer){clearInterval(prjAttTimer);prjAttTimer=null;}
   document.getElementById('projector-overlay').style.display='none';
-  try{if(document.fullscreenElement)document.exitFullscreen().catch(function(){});}catch(e){}
+  try{const fe=document.fullscreenElement||document.webkitFullscreenElement;const xf=document.exitFullscreen||document.webkitExitFullscreen;if(fe&&xf){const p=xf.call(document);if(p&&p.catch)p.catch(function(){});}}catch(e){}
 }
 function updateProjector(){
   if(projectorRow===null)return;
@@ -1908,12 +2163,28 @@ function openSchedule(className,planLabel){
   document.querySelectorAll('.sched-chip').forEach(function(b){const isAll=b.dataset.f==='all';b.className='nb-btn '+(isAll?'nb-btn-main':'nb-btn-white')+' sched-chip';b.style.cssText='font-size:12px;padding:9px 16px;';});
   document.querySelectorAll('.view-toggle').forEach(function(b){const on=b.dataset.v==='card';b.className='nb-btn '+(on?'nb-btn-black':'nb-btn-white')+' view-toggle';b.style.cssText='font-size:12px;padding:9px 13px;';});
   try{history.pushState({},'',`?class=${encodeURIComponent(className)}`);}catch(e){}
-  Swal.fire({title:t('loadingSchedule'),allowOutsideClick:false,didOpen:()=>Swal.showLoading(),background:'#fff',color:'#1a1a2e'});
-  callAPI('getScheduleForClass',{className}).then(function(res){Swal.close();if(res.success)renderScheduleCards(res.exams);else Swal.fire(t('errTitle'),res.message,'error');}).catch(handleScriptError);
+  // แสดงตารางที่เคยโหลดไว้ในเครื่องทันที (ถ้ามี) แล้วดึงของใหม่มาแทนเบื้องหลัง
+  // เปิดซ้ำจึงขึ้นทันทีไม่ต้องรอ และถ้าเน็ตโรงเรียนสะดุด นักเรียนก็ยังเห็นตารางล่าสุด
+  // (แคชนี้ไม่มีรหัสผ่านหรือลิงก์ข้อสอบ เพราะ getScheduleForClass ไม่ส่งมาให้อยู่แล้ว)
+  const cached=readScheduleCache(className);
+  if(cached)renderScheduleCards(cached.exams);
+  else Swal.fire({title:t('loadingSchedule'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+  callAPI('getScheduleForClass',{className}).then(function(res){
+    if(!cached)Swal.close();
+    if(!res.success){Swal.fire(t('errTitle'),res.message,'error');return;}
+    writeScheduleCache(className,res.exams);
+    if(!cached||JSON.stringify(cached.exams)!==JSON.stringify(res.exams))renderScheduleCards(res.exams);
+  }).catch(function(err){
+    if(cached){showToast('warning',t('netUsingCache'));return;}
+    handleScriptError(err);
+  });
   startScheduleAutoRefresh(className);
   pollAnnouncements(className);
   startAnnouncePolling();
 }
+
+function readScheduleCache(cls){try{const r=localStorage.getItem('schedCache_'+cls);if(!r)return null;const o=JSON.parse(r);return (o&&Array.isArray(o.exams))?o:null;}catch(e){return null;}}
+function writeScheduleCache(cls,exams){try{localStorage.setItem('schedCache_'+cls,JSON.stringify({ts:Date.now(),exams:exams||[]}));}catch(e){}}
 
 /* ── AUTO-REFRESH (student schedule silently re-syncs every 5 min) ── */
 let schedAutoTimer=null;
@@ -1923,8 +2194,10 @@ function startScheduleAutoRefresh(className){
 }
 function stopScheduleAutoRefresh(){if(schedAutoTimer){clearInterval(schedAutoTimer);schedAutoTimer=null;}}
 function silentReloadSchedule(className){
+  if(document.hidden)return;
   callAPI('getScheduleForClass',{className}).then(function(res){
     if(!res||!res.success)return;
+    writeScheduleCache(className,res.exams);
     const next=JSON.stringify(res.exams||[]);
     const cur=JSON.stringify(currentScheduleExams||[]);
     if(next!==cur){renderScheduleCards(res.exams);showToast('info',t('schedUpdated'));}
@@ -2343,8 +2616,17 @@ function previewPortalImage(which){
   const v=(inp.value||'').trim();
   if(!v){box.innerHTML='';return;}
   if(!IMG_URL_RE.test(v)){box.innerHTML='<div style="padding:10px;font-size:12px;font-weight:700;color:var(--red);">'+t('imgInvalid')+'</div>';return;}
-  box.innerHTML='<img alt="preview">';
+  box.innerHTML='<img alt="preview"><div class="img-dim"></div>';
   const im=box.querySelector('img');
+  const want={hero:2400,login:1200,mobile:1440}[which]||1200;
+  im.onload=function(){
+    const d=box.querySelector('.img-dim');if(!d)return;
+    const w=im.naturalWidth,hh=im.naturalHeight;
+    let msg=tf('imgDimOk',{w:w,h:hh}),clr='#2a7a3a';
+    if(w>want*1.4){msg=tf('imgDimBig',{w:w,h:hh,r:want});clr='#b45309';}
+    else if(w<want*0.5){msg=tf('imgDimSmall',{w:w,h:hh,r:want});clr='#b45309';}
+    d.textContent=msg;d.style.color=clr;
+  };
   im.onerror=function(){box.innerHTML='<div style="padding:10px;font-size:12px;font-weight:700;color:#888;">'+t('imgPreviewFail')+'</div>';};
   im.src=v;
 }
@@ -2622,7 +2904,7 @@ function duplicateExam(row){
       <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;cursor:pointer;justify-content:flex-start;margin-bottom:8px;">
         <input type="checkbox" onchange="toggleDupSelectAll(this.checked)"> ${t('dupSelectAll')}
       </label>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;">${boxes}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));grid-gap:8px;gap:8px;">${boxes}</div>
       <div style="font-size:11px;color:#888;font-weight:600;margin-top:10px;text-align:left;">${t('dupHint')}</div>`,
     confirmButtonText:t('btnDupGo'),confirmButtonColor:'#3B6FE0',showCancelButton:true,cancelButtonText:t('btnCancel'),focusConfirm:false,
     preConfirm:function(){
