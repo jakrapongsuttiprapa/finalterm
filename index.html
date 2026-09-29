@@ -482,6 +482,7 @@
     .admin-topbar{height:56px;background:var(--white);border-bottom:var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-weight:800;font-size:16px;flex-shrink:0;}
     .admin-body{flex:1;overflow-y:auto;padding:24px;background:#EDE8DE;}
     .admin-exam-card{background:var(--white);border:var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s;}
+    .admin-exam-card{content-visibility:auto;contain-intrinsic-size:auto 300px;}
     .admin-exam-card:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--black);}
     .admin-card-strip{height:5px;border-bottom:var(--border);}
     .admin-card-body{padding:16px 18px;flex:1;}
@@ -689,6 +690,11 @@
 </head>
 <body class="bg-pattern" onload="initApp()">
 <div id="net-banner" role="status" aria-live="polite"></div>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true" focusable="false">
+  <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="ic-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+  <symbol id="ic-del" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+</svg>
 <header id="app-header">
   <div class="header-logo">
     <img src="https://i.postimg.cc/ydtX6mMS/logo.png" alt="Logo" width="36" height="36" decoding="async" fetchpriority="high">
@@ -894,7 +900,7 @@
       <div class="pr-sub" data-i18n="proctorDesc">เลือกห้องที่คุณคุมสอบ เพื่อดูรหัสผ่านของแต่ละวิชาได้ทันที ไม่ต้องเข้าหน้าแอดมิน</div>
       <div class="pr-controls">
         <select id="proctor-class" class="nb-select" onchange="onProctorClassChange()" style="max-width:280px;"></select>
-        <button onclick="loadProctorExams()" class="nb-btn nb-btn-yellow" style="font-size:13px;padding:10px 16px;"><span data-i18n="btnRefresh">รีเฟรช</span></button>
+        <button onclick="loadProctorExams(true)" class="nb-btn nb-btn-yellow" style="font-size:13px;padding:10px 16px;"><span data-i18n="btnRefresh">รีเฟรช</span></button>
         <button onclick="openStudentPreview(document.getElementById('proctor-class').value)" class="nb-btn nb-btn-white" style="font-size:13px;padding:10px 16px;"><span data-i18n="btnStudentView">👁️ มุมมองนักเรียน</span></button>
         <div style="display:flex;gap:6px;border-left:2px solid rgba(255,255,255,.3);padding-left:10px;">
           <button onclick="setProctorViewMode('card')" class="nb-btn nb-btn-black pr-view-toggle" data-v="card" title="Cards" style="font-size:12px;padding:9px 13px;">🗂️</button>
@@ -940,13 +946,13 @@
             <div><div class="section-eyebrow" style="margin-bottom:6px;"><span>📋</span> <span data-i18n="listEyebrow">รายการวิชาสอบทั้งหมด</span></div><p style="font-size:13px;color:#666;font-weight:600;" data-i18n="listDesc">ค้นหา กรอง และส่งออกข้อมูลข้อสอบ</p></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button onclick="exportAdminCSV()" class="nb-btn nb-btn-main" style="font-size:13px;padding:8px 16px;" title="ส่งออกเป็นไฟล์ CSV เปิดใน Excel ได้"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-i18n="btnExport">Export CSV</span></button>
-              <button onclick="loadAdminData()" class="nb-btn nb-btn-yellow" style="font-size:13px;padding:8px 16px;"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span data-i18n="btnRefresh">รีเฟรช</span></button>
+              <button onclick="loadAdminData(true,true)" class="nb-btn nb-btn-yellow" style="font-size:13px;padding:8px 16px;"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span data-i18n="btnRefresh">รีเฟรช</span></button>
               <button onclick="adminStudentPreview()" class="nb-btn nb-btn-white" style="font-size:13px;padding:8px 16px;"><span data-i18n="btnStudentView">👁️ มุมมองนักเรียน</span></button>
             </div>
           </div>
           <div style="position:relative;margin-bottom:12px;">
             <svg style="position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--main);pointer-events:none;" width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input type="text" id="admin-search" oninput="applyAdminFilter()" class="nb-input" data-i18n-ph="phAdminSearch" placeholder="ค้นหา ชื่อวิชา / ครูผู้สอน / รหัสผ่าน..." style="padding-left:38px;">
+            <input type="text" id="admin-search" oninput="debouncedAdminFilter()" class="nb-input" data-i18n-ph="phAdminSearch" placeholder="ค้นหา ชื่อวิชา / ครูผู้สอน / รหัสผ่าน..." style="padding-left:38px;">
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
             <button onclick="quickDateFilter('today')" class="nb-btn nb-btn-white" style="font-size:12px;padding:8px 14px;"><span data-i18n="chipToday">📅 วันนี้</span></button>
@@ -1775,13 +1781,19 @@ function teacherLogin(){
   const pw=document.getElementById('login-teacher-password').value.trim();
   if(!pw){Swal.fire(t('warnTitle'),t('warnPwOnly'),'warning');return;}
   Swal.fire({title:t('verifying'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
-  callAPI('verifyAdmin',{password:pw}).then(function(ok){
+  // ขอรายการวิชาพร้อมตรวจรหัสในคำขอเดียว (เซิร์ฟเวอร์ตรวจรหัสให้อยู่แล้ว)
+  // เดิมยิง verifyAdmin แล้วค่อยยิง getAdminExams ต่อ = รอ Apps Script สองรอบ
+  const ep=sessionEpoch;
+  callAPI('getAdminExams',{password:pw}).then(function(res){
     Swal.close();
-    if(ok){
+    if(ep!==sessionEpoch)return;
+    if(res&&res.success){
       currentSession={role:'teacher',password:pw};
       document.getElementById('login-teacher-password').value='';
       hide('login-view');hide('hero-wrap');updateHeaderAuthUI();
-      document.getElementById('admin-view').style.display='flex';loadAdminData();
+      document.getElementById('admin-view').style.display='flex';
+      switchAdminTabUI('list');
+      setAdminData(res.exams);
     }else{
       Swal.fire(t('loginFailTitle'),t('wrongPw'),'error');
     }
@@ -1820,13 +1832,13 @@ function onProctorClassChange(){
   try{localStorage.setItem('lastProctorClass',document.getElementById('proctor-class').value);}catch(e){}
   loadProctorExams();
 }
-function loadProctorExams(){
+function loadProctorExams(fresh){
   const cls=document.getElementById('proctor-class').value;
   const rid=nextReq('proctor');
   if(!cls){currentProctorExams=[];renderProctorExams();return;}
   if(proctorCache[cls]){currentProctorExams=proctorCache[cls];renderProctorExams();}
   else{currentProctorExams=[];const g=document.getElementById('proctor-grid');if(g)g.innerHTML=skeletonCards(3);}
-  callAPI('getProctorExams',{password:currentSession?currentSession.password:'',className:cls}).then(function(res){
+  callAPI('getProctorExams',{password:currentSession?currentSession.password:'',className:cls,fresh:!!fresh}).then(function(res){
     // คำตอบที่มาช้ายังใช้ได้กับห้องของมันเอง -> เก็บไว้ สลับกลับมาจะขึ้นทันที
     if(res&&res.success)proctorCache[cls]=res.exams||[];
     // แต่ถ้าระหว่างรอ ผู้คุมสอบเปลี่ยนห้องไปแล้ว ห้ามเอารหัสผ่านของห้องเก่ามาแสดงเด็ดขาด
@@ -2195,7 +2207,7 @@ function forceLogoutToLogin(msg){
   // ถ้าครูใช้เครื่องร่วมกับนักเรียน นักเรียนกด Inspect บน Chromebook ก็เห็นรหัสผ่านทุกวิชา
   sessionEpoch++;
   Object.keys(reqSeq).forEach(function(k){reqSeq[k]++;});   // คำตอบที่ยังไม่มาถึง ให้ทิ้งทั้งหมด
-  allAdminExams=[];currentProctorExams=[];
+  allAdminExams=[];currentProctorExams=[];adminHave=false;adminFreshUntil=0;
   ['admin-grid','proctor-grid','admin-stats-bar','announce-admin-list'].forEach(function(id){const e=document.getElementById(id);if(e)e.innerHTML='';});
   ['prj-pw','prj-subject','prj-class','prj-att','prj-cd'].forEach(function(id){const e=document.getElementById(id);if(e)e.textContent='';});
   document.querySelectorAll('#admin-tab-add input,#admin-tab-announce textarea,#admin-tab-settings input[type=url]').forEach(function(i){i.value='';});
@@ -2653,6 +2665,13 @@ function promptExamPassword(row,subject,examDate,examTime){
 /* ── ADMIN AUTH ── */
 function logoutAdmin(){generalLogout();}
 function switchAdminTab(tab){
+  switchAdminTabUI(tab);
+  if(tab==='list')loadAdminData();
+  if(tab==='announce'){buildAnnounceClassGrid();loadAnnouncementsAdminList();}
+  if(tab==='settings'){loadPortalImageSettings();loadClassSessions();}
+}
+// เปลี่ยนแค่หน้าตาแท็บ ไม่โหลดข้อมูล (ใช้ตอนเข้าสู่ระบบที่ได้ข้อมูลมาพร้อมแล้ว)
+function switchAdminTabUI(tab){
   document.getElementById('admin-tab-list').style.display=tab==='list'?'':'none';
   document.getElementById('admin-tab-add').style.display=tab==='add'?'':'none';
   document.getElementById('admin-tab-announce').style.display=tab==='announce'?'':'none';
@@ -2668,9 +2687,6 @@ function switchAdminTab(tab){
   mS.className='nb-btn '+(tab==='settings'?'nb-btn-main':'nb-btn-white');
   const _mcss='flex:0 0 auto;font-size:12px;padding:8px 14px;white-space:nowrap;';
   mL.style.cssText=_mcss;mA.style.cssText=_mcss;mN.style.cssText=_mcss;mS.style.cssText=_mcss;
-  if(tab==='list')loadAdminData();
-  if(tab==='announce'){buildAnnounceClassGrid();loadAnnouncementsAdminList();}
-  if(tab==='settings'){loadPortalImageSettings();loadClassSessions();}
 }
 
 function loadClassSessions(){
@@ -2807,7 +2823,7 @@ function clearAllCaches(){
     if(!res.success){Swal.fire(t('errTitle'),res.message,'error');return;}
     try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(schedCache_|namesCache_)/.test(k))ks.push(k);}ks.forEach(function(k){localStorage.removeItem(k);});}catch(e){}
     Swal.fire({icon:'success',title:t('cacheCleared'),timer:1800,showConfirmButton:false});
-    loadAdminData();
+    loadAdminData(true,true);
   }).catch(handleScriptError);
 }
 
@@ -2908,15 +2924,29 @@ function deleteAnnouncementAdmin(id){
 }
 
 /* ── ADMIN DATA ── */
-function loadAdminData(){
-  const ep=sessionEpoch;
-  document.getElementById('admin-grid').innerHTML='<div style="grid-column:1/-1;padding:30px;text-align:center;"><div class="skeleton" style="height:180px;margin-bottom:12px;"></div><div class="skeleton" style="height:180px;"></div></div>';
-  callAPI('getAdminExams',{password:currentSession?currentSession.password:''}).then(function(res){
-    if(ep!==sessionEpoch)return;   // ออกจากระบบไปแล้วระหว่างรอ ห้ามเขียนรหัสผ่านลงหน้า
-    if(res&&res.success){allAdminExams=res.exams||[];renderAdminStats(allAdminExams);applyAdminFilter();}
-    else{forceLogoutToLogin((res&&res.message)||t('reLogin'));}
-  }).catch(function(err){if(ep===sessionEpoch)handleScriptError(err);});
+// รายการวิชาของแอดมินเก็บในหน่วยความจำเท่านั้น (มีรหัสผ่าน ห้ามเขียนลงเครื่อง)
+let adminHave=false,adminFreshUntil=0;
+function setAdminData(exams){
+  const next=exams||[];
+  const changed=!adminHave||JSON.stringify(next)!==JSON.stringify(allAdminExams);
+  allAdminExams=next;adminHave=true;adminFreshUntil=Date.now()+20000;
+  if(changed){renderAdminStats(allAdminExams);applyAdminFilter();}
 }
+// force = โหลดใหม่แน่นอน (หลังเพิ่ม/แก้/ลบวิชา)  fresh = ให้เซิร์ฟเวอร์อ่านจากชีทจริง ข้ามแคช (ปุ่มรีเฟรช)
+function loadAdminData(force,fresh){
+  const ep=sessionEpoch;
+  if(adminHave){renderAdminStats(allAdminExams);applyAdminFilter();}   // มีข้อมูลอยู่แล้ว แสดงทันที
+  else document.getElementById('admin-grid').innerHTML='<div style="grid-column:1/-1;padding:30px;text-align:center;"><div class="skeleton" style="height:180px;margin-bottom:12px;"></div><div class="skeleton" style="height:180px;"></div></div>';
+  if(!force&&adminHave&&Date.now()<adminFreshUntil)return;   // เพิ่งโหลดมา ไม่ต้องยิงซ้ำ
+  callAPI('getAdminExams',{password:currentSession?currentSession.password:'',fresh:!!fresh}).then(function(res){
+    if(ep!==sessionEpoch)return;   // ออกจากระบบไปแล้วระหว่างรอ ห้ามเขียนรหัสผ่านลงหน้า
+    if(res&&res.success)setAdminData(res.exams);
+    else{forceLogoutToLogin((res&&res.message)||t('reLogin'));}
+  }).catch(function(err){if(ep===sessionEpoch){if(adminHave)showToast('warning',t('netUsingCache'));else handleScriptError(err);}});
+}
+// รอให้หยุดพิมพ์ 0.16 วิ ค่อยกรอง — เดิมวาดการ์ดใหม่ทั้ง 84 ใบทุกตัวอักษร พิมพ์บน iPad แล้วหน่วง
+let adminFilterTimer=null;
+function debouncedAdminFilter(){clearTimeout(adminFilterTimer);adminFilterTimer=setTimeout(applyAdminFilter,160);}
 function applyAdminFilter(){
   const fc=document.getElementById('filter-class').value,fd=document.getElementById('filter-date').value;
   const sEl=document.getElementById('admin-search'),q=sEl?sEl.value.trim().toLowerCase():'';
@@ -2990,10 +3020,24 @@ function renderAdminStats(exams){
 }
 
 /* ── ADMIN GRID ── */
+// วาดการ์ดจำนวนมากแบบทยอย: 12 ใบแรกทันที ที่เหลือเฟรมละ 24 ใบ
+// เดิมวาด 84 ใบรวดเดียว หน้าจอค้างจนวาดเสร็จ (บน iPad เกือบ 1 วินาที) ตอนนี้เห็นใบแรกทันทีและเลื่อนได้เลย
+const paintTok={};
+function paintChunked(el,parts,key){
+  const tok=(paintTok[key]||0)+1;paintTok[key]=tok;
+  el.innerHTML=parts.slice(0,12).join('');
+  let i=12;
+  const raf=window.requestAnimationFrame||function(f){return setTimeout(f,16);};
+  function more(){
+    if(paintTok[key]!==tok||i>=parts.length)return;   // มีการวาดรอบใหม่แทรกเข้ามา (เช่น พิมพ์ค้นหา) ยกเลิกรอบเก่า
+    el.insertAdjacentHTML('beforeend',parts.slice(i,i+24).join(''));i+=24;raf(more);
+  }
+  raf(more);   // รอเฟรมถัดไปก่อน ให้เบราว์เซอร์แสดง 12 ใบแรกได้ทันที
+}
 function renderAdminGrid(exams){
   const grid=document.getElementById('admin-grid');
   if(!exams.length){grid.innerHTML='<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-text">'+t('emptySearch')+'</div><div class="empty-sub">'+t('emptySubSearch')+'</div></div>';return;}
-  grid.innerHTML=exams.map(function(exam,i){
+  const parts=exams.map(function(exam,i){
     const s=checkExamStatus(exam.date,exam.time),strip=STRIP_COLORS[i%STRIP_COLORS.length];
     const pw=jsAttr(exam.password);
     return `<div class="admin-exam-card">
@@ -3008,7 +3052,7 @@ function renderAdminGrid(exams){
         <div class="pw-box">
           <div><div style="font-size:10px;color:#888;font-weight:700;text-transform:uppercase;margin-bottom:2px;">${t('cardPw')}</div><div class="pw-value">${escHtml(exam.password)}</div></div>
           <button onclick="copyText('${pw}',this)" class="nb-btn nb-btn-main" style="padding:6px 10px;font-size:12px;" title="${t('copyPwTitle')}">
-            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg width="14" height="14"><use xlink:href="#ic-copy"/></svg>
           </button>
         </div>
         <a href="${encAttr(exam.link)}" target="_blank" style="font-size:12px;color:var(--blue);font-weight:700;word-break:break-all;display:block;margin-top:6px;text-decoration:none;">${t('cardLink')}</a>
@@ -3016,17 +3060,18 @@ function renderAdminGrid(exams){
       </div>
       <div class="admin-card-footer">
         <button onclick="promptEditExam(${exam.row})" class="nb-btn nb-btn-yellow" style="flex:1;font-size:12px;padding:8px 4px;">
-          <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>${t('btnEdit')}
+          <svg width="12" height="12"><use xlink:href="#ic-edit"/></svg>${t('btnEdit')}
         </button>
         <button onclick="duplicateExam(${exam.row})" class="nb-btn nb-btn-blue" style="flex:1;font-size:12px;padding:8px 4px;">
-          <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>${t('btnDup')}
+          <svg width="12" height="12"><use xlink:href="#ic-copy"/></svg>${t('btnDup')}
         </button>
         <button onclick="deleteExam(${exam.row},'${jsAttr(exam.subject)}')" class="nb-btn nb-btn-red" style="flex:1;font-size:12px;padding:8px 4px;">
-          <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>${t('btnDel')}
+          <svg width="12" height="12"><use xlink:href="#ic-del"/></svg>${t('btnDel')}
         </button>
       </div>
     </div>`;
-  }).join('');
+  });
+  paintChunked(grid,parts,'admin');
 }
 
 /* ── DUPLICATE EXAM (เลือกได้หลายห้องพร้อมกัน) ── */
@@ -3067,7 +3112,7 @@ function duplicateExam(row){
         title:res.added.length?tf('dupDoneMulti',{n:res.added.length}):t('dupNone'),
         html:`<div style="font-size:13px;font-weight:700;color:#555;">${res.added.join(', ')||'—'}</div>${skip}`,
         confirmButtonColor:'#8A5A12'});
-      loadAdminData();
+      loadAdminData(true);
     }).catch(handleScriptError);
   });
 }
@@ -3077,7 +3122,7 @@ function submitNewExam(){
   const d={className:document.getElementById('add-class').value,password:document.getElementById('add-password').value.trim(),subject:document.getElementById('add-subject').value.trim(),teacher:document.getElementById('add-teacher').value.trim(),date:document.getElementById('add-date').value,startTime:document.getElementById('add-start-time').value,endTime:document.getElementById('add-end-time').value,link:document.getElementById('add-link').value.trim(),image:document.getElementById('add-image').value.trim()};
   if(!d.className||!d.password||!d.subject||!d.date||!d.startTime||!d.endTime||!d.link){Swal.fire(t('warnTitle'),t('incompleteText'),'warning');return;}
   Swal.fire({title:t('saving'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
-  callAPI('addNewExam',{password:currentSession?currentSession.password:'',data:d}).then(function(res){if(res.success){Swal.fire({icon:'success',title:t('savedTitle'),text:res.message,timer:2000,showConfirmButton:false});document.querySelectorAll('#admin-tab-add input').forEach(inp=>{inp.value='';});document.getElementById('add-class').selectedIndex=0;switchAdminTab('list');}else Swal.fire(t('errTitle'),res.message,'error');}).catch(handleScriptError);
+  callAPI('addNewExam',{password:currentSession?currentSession.password:'',data:d}).then(function(res){if(res.success){Swal.fire({icon:'success',title:t('savedTitle'),text:res.message,timer:2000,showConfirmButton:false});document.querySelectorAll('#admin-tab-add input').forEach(inp=>{inp.value='';});document.getElementById('add-class').selectedIndex=0;adminFreshUntil=0;switchAdminTab('list');}else Swal.fire(t('errTitle'),res.message,'error');}).catch(handleScriptError);
 }
 
 /* ── EDIT EXAM ── */
@@ -3107,7 +3152,7 @@ function promptEditExam(row){
   }).then(function(r){
     if(r.isConfirmed&&r.value){
       Swal.fire({title:t('saving'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
-      callAPI('updateExamByRow',{password:currentSession?currentSession.password:'',row,data:r.value}).then(function(res){if(res.success){Swal.fire({icon:'success',title:t('editSaved'),timer:1500,showConfirmButton:false});loadAdminData();}else Swal.fire(t('errTitle'),res.message,'error');}).catch(handleScriptError);
+      callAPI('updateExamByRow',{password:currentSession?currentSession.password:'',row,data:r.value}).then(function(res){if(res.success){Swal.fire({icon:'success',title:t('editSaved'),timer:1500,showConfirmButton:false});loadAdminData(true);}else Swal.fire(t('errTitle'),res.message,'error');}).catch(handleScriptError);
     }
   });
 }
@@ -3116,7 +3161,7 @@ function promptEditExam(row){
 function deleteExam(row,subjectName){
   Swal.fire({title:t('delConfirmTitle'),icon:'warning',html:`<p>${tf('delText',{s:subjectName})}</p>`,showCancelButton:true,confirmButtonColor:'#8A3116',confirmButtonText:t('btnDelYes'),cancelButtonText:t('btnCancel')})
   .then(function(r){if(r.isConfirmed){Swal.fire({title:t('deleting'),didOpen:()=>Swal.showLoading()});
-  callAPI('deleteExamByRow',{password:currentSession?currentSession.password:'',row}).then(function(res){if(res.success){Swal.fire({icon:'success',title:t('deleted'),timer:1500,showConfirmButton:false});loadAdminData();}else Swal.fire(t('errTitle'),res.message,'error');}).catch(handleScriptError);}});
+  callAPI('deleteExamByRow',{password:currentSession?currentSession.password:'',row}).then(function(res){if(res.success){Swal.fire({icon:'success',title:t('deleted'),timer:1500,showConfirmButton:false});loadAdminData(true);}else Swal.fire(t('errTitle'),res.message,'error');}).catch(handleScriptError);}});
 }
 </script>
 </body>
