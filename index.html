@@ -24,6 +24,8 @@
   if(mm('(max-width:768px)')){pre(localStorage.getItem('imgMobile')||localStorage.getItem('imgLogin'));}
   else{pre(localStorage.getItem('imgHero'));if(!window.matchMedia||mm('(min-width:821px)'))pre(localStorage.getItem('imgLogin'));}
   }catch(e){}
+  // เครื่องสเปกต่ำ (RAM ≤ 2GB / CPU ≤ 2 คอร์ / เปิดโหมดประหยัดเน็ต) -> ปิดเอฟเฟกต์เบลอ/แอนิเมชันที่กินแรงเครื่อง
+  try{var nv=navigator;if((nv.deviceMemory&&nv.deviceMemory<=2)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=2)||(nv.connection&&nv.connection.saveData))document.documentElement.classList.add('lite');}catch(e){}
   // เบราว์เซอร์เก่า (Safari < 14.1 / Chrome < 84) ไม่รองรับ gap ใน flexbox -> เปิดโหมดสำรองที่ใช้ margin แทน
   try{var f=document.createElement('div');f.style.display='flex';f.style.flexDirection='column';f.style.rowGap='1px';
     f.appendChild(document.createElement('div'));f.appendChild(document.createElement('div'));
@@ -547,6 +549,8 @@
     html.dark .empty-text{color:#9a8a76;}html.dark .empty-sub{color:#7a6a58;}
     @keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
     .skeleton{background:linear-gradient(90deg,#f0ede4 25%,#e4e1d8 50%,#f0ede4 75%);background-size:800px 100%;animation:shimmer 1.5s infinite;border-radius:8px;}
+    html.dark .skeleton{background:linear-gradient(90deg,#1e1e38 25%,#2a2a4a 50%,#1e1e38 75%);background-size:800px 100%;}
+    html.neon .skeleton{background:linear-gradient(90deg,#0b1122 25%,#14203d 50%,#0b1122 75%);background-size:800px 100%;}
 
     /* ── FOOTER ── */
     .landing-footer{background:rgba(30,22,10,.88);border-top:3px solid var(--yellow);margin-top:16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
@@ -626,6 +630,12 @@
     html.no-flexgap [style*="display:flex"]:not([style*="column"])>*+*{margin-left:8px;}
     html.no-flexgap [style*="display:flex"][style*="flex-wrap:wrap"]>*{margin:0 8px 8px 0;}
     html.no-flexgap [style*="flex-direction:column"]>*+*{margin-top:6px;}
+
+    /* เครื่องสเปกต่ำ: เบลอพื้นหลังกินแรงเครื่องมากตอนเลื่อนหน้าจอ ปิดไป (ตัวอักษรยังอ่านชัดเพราะมีเงา) */
+    html.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;}
+    html.lite .bg-pattern{background-image:none!important;}
+    html.lite .sf-name{-webkit-animation:none!important;animation:none!important;}
+    html.lite .nb-card,html.lite .exam-card,html.lite .class-card,html.lite .nb-btn,html.lite .tl-card,html.lite .admin-exam-card{transition:none!important;}
 
     /* ═══════════ FOOTER — created by T.OAT ═══════════ */
     :root{--footer-bg:#16213e;--footer-bg2:#0b1226;}
@@ -1014,6 +1024,11 @@
             <button onclick="clearPortalImages()" class="nb-btn nb-btn-white" style="font-size:14px;padding:12px 18px;"><span data-i18n="btnClearImages">ล้างรูป</span></button>
           </div>
         </div>
+        <div class="nb-card" style="padding:28px;margin-bottom:20px;">
+          <div class="section-eyebrow" style="margin-bottom:8px;"><span>⚡</span> <span data-i18n="perfEyebrow">ความเร็วระบบ</span></div>
+          <p style="font-size:13px;color:#666;font-weight:600;margin-bottom:16px;line-height:1.7;" data-i18n="perfDesc">ระบบจำข้อมูลที่นักเรียนเปิดบ่อยไว้ในหน่วยความจำของเซิร์ฟเวอร์ 1–5 นาที</p>
+          <button onclick="clearAllCaches()" class="nb-btn nb-btn-white" style="width:100%;font-size:14px;padding:12px;"><span data-i18n="btnClearCache">🔄 ล้างแคชข้อมูล</span></button>
+        </div>
         <div class="nb-card" style="padding:28px;">
           <div class="section-eyebrow" style="margin-bottom:8px;"><span>🔓</span> <span data-i18n="unlockEyebrow">ปลดล็อกอุปกรณ์นักเรียน</span></div>
           <p style="font-size:13px;color:#666;font-weight:600;margin-bottom:18px;line-height:1.7;" data-i18n="unlockDesc">ระบบจำกัดให้ 1 ชื่อ ล็อกอินใช้งานได้ทีละ 1 เครื่องเท่านั้น (กันเพื่อนแอบเอารหัสไปเข้าซ้อน) โดยจะปลดล็อกอัตโนมัติให้เองถ้าไม่มีการใช้งานเกิน <b>8 ชั่วโมง</b> — ถ้านักเรียนเปลี่ยนเครื่อง/ล้างข้อมูลเบราว์เซอร์แล้วเข้าไม่ได้ก่อนครบเวลา ให้เลือกห้อง + ชื่อ แล้วกดปลดล็อกด่วนที่นี่ได้เลย</p>
@@ -1075,6 +1090,44 @@ const API_URL='https://script.google.com/macros/s/AKfycbzi5zipyRAP4sfW9JPghV6tvH
 //    คำสั่งที่ทำซ้ำแล้วเกิดผลซ้ำ เช่น เพิ่มวิชา ลบวิชา โพสต์ประกาศ จะไม่ลองใหม่เด็ดขาด
 // 3) Apps Script ตอบกลับเป็นหน้า HTML แทน JSON เมื่อโควตาเต็ม -> แปลเป็นข้อความที่อ่านเข้าใจ
 // 4) ไม่ใช้ object spread (...) เพื่อให้ iPad iOS 10.3+ และ Chromebook รุ่นเก่ารันได้
+// ── เวลาไทยที่เชื่อถือได้ ──────────────────────────────────────────────
+// เดิมหน้าเว็บคำนวณจากนาฬิกา/โซนเวลาของเครื่องนักเรียน ถ้า iPad แบตหมดแล้วนาฬิการีเซ็ต
+// หรือ Chromebook ถูกตั้งโซนเวลาเป็น UTC สถานะสอบจะคลาดไป 7 ชั่วโมง
+// และนักเรียนจะไม่ได้รับรหัสผ่านที่ครูประกาศ (ระบบคิดว่ายังไม่ถึงเวลาสอบ)
+// ตอนนี้: แปลงเวลาสอบเป็น +07:00 เสมอ และปรับตามเวลาที่เซิร์ฟเวอร์ส่งกลับมาทุกครั้ง
+let clockSkew=0,apiLatencyEma=0;
+function nowMs(){return Date.now()+clockSkew;}
+function thaiParts(ms){const x=new Date(ms+7*3600000);return{y:x.getUTCFullYear(),mo:x.getUTCMonth()+1,d:x.getUTCDate(),h:x.getUTCHours(),mi:x.getUTCMinutes(),s:x.getUTCSeconds(),dow:x.getUTCDay()};}
+function pad2(n){return String(n).padStart(2,'0');}
+function hhmmTH(d){const p=thaiParts(d.getTime());return pad2(p.h)+':'+pad2(p.mi);}
+function longDateTH(d){const loc=uiLang==='en'?'en-GB':'th-TH',o={weekday:'long',day:'numeric',month:'long',year:'numeric'};
+  try{return d.toLocaleDateString(loc,Object.assign({timeZone:'Asia/Bangkok'},o));}catch(e){return d.toLocaleDateString(loc,o);}}
+// รับเวลาที่ครูพิมพ์ได้หลายแบบ: 9:00 / 09.00 / 09:00
+function normTime(s){s=String(s==null?'':s).trim().replace('.',':');const x=s.match(/^(\d{1,2}):(\d{2})$/);return x?pad2(+x[1])+':'+x[2]:s;}
+function examTimes(dateStr,timeStr){
+  if(!dateStr||!timeStr)return null;
+  const p=String(timeStr).split('-');if(p.length<2)return null;
+  const s=new Date(dateStr+'T'+normTime(p[0])+':00+07:00').getTime(),e=new Date(dateStr+'T'+normTime(p[1])+':00+07:00').getTime();
+  return (isNaN(s)||isNaN(e))?null:{start:s,end:e};
+}
+// เน็ตช้า: ใช้ข้อมูลจากเบราว์เซอร์ (Chromebook รองรับ) + เวลาตอบกลับจริงที่วัดได้
+function isSlowNet(){
+  try{const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return true;}catch(e){}
+  return apiLatencyEma>4000;
+}
+// ── กันคำตอบเก่ามาทับของใหม่ (เกิดบ่อยตอนเน็ตช้า) ────────────────────────────
+// เช่น เลือกห้อง ม.4/1 แล้วรีบเปลี่ยนเป็น ม.4/2 คำตอบของ ม.4/1 มาถึงทีหลังแล้วทับรายชื่อ
+const reqSeq={};
+function nextReq(ch){reqSeq[ch]=(reqSeq[ch]||0)+1;return reqSeq[ch];}
+function isLatest(ch,id){return reqSeq[ch]===id;}
+// ── เขียน DOM เฉพาะเมื่อค่าเปลี่ยนจริง (ใช้ในงานที่วิ่งทุก 1 วินาที) ─────────────────
+function setCls(el,v){if(el&&el.className!==v)el.className=v;}
+function setHTML(el,v){if(el&&el.__h!==v){el.innerHTML=v;el.__h=v;}}
+function setTxt(el,v){if(el&&el.__t!==v){el.textContent=v;el.__t=v;}}
+function setDis(el,v){if(el&&el.disabled!==v)el.disabled=v;}
+function setCss(el,v){if(el&&el.__c!==v){el.style.cssText=v;el.__c=v;}}
+function skeletonCards(n){let s='';for(let i=0;i<n;i++)s+='<div class="skeleton" style="height:190px;border-radius:22px;"></div>';return s;}
+
 const RETRY_SAFE_ACTIONS={getScheduleForClass:1,getStudentsForClass:1,getBroadcast:1,getAnnouncementsForClass:1,
   getSettings:1,getClassSummary:1,getAdminExams:1,getProctorExams:1,getAttendance:1,getAuditLog:1,
   getAllAnnouncements:1,getClassSessions:1,verifyAdmin:1,verifyStudentLogin:1,verifyAndGetExamLink:1};
@@ -1086,6 +1139,7 @@ function apiFetchOnce(action,payload,timeoutMs){
       if(done)return;done=true;try{if(ctrl)ctrl.abort();}catch(e){}
       reject(new Error(t('errTimeout')));
     },timeoutMs);
+    const t0=Date.now();
     const opts={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action},payload||{}))};
     if(ctrl)opts.signal=ctrl.signal;
     fetch(API_URL,opts).then(function(res){
@@ -1094,6 +1148,14 @@ function apiFetchOnce(action,payload,timeoutMs){
     }).then(function(txt){
       let data;
       try{data=JSON.parse(txt);}catch(e){throw new Error(t('errBusy'));}
+      const t1=Date.now(),rtt=t1-t0;
+      apiLatencyEma=apiLatencyEma?apiLatencyEma*0.7+rtt*0.3:rtt;
+      // ครูอัป index.html ใหม่ แต่ยังไม่ Deploy Code.gs เวอร์ชันใหม่ -> บอกให้ชัดว่าต้องทำอะไร
+      if(data&&data.success===false&&typeof data.message==='string'&&data.message.indexOf('ไม่รู้จัก action')===0)data.message=t('errOldBackend');
+      if(data&&typeof data==='object'&&typeof data.serverTime==='number'){
+        const sk=data.serverTime-(t0+t1)/2;
+        if(Math.abs(sk-clockSkew)>2000)clockSkew=sk;   // ขยับเฉพาะเมื่อคลาดเกิน 2 วิ กันตัวนับถอยหลังกระตุก
+      }
       if(done)return;done=true;clearTimeout(timer);resolve(data);
     }).catch(function(err){
       if(done)return;done=true;clearTimeout(timer);
@@ -1101,10 +1163,12 @@ function apiFetchOnce(action,payload,timeoutMs){
     });
   });
 }
-async function callAPI(action,payload){
+async function callAPI(action,payload,opts){
+  opts=opts||{};
   if(String(API_URL).indexOf('PASTE_')===0)throw new Error(t('errNoApi'));
-  const safe=!!RETRY_SAFE_ACTIONS[action];
-  const tries=safe?3:1, timeoutMs=safe?25000:45000;
+  // opts.poll = คำขอที่ยิงวนเป็นรอบ: ไม่ลองซ้ำ (รอบหน้าก็มาอยู่แล้ว) และรอสั้นกว่า
+  const safe=!!RETRY_SAFE_ACTIONS[action]&&!opts.poll;
+  const tries=safe?3:1, timeoutMs=opts.poll?15000:(safe?25000:45000);
   let lastErr=null;
   for(let i=0;i<tries;i++){
     try{return await apiFetchOnce(action,payload,timeoutMs);}
@@ -1141,14 +1205,18 @@ let currentScheduleExams=[],scheduleFilter='all',scheduleSearch='',scheduleViewM
 const scheduledNotifs={};
 let notifBannerShown=false;
 let currentSession=null; // {role:'student'|'teacher'|'proctor',...}
+let sessionEpoch=0;   // เพิ่มขึ้นทุกครั้งที่ออกจากระบบ คำตอบของรอบก่อนที่มาถึงทีหลังจะถูกทิ้ง
 let loginRole='student';
 let currentProctorExams=[];
+const proctorCache={};   // เก็บในหน่วยความจำเท่านั้น ไม่เขียนรหัสผ่านวิชาลงเครื่อง
 const STRIP_COLORS=['#FFE135','#BE8324','#4169E1','#FF6B35','#7B5EA7','#8A5A12','#FF6B9D'];
 
 /* ── i18n ── */
 let uiLang=(typeof localStorage!=='undefined'&&localStorage.getItem('uiLang'))||'th';
 const I18N={
-th:{errTimeout:'เซิร์ฟเวอร์ตอบช้าเกินไป กรุณาลองใหม่อีกครั้ง',errHttp:'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ',errBusy:'ระบบมีผู้ใช้งานพร้อมกันจำนวนมาก กรุณารอสักครู่แล้วลองใหม่',errNetwork:'ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้ กรุณาตรวจสอบ Wi-Fi แล้วลองใหม่',errNoApi:'ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html',netOffline:'📡 ไม่มีการเชื่อมต่ออินเทอร์เน็ต — ระบบจะทำงานต่อเองเมื่อเน็ตกลับมา',netBack:'กลับมาออนไลน์แล้ว ✅',netUsingCache:'เน็ตไม่เสถียร — กำลังแสดงตารางสอบที่บันทึกไว้ล่าสุด',copyManual:'กดค้างที่รหัสเพื่อคัดลอก',imgDimOk:'✓ ขนาดรูป {w} x {h} px',imgDimBig:'⚠ รูปใหญ่ {w} x {h} px เกินจำเป็น (แนะนำกว้าง {r} px) ย่อรูปก่อนจะโหลดเร็วขึ้นมาก',imgDimSmall:'⚠ รูปเล็ก {w} x {h} px อาจแตกบนจอใหญ่ (แนะนำกว้าง {r} px)',
+th:{errOldBackend:'ระบบฝั่งเซิร์ฟเวอร์ยังเป็นเวอร์ชันเก่า — กรุณาวาง Code.gs ใหม่แล้ว Deploy เวอร์ชันใหม่',
+perfEyebrow:'ความเร็วระบบ',perfDesc:'ระบบจำข้อมูลที่นักเรียนเปิดบ่อย (ตารางสอบ รายชื่อ ประกาศ) ไว้ในหน่วยความจำของเซิร์ฟเวอร์ 1–5 นาที ทำให้โหลดเร็วขึ้นหลายเท่าและรับนักเรียนเข้าพร้อมกันได้มาก — แก้ข้อมูลผ่านหน้าแอดมินจะอัปเดตทันที ถ้าแก้ในชีทโดยตรงแล้วยังไม่เห็นผล ให้กดปุ่มนี้',btnClearCache:'🔄 ล้างแคชข้อมูล',cacheCleared:'ล้างแคชแล้ว ทุกเครื่องจะเห็นข้อมูลล่าสุด ✅',schedLoadFail:'โหลดตารางสอบไม่สำเร็จ',emptySubNet:'อินเทอร์เน็ตอาจช้าหรือหลุด ตรวจสอบ Wi-Fi แล้วกดลองใหม่',btnRetry:'🔄 ลองใหม่',
+errTimeout:'เซิร์ฟเวอร์ตอบช้าเกินไป กรุณาลองใหม่อีกครั้ง',errHttp:'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ',errBusy:'ระบบมีผู้ใช้งานพร้อมกันจำนวนมาก กรุณารอสักครู่แล้วลองใหม่',errNetwork:'ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้ กรุณาตรวจสอบ Wi-Fi แล้วลองใหม่',errNoApi:'ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html',netOffline:'📡 ไม่มีการเชื่อมต่ออินเทอร์เน็ต — ระบบจะทำงานต่อเองเมื่อเน็ตกลับมา',netBack:'กลับมาออนไลน์แล้ว ✅',netUsingCache:'เน็ตไม่เสถียร — กำลังแสดงตารางสอบที่บันทึกไว้ล่าสุด',copyManual:'กดค้างที่รหัสเพื่อคัดลอก',imgDimOk:'✓ ขนาดรูป {w} x {h} px',imgDimBig:'⚠ รูปใหญ่ {w} x {h} px เกินจำเป็น (แนะนำกว้าง {r} px) ย่อรูปก่อนจะโหลดเร็วขึ้นมาก',imgDimSmall:'⚠ รูปเล็ก {w} x {h} px อาจแตกบนจอใหญ่ (แนะนำกว้าง {r} px)',
 appTitle:'ระบบสอบปลายภาค',schoolName:'โรงเรียนธนาคารออมสิน',logout:'ออกจากระบบ',
 welcome:'ยินดีต้อนรับ',sideTitle:'ระบบสอบปลายภาค<br>โรงเรียนธนาคารออมสิน',sideDesc:'เข้าสู่ระบบเพื่อดูตารางสอบปลายภาคของคุณ ตั้งแจ้งเตือนก่อนสอบ และเข้าห้องสอบได้ทันทีเมื่อถึงเวลา',
 pillSafe:'🛡️ ปลอดภัย',pillReliable:'✅ เชื่อถือได้',pillFor:'🎓 สำหรับนักเรียนและคุณครู',fpEasy:'👍 ใช้งานง่าย',fpStudents:'🎓 พัฒนาสำหรับนักเรียน',
@@ -1207,7 +1275,9 @@ announceListEyebrow:'ประกาศที่มีอยู่',announceEmpt
 studentAnnounceTitle:'📢 ประกาศ',studentAnnounceEmpty:'ยังไม่มีประกาศสำหรับห้องนี้',
 actAnnounce:'📢 โพสต์ประกาศ',actDeleteAnnounce:'🗑️ ลบประกาศ',actMakeup:'🔓 ให้สอบย้อนหลัง',
 btnMakeup:'🔓 สอบย้อนหลัง',makeupPwModalTitle:'🔓 สอบย้อนหลัง — ให้คุณครูพิมพ์รหัส',makeupPwPh:'รหัสจากคุณครู (สำหรับสอบย้อนหลัง)'},
-en:{errTimeout:'The server took too long to respond — please try again',errHttp:'Could not reach the server',errBusy:'The system is busy with many users right now — please wait a moment and try again',errNetwork:'No internet connection — please check your Wi-Fi and try again',errNoApi:'API_URL has not been set in index.html',netOffline:'📡 You are offline — the page will resume automatically when the connection returns',netBack:'Back online ✅',netUsingCache:'Unstable connection — showing the last saved schedule',copyManual:'Press and hold the code to copy it',imgDimOk:'✓ Image size {w} x {h} px',imgDimBig:'⚠ Image is {w} x {h} px — larger than needed (recommended {r} px wide). Resize it to load much faster',imgDimSmall:'⚠ Image is only {w} x {h} px and may look blurry on large screens (recommended {r} px wide)',
+en:{errOldBackend:'The server is still running an old version — paste the new Code.gs and deploy a new version',
+perfEyebrow:'System speed',perfDesc:'Frequently opened data (schedules, names, announcements) is kept in server memory for 1–5 minutes, making pages load several times faster and letting many students in at once. Edits made in the admin panel update instantly — if you edit the Sheet directly and do not see the change, press this button.',btnClearCache:'🔄 Clear data cache',cacheCleared:'Cache cleared — every device will see the latest data ✅',schedLoadFail:'Could not load the exam schedule',emptySubNet:'Your internet may be slow or disconnected — check your Wi-Fi and try again',btnRetry:'🔄 Try again',
+errTimeout:'The server took too long to respond — please try again',errHttp:'Could not reach the server',errBusy:'The system is busy with many users right now — please wait a moment and try again',errNetwork:'No internet connection — please check your Wi-Fi and try again',errNoApi:'API_URL has not been set in index.html',netOffline:'📡 You are offline — the page will resume automatically when the connection returns',netBack:'Back online ✅',netUsingCache:'Unstable connection — showing the last saved schedule',copyManual:'Press and hold the code to copy it',imgDimOk:'✓ Image size {w} x {h} px',imgDimBig:'⚠ Image is {w} x {h} px — larger than needed (recommended {r} px wide). Resize it to load much faster',imgDimSmall:'⚠ Image is only {w} x {h} px and may look blurry on large screens (recommended {r} px wide)',
 appTitle:'Final Exam System',schoolName:'Thanakhan Oomsin School',logout:'Log out',
 welcome:'WELCOME',sideTitle:'Final Exam System<br>Thanakhan Oomsin School',sideDesc:'Log in to view your final exam schedule, set reminders before each exam, and enter the exam room right on time.',
 pillSafe:'🛡️ Secure',pillReliable:'✅ Reliable',pillFor:'🎓 For students & teachers',fpEasy:'👍 Easy to use',fpStudents:'🎓 Built for students',
@@ -1281,7 +1351,7 @@ function applyI18n(){
   document.title=t('appTitle')+' - '+t('schoolName');
   updateFooterYear();
 }
-function updateFooterYear(){const y=document.getElementById('sf-year');if(y){const n=new Date().getFullYear();y.textContent=String(uiLang==='en'?n:n+543);}}
+function updateFooterYear(){const y=document.getElementById('sf-year');if(y){const n=thaiParts(nowMs()).y;y.textContent=String(uiLang==='en'?n:n+543);}}
 function toggleLanguage(){uiLang=uiLang==='th'?'en':'th';try{localStorage.setItem('uiLang',uiLang);}catch(e){}applyI18n();refreshDynamicForLang();}
 function classOptionsHtml(withPlan){return classData.map(function(cd){return '<option value="'+cd.cls+'">'+cd.cls+(withPlan?' ('+planName(cd)+')':'')+'</option>';}).join('');}
 function rebuildClassSelect(id,phKey,withPlan,allKey){
@@ -1456,21 +1526,20 @@ function escHtml(str){return String(str==null?'':str).replace(/&/g,'&amp;').repl
 // ถ้ากันแค่ ' อย่างเดิม ชื่อวิชาที่มีเครื่องหมาย " จะทำให้ attribute ขาดกลางคัน ปุ่มกดไม่ทำงาน
 function jsAttr(v){return String(v==null?'':v).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/&/g,'&amp;').replace(/"/g,'&quot;');}
 // คืนค่า YYYY-MM-DD ตามเวลาท้องถิ่นของเครื่อง (ไม่ใช้ toISOString ซึ่งอิงเวลา UTC — ประเทศไทย UTC+7 ทำให้ช่วงเที่ยงคืน-7โมงเช้า วันที่จะเพี้ยนไปเป็นเมื่อวาน)
-function localISODate(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;}
+function localISODate(d){const p=thaiParts(d instanceof Date?d.getTime():nowMs());return p.y+'-'+pad2(p.mo)+'-'+pad2(p.d);}
 function formatDate(d){if(!d)return'';const p=d.split('-');if(p.length!==3)return d;
   if(uiLang==='en'){const me=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return `${parseInt(p[2])} ${me[parseInt(p[1])]} ${parseInt(p[0])}`;}
   const m=['','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];return `${parseInt(p[2])} ${m[parseInt(p[1])]} ${parseInt(p[0])+543}`;}
 function checkExamStatus(dateStr,timeStr){
   if(!dateStr||!timeStr)return{text:t('stNoTime'),code:'unknown',badgeClass:'status-unknown',btnClass:'enter-btn-passed',canEnter:false};
-  const now=new Date();
-  try{const p=timeStr.split('-'),start=new Date(`${dateStr}T${p[0].trim()}:00`),end=new Date(`${dateStr}T${p[1].trim()}:00`);
-  // ถ้าครูพิมพ์เวลาผิดรูปแบบในชีท (เช่น 09.00-10.30) ต้องแจ้งว่าข้อมูลผิด
-  // ไม่ใช่ปล่อยให้ขึ้น "รอสอบ" ค้างไว้ตลอดกาลจนนักเรียนพลาดสอบ
-  if(isNaN(start.getTime())||isNaN(end.getTime()))return{text:t('stError'),code:'unknown',badgeClass:'nb-badge status-unknown',btnClass:'enter-btn-passed',canEnter:false};
-  if(now>end)return{text:t('stPassed'),code:'passed',badgeClass:'nb-badge status-passed',btnClass:'enter-btn-passed',canEnter:false};
-  if(now>=start)return{text:t('stActive'),code:'active',badgeClass:'nb-badge status-active',btnClass:'enter-btn-active',canEnter:true};
-  return{text:t('stWaiting'),code:'waiting',badgeClass:'nb-badge status-waiting',btnClass:'enter-btn-waiting',canEnter:true};}
-  catch(e){return{text:t('stError'),code:'unknown',badgeClass:'nb-badge status-unknown',btnClass:'enter-btn-passed',canEnter:false};}
+  // เวลาสอบเป็นเวลาไทยเสมอ + เทียบกับนาฬิกาที่ปรับตามเซิร์ฟเวอร์แล้ว (ไม่เชื่อนาฬิกาเครื่อง)
+  // ถ้าครูพิมพ์เวลาผิดจนอ่านไม่ออก ต้องแจ้งว่าข้อมูลผิด ไม่ใช่ปล่อยให้ขึ้น "รอสอบ" ค้างไว้
+  const et=examTimes(dateStr,timeStr);
+  if(!et)return{text:t('stError'),code:'unknown',badgeClass:'nb-badge status-unknown',btnClass:'enter-btn-passed',canEnter:false};
+  const now=nowMs();
+  if(now>et.end)return{text:t('stPassed'),code:'passed',badgeClass:'nb-badge status-passed',btnClass:'enter-btn-passed',canEnter:false};
+  if(now>=et.start)return{text:t('stActive'),code:'active',badgeClass:'nb-badge status-active',btnClass:'enter-btn-active',canEnter:true};
+  return{text:t('stWaiting'),code:'waiting',badgeClass:'nb-badge status-waiting',btnClass:'enter-btn-waiting',canEnter:true};
 }
 // ปุ่ม "เข้าสอบ" ของวิชาที่สอบไปแล้ว ยังกดได้อยู่เสมอ (ไม่ปิดปุ่มแบบเดิม) — เผื่อนักเรียนมาสอบย้อนหลัง โดยครูจะเป็นคนพิมพ์รหัสแอดมินให้เอง (เซิร์ฟเวอร์เป็นผู้ตัดสินใจอนุญาตจริง ไม่ใช่ฝั่งนี้)
 function examBtnDisabled(s){return s.code==='passed'?false:!s.canEnter;}
@@ -1481,11 +1550,11 @@ function handleScriptError(error){Swal.close();Swal.fire({icon:'error',title:t('
 /* ── COUNTDOWN ── */
 function msToHHMMSS(ms){if(ms<0)return'00:00';const h=Math.floor(ms/3600000),m=Math.floor((ms%3600000)/60000),s=Math.floor((ms%60000)/1000);const mm=String(m).padStart(2,'0'),ss=String(s).padStart(2,'0');return h>0?`${h}:${mm}:${ss}`:`${mm}:${ss}`;}
 function getCountdownText(dateStr,timeStr){
-  if(!dateStr||!timeStr)return null;
-  try{const now=new Date(),p=timeStr.split('-'),start=new Date(`${dateStr}T${p[0].trim()}:00`),end=new Date(`${dateStr}T${p[1].trim()}:00`);
-  if(isNaN(start.getTime())||isNaN(end.getTime()))return null;
-  if(now>end)return null;if(now>=start)return{label:t('cdLeft'),ms:end-now,type:'active'};return{label:t('cdIn'),ms:start-now,type:'waiting'};}
-  catch(e){return null;}
+  const et=examTimes(dateStr,timeStr);if(!et)return null;
+  const now=nowMs();
+  if(now>et.end)return null;
+  if(now>=et.start)return{label:t('cdLeft'),ms:et.end-now,type:'active'};
+  return{label:t('cdIn'),ms:et.start-now,type:'waiting'};
 }
 
 /* ── NOTIFICATIONS ── */
@@ -1496,7 +1565,7 @@ async function toggleNotification(cardEl){
   let perm=Notification.permission;
   if(perm==='default')perm=await Notification.requestPermission();
   if(perm!=='granted'){Swal.fire({icon:'warning',title:t('notifDeniedTitle'),text:t('notifDeniedText')});return;}
-  const p=timeStr.split('-'),start=new Date(`${dateStr}T${p[0].trim()}:00`),delay=start.getTime()-15*60*1000-Date.now();
+  const p=timeStr.split('-'),et=examTimes(dateStr,timeStr),delay=et?et.start-15*60*1000-nowMs():-1;
   if(delay<=0){showToast('warning',t('notifTooLate'));return;}
   scheduledNotifs[row]=setTimeout(function(){
     try{new Notification(t('notifTitle'),{body:subject+'\n'+tf('notifBody',{t:p[0].trim()}),icon:'https://i.postimg.cc/ydtX6mMS/logo.png'});}catch(e){}
@@ -1576,6 +1645,8 @@ function initApp(){
   window.addEventListener('offline',updateNetBanner);
   window.addEventListener('online',function(){updateNetBanner();showToast('success',t('netBack'));catchUpNow();});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)catchUpNow();});
+  // Safari เก็บหน้าไว้ในหน่วยความจำตอนกดย้อนกลับจากหน้าข้อสอบ ตัวจับเวลาหยุดนิ่ง -> ดึงข้อมูลใหม่ทันที
+  window.addEventListener('pageshow',function(e){if(e&&e.persisted)catchUpNow();});
   updateNetBanner();
   try{const _th=localStorage.getItem('uiTheme');if(_th==='neon'){document.documentElement.classList.add('neon','dark');}else if(_th&&_th!=='neo'){document.documentElement.classList.add(_th);}}catch(e){}
   if(document.documentElement.classList.contains('dark'))document.getElementById('dark-toggle').innerText='☀️';
@@ -1615,41 +1686,54 @@ function setLoginRole(role){
     document.getElementById('login-form-'+r).style.display=role===r?'':'none';
   });
 }
-function onLoginClassChange(){
-  const cls=document.getElementById('login-class').value;
-  const nameSel=document.getElementById('login-name');
-  nameSel.disabled=true;nameSel.innerHTML='<option value="">'+t('optLoadingNames')+'</option>';
-  if(!cls)return;
+function readNamesCache(cls){try{const r=localStorage.getItem('namesCache_'+cls);const a=r?JSON.parse(r):null;return (Array.isArray(a)&&a.length)?a:null;}catch(e){return null;}}
+function writeNamesCache(cls,list){try{localStorage.setItem('namesCache_'+cls,JSON.stringify(list||[]));}catch(e){}}
+function fillNameSelect(sel,list,keep){
+  if(keep===undefined)keep=sel.value;
+  sel.innerHTML='<option value="" disabled'+(keep?'':' selected')+'>'+t('optSelectName')+'</option>'+list.map(function(s){return '<option value="'+encAttr(s.token)+'"'+(String(s.token)===String(keep)?' selected':'')+'>'+escHtml(s.label)+'</option>';}).join('');
+  sel.disabled=false;
+}
+function loadNamesInto(sel,cls,channel,keep,onDone){
+  const rid=nextReq(channel);
+  if(!cls){sel.disabled=true;sel.innerHTML='<option value="">'+t('optSelectClassFirst')+'</option>';return;}
+  // แสดงรายชื่อที่เคยโหลดไว้ในเครื่องทันที แล้วค่อยอัปเดตจากเซิร์ฟเวอร์เบื้องหลัง (เน็ตช้าก็เลือกชื่อได้เลย)
+  const cached=readNamesCache(cls);
+  if(cached)fillNameSelect(sel,cached,keep||'');
+  else{sel.disabled=true;sel.innerHTML='<option value="">'+t('optLoadingNames')+'</option>';}
   callAPI('getStudentsForClass',{className:cls}).then(function(res){
-    if(res.success&&res.students&&res.students.length){
-      nameSel.innerHTML='<option value="" selected disabled>'+t('optSelectName')+'</option>'+res.students.map(s=>`<option value="${s.token}">${encAttr(s.label)}</option>`).join('');
-      nameSel.disabled=false;
-    }else{
-      nameSel.innerHTML='<option value="">'+t('optNoNames')+'</option>';
-    }
-  }).catch(function(){nameSel.innerHTML='<option value="">'+t('optLoadFail')+'</option>';});
+    const okList=res.success&&res.students&&res.students.length;
+    if(okList)writeNamesCache(cls,res.students);   // เก็บไว้เสมอ แม้จะมาช้า
+    if(!isLatest(channel,rid))return;   // ระหว่างรอ ผู้ใช้เปลี่ยนห้องไปแล้ว ห้ามเอารายชื่อห้องเก่ามาทับ
+    if(okList){
+      if(!cached||JSON.stringify(cached)!==JSON.stringify(res.students)){
+        // ถ้าชื่อที่เลือกไว้จากแคช ตอนนี้กลายเป็นคนละคน (ครูแทรก/ลบแถวในชีท) ให้ล้างการเลือก กันเข้าผิดคน
+        let pick=sel.value||keep||'';
+        if(pick&&cached){const o=cached.filter(function(s){return String(s.token)===String(pick);})[0],n=res.students.filter(function(s){return String(s.token)===String(pick);})[0];if(o&&(!n||n.label!==o.label))pick='';}
+        fillNameSelect(sel,res.students,pick);
+      }
+    }else if(!cached){sel.disabled=true;sel.innerHTML='<option value="">'+t('optNoNames')+'</option>';}
+    if(onDone)onDone();
+  }).catch(function(){if(isLatest(channel,rid)&&!cached){sel.disabled=true;sel.innerHTML='<option value="">'+t('optLoadFail')+'</option>';}});
+  return cached;
+}
+function onLoginClassChange(){
+  loadNamesInto(document.getElementById('login-name'),document.getElementById('login-class').value,'names');
 }
 function renderLoginQuickAccess(){
   try{
     const raw=localStorage.getItem('lastLogin');if(!raw)return;
     const{className,token,label}=JSON.parse(raw);if(!className||!token||!label)return;
     const box=document.getElementById('login-quick-access');
-    box.innerHTML=`<button type="button" onclick="applyLoginQuickAccess('${encAttr(className)}','${encAttr(token)}')" class="nb-btn nb-btn-white" style="width:100%;font-size:12px;padding:11px 14px;justify-content:flex-start;gap:8px;">${t('lastLoginLabel')} <b>${encAttr(className)} · ${encAttr(label)}</b></button>`;
+    box.innerHTML=`<button type="button" onclick="applyLoginQuickAccess('${jsAttr(className)}','${jsAttr(token)}')" class="nb-btn nb-btn-white" style="width:100%;font-size:12px;padding:11px 14px;justify-content:flex-start;gap:8px;">${t('lastLoginLabel')} <b>${escHtml(className)} · ${escHtml(label)}</b></button>`;
     box.style.display='';
   }catch(e){}
 }
 function applyLoginQuickAccess(className,token){
   setLoginRole('student');
   document.getElementById('login-class').value=className;
-  const nameSel=document.getElementById('login-name');
-  nameSel.disabled=true;nameSel.innerHTML='<option value="">'+t('optLoadingNames')+'</option>';
-  callAPI('getStudentsForClass',{className}).then(function(res){
-    if(res.success&&res.students&&res.students.length){
-      nameSel.innerHTML='<option value="" disabled>'+t('optSelectName')+'</option>'+res.students.map(s=>`<option value="${s.token}" ${s.token===token?'selected':''}>${encAttr(s.label)}</option>`).join('');
-      nameSel.disabled=false;
-    }
-    const pwEl=document.getElementById('login-student-password');if(pwEl)pwEl.focus();
-  }).catch(function(){});
+  const pwEl=document.getElementById('login-student-password');
+  const cached=loadNamesInto(document.getElementById('login-name'),className,'names',token,function(){if(pwEl&&!cached)pwEl.focus();});
+  if(pwEl&&cached)pwEl.focus();
 }
 function getDeviceId(){
   try{
@@ -1738,13 +1822,21 @@ function onProctorClassChange(){
 }
 function loadProctorExams(){
   const cls=document.getElementById('proctor-class').value;
+  const rid=nextReq('proctor');
   if(!cls){currentProctorExams=[];renderProctorExams();return;}
-  Swal.fire({title:t('loadingSchedule'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+  if(proctorCache[cls]){currentProctorExams=proctorCache[cls];renderProctorExams();}
+  else{currentProctorExams=[];const g=document.getElementById('proctor-grid');if(g)g.innerHTML=skeletonCards(3);}
   callAPI('getProctorExams',{password:currentSession?currentSession.password:'',className:cls}).then(function(res){
-    Swal.close();
-    if(res&&res.success){currentProctorExams=res.exams||[];renderProctorExams();}
+    // คำตอบที่มาช้ายังใช้ได้กับห้องของมันเอง -> เก็บไว้ สลับกลับมาจะขึ้นทันที
+    if(res&&res.success)proctorCache[cls]=res.exams||[];
+    // แต่ถ้าระหว่างรอ ผู้คุมสอบเปลี่ยนห้องไปแล้ว ห้ามเอารหัสผ่านของห้องเก่ามาแสดงเด็ดขาด
+    if(!isLatest('proctor',rid))return;
+    if(res&&res.success){currentProctorExams=proctorCache[cls];renderProctorExams();}
     else{forceLogoutToLogin((res&&res.message)||t('reLogin'));}
-  }).catch(handleScriptError);
+  }).catch(function(err){
+    if(!isLatest('proctor',rid))return;
+    if(proctorCache[cls])showToast('warning',t('netUsingCache'));else handleScriptError(err);
+  });
 }
 function buildProctorCardHTML(ex,ci){
   const strip=STRIP_COLORS[ci%STRIP_COLORS.length];
@@ -1799,7 +1891,9 @@ function updateProctorStatuses(){
   document.querySelectorAll('#proctor-grid .pr-card, #proctor-grid .prt-row').forEach(function(card){
     const s=checkExamStatus(card.dataset.date,card.dataset.time);
     const badge=card.querySelector('.pr-status');
-    if(badge){badge.className='pr-status '+(s.badgeClass.indexOf('nb-badge')>-1?s.badgeClass:'nb-badge '+s.badgeClass);badge.style.fontSize='10px';badge.innerHTML=s.code==='active'?`<span class="pulse-dot"></span>${s.text}`:s.text;}
+    setCls(badge,'pr-status '+(s.badgeClass.indexOf('nb-badge')>-1?s.badgeClass:'nb-badge '+s.badgeClass));
+    if(badge&&badge.style.fontSize!=='10px')badge.style.fontSize='10px';
+    setHTML(badge,s.code==='active'?'<span class="pulse-dot"></span>'+s.text:s.text);
     if(card.tagName==='TR'){
       card.classList.toggle('rt-today',card.dataset.date===todayISO&&s.code!=='passed'&&s.code!=='active');
       card.classList.toggle('rt-active',s.code==='active');
@@ -1859,12 +1953,12 @@ function broadcastExamPassword(examRow){
     }
   });
 }
-let bcTimer=null,lastBroadcastId=null;
+let bcTimer=null,lastBroadcastId=null,bcBusy=false,bcTick=0;
 function startBroadcastPolling(){
   stopBroadcastPolling();
   if(!currentSession||currentSession.role!=='student')return;
   try{lastBroadcastId=localStorage.getItem('seenBc_'+currentSession.className)||null;}catch(e){}
-  bcTimer=setInterval(pollBroadcast,20000);
+  bcTimer=setInterval(function(){pollBroadcast(true);},20000);
   pollBroadcast();
 }
 function stopBroadcastPolling(){if(bcTimer){clearInterval(bcTimer);bcTimer=null;}}
@@ -1872,21 +1966,25 @@ function stopBroadcastPolling(){if(bcTimer){clearInterval(bcTimer);bcTimer=null;
 // นอกช่วงนั้นไม่มีรหัสผ่านให้รับอยู่แล้ว การยิงทุก 20 วินาทีตลอดวันทำให้
 // Apps Script ชนเพดาน simultaneous executions ตอนนักเรียนหลายร้อยคนเปิดหน้าพร้อมกัน
 function inBroadcastWindow(){
-  const now=Date.now();
+  const now=nowMs();
   return currentScheduleExams.some(function(ex){
-    if(!ex.date||!ex.time)return false;
-    const p=String(ex.time).split('-');if(p.length<2)return false;
-    const s=new Date(`${ex.date}T${p[0].trim()}:00`),e=new Date(`${ex.date}T${p[1].trim()}:00`);
-    if(isNaN(s.getTime())||isNaN(e.getTime()))return false;
-    return now>=s.getTime()-30*60000 && now<=e.getTime()+10*60000;  // ก่อนสอบ 30 นาที ถึงหลังหมดเวลา 10 นาที
+    const et=examTimes(ex.date,ex.time);
+    return !!et&&now>=et.start-30*60000&&now<=et.end+10*60000;  // ก่อนสอบ 30 นาที ถึงหลังหมดเวลา 10 นาที
   });
 }
-function pollBroadcast(){
+function pollBroadcast(fromTimer){
   if(!currentSession||currentSession.role!=='student'){stopBroadcastPolling();return;}
   if(document.getElementById('schedule-view').style.display==='none')return;
   if(!inBroadcastWindow())return;
   if(document.hidden)return;   // หน้าจอไม่ได้แสดงอยู่ ไม่ต้องยิง API ให้เปลืองโควตา/แบตเตอรี่
-  callAPI('getBroadcast',{className:currentSession.className}).then(function(res){
+  // เน็ตช้า: รอบก่อนยังไม่ตอบก็ไม่ยิงเพิ่ม (เดิมคำขอกองซ้อนกันจนเน็ตยิ่งช้า) และยิงห่างขึ้นเท่าตัว
+  if(bcBusy)return;
+  if(fromTimer&&isSlowNet()&&(++bcTick%2))return;
+  bcBusy=true;
+  const cls=currentSession.className;
+  callAPI('getBroadcast',{className:cls},{poll:true}).then(function(res){
+    bcBusy=false;
+    if(!currentSession||currentSession.className!==cls)return;
     if(!res||!res.success||!res.broadcast)return;
     const b=res.broadcast;
     if(b.id&&b.id!==lastBroadcastId){
@@ -1900,15 +1998,15 @@ function pollBroadcast(){
           <div style="font-size:12px;color:#888;font-weight:600;margin-top:10px;">${t('bcPopupNote')}</div>`,
         confirmButtonText:t('btnGotIt'),confirmButtonColor:'#8A5A12'});
     }
-  }).catch(function(){});
+  }).catch(function(){bcBusy=false;});
 }
 
 /* ── ANNOUNCEMENTS (student: badge + polling + viewer) ── */
-let announceTimer=null,lastAnnounceCount=null;
+let announceTimer=null,lastAnnounceCount=null,annBusy=false,annTick=0;
 function startAnnouncePolling(){
   stopAnnouncePolling();
   if(!currentSession||currentSession.role!=='student')return;
-  announceTimer=setInterval(function(){pollAnnouncements(currentSession.className);},60000);
+  announceTimer=setInterval(function(){if(currentSession)pollAnnouncements(currentSession.className,true);},60000);
 }
 function stopAnnouncePolling(){if(announceTimer){clearInterval(announceTimer);announceTimer=null;}}
 function seenAnnounceKey(cls){return 'seenAnnounce_'+cls;}
@@ -1926,16 +2024,19 @@ function updateAnnounceBadge(n){
   const b=document.getElementById('announce-badge');if(!b)return;
   if(n>0){b.style.display='';b.innerText=n>99?'99+':String(n);}else{b.style.display='none';}
 }
-function pollAnnouncements(className){
-  if(!className||document.hidden)return;
-  callAPI('getAnnouncementsForClass',{className:className}).then(function(res){
-    if(!res||!res.success)return;
+function pollAnnouncements(className,fromTimer){
+  if(!className||document.hidden||annBusy)return;
+  if(fromTimer&&isSlowNet()&&(++annTick%2))return;
+  annBusy=true;
+  callAPI('getAnnouncementsForClass',{className:className},{poll:true}).then(function(res){
+    annBusy=false;
+    if(!res||!res.success||currentStudentClass!==className)return;
     const seen=getSeenAnnounceIds(className);
     const unseenCount=res.announcements.filter(function(a){return seen.indexOf(a.id)===-1;}).length;
     updateAnnounceBadge(unseenCount);
     if(lastAnnounceCount!==null&&unseenCount>lastAnnounceCount)playChime('notify');
     lastAnnounceCount=unseenCount;
-  }).catch(function(){});
+  }).catch(function(){annBusy=false;});
 }
 function openAnnouncementsViewer(){
   const cls=currentStudentClass;if(!cls)return;
@@ -1950,7 +2051,7 @@ function openAnnouncementsViewer(){
         if(!res.announcements.length){body.innerHTML=`<div style="font-size:13px;color:#888;padding:8px;">${t('studentAnnounceEmpty')}</div>`;return;}
         body.innerHTML=res.announcements.map(function(a){
           const d=new Date(a.ts);
-          const tm=isNaN(d.getTime())?a.ts:(formatDate(localISODate(d))+' '+d.toLocaleTimeString(uiLang==='en'?'en-GB':'th-TH',{hour:'2-digit',minute:'2-digit'}));
+          const tm=isNaN(d.getTime())?a.ts:(formatDate(localISODate(d))+' '+hhmmTH(d));
           return `<div style="padding:12px;background:#fffbe8;border:2px solid var(--yellow);border-radius:12px;margin-bottom:10px;">
             <div style="font-weight:700;font-size:14px;line-height:1.6;white-space:pre-wrap;">${escHtml(a.message)}</div>
             <div style="font-size:11px;color:#a08000;font-weight:700;margin-top:6px;">🕐 ${tm}</div>
@@ -1964,7 +2065,7 @@ function openAnnouncementsViewer(){
 }
 
 /* ── ATTENDANCE (auto check-in) ── */
-let attTimer=null;
+let attTimer=null,attCurrentRow=null,attBusy=false;
 function openAttendance(examRow){
   const ex=(currentProctorExams.find(function(e){return e.row===examRow;}))||(typeof allAdminExams!=='undefined'?allAdminExams.find(function(e){return e.row===examRow;}):null);
   const cls=ex?ex.className:'';
@@ -1974,16 +2075,20 @@ function openAttendance(examRow){
     html:`<div style="font-weight:700;color:#555;font-size:13px;margin-bottom:10px;">${escHtml(subject)}</div><div id="att-body" style="text-align:left;max-height:50vh;overflow:auto;">${t('loadingShort')}</div>`,
     width:Math.min(520,window.innerWidth-24),
     showConfirmButton:false,showCloseButton:true,
-    didOpen:function(){loadAttendance(cls,examRow);attTimer=setInterval(function(){if(!document.hidden)loadAttendance(cls,examRow,true);},20000);},
-    willClose:function(){if(attTimer){clearInterval(attTimer);attTimer=null;}}
+    didOpen:function(){attCurrentRow=examRow;loadAttendance(cls,examRow);attTimer=setInterval(function(){if(!document.hidden)loadAttendance(cls,examRow,true);},20000);},
+    willClose:function(){attCurrentRow=null;if(attTimer){clearInterval(attTimer);attTimer=null;}}
   });
 }
 function loadAttendance(className,examRow,silent){
-  callAPI('getAttendance',{password:currentSession?currentSession.password:'',className:className,examRow:examRow}).then(function(res){
+  if(silent&&attBusy)return;
+  attBusy=true;
+  callAPI('getAttendance',{password:currentSession?currentSession.password:'',className:className,examRow:examRow},silent?{poll:true}:undefined).then(function(res){
+    attBusy=false;
+    if(attCurrentRow!==examRow)return;   // ปิดหน้าต่างนี้ไปแล้ว หรือเปิดของวิชาอื่นอยู่
     const body=document.getElementById('att-body');if(!body)return;
     if(!res||!res.success){body.innerHTML=`<div style="color:#c0392b;font-size:13px;">${(res&&res.message)||t('errTitle')}</div>`;return;}
     const pct=res.total>0?Math.round(res.enteredCount/res.total*100):0;
-    const enteredHtml=res.entered.length?res.entered.map(function(e){const tm=e.ts?new Date(e.ts).toLocaleTimeString(uiLang==='en'?'en-GB':'th-TH',{hour:'2-digit',minute:'2-digit'}):'';return `<div style="display:flex;justify-content:space-between;padding:6px 10px;background:#FDF4E6;border-radius:8px;margin-bottom:5px;font-size:13px;"><span style="font-weight:700;">✅ ${escHtml(e.name)}</span><span style="color:#888;font-size:11px;">${tm}</span></div>`;}).join(''):`<div style="font-size:12px;color:#888;padding:6px 10px;">${t('attNone')}</div>`;
+    const enteredHtml=res.entered.length?res.entered.map(function(e){const tm=e.ts?hhmmTH(new Date(e.ts)):'';return `<div style="display:flex;justify-content:space-between;padding:6px 10px;background:#FDF4E6;border-radius:8px;margin-bottom:5px;font-size:13px;"><span style="font-weight:700;">✅ ${escHtml(e.name)}</span><span style="color:#888;font-size:11px;">${tm}</span></div>`;}).join(''):`<div style="font-size:12px;color:#888;padding:6px 10px;">${t('attNone')}</div>`;
     const missingHtml=res.missing.length?res.missing.map(function(n){return `<div style="padding:6px 10px;background:#fff5f0;border-radius:8px;margin-bottom:5px;font-size:13px;font-weight:700;color:#a04;">⬜ ${escHtml(n)}</div>`;}).join(''):`<div style="font-size:12px;color:#2a8;font-weight:700;padding:6px 10px;">${t('attAllIn')}</div>`;
     body.innerHTML=`
       <div style="font-weight:800;font-size:20px;margin-bottom:10px;">${res.enteredCount} / ${res.total} <span style="font-size:12px;font-weight:600;color:#888;">(${pct}%)</span></div>
@@ -1991,11 +2096,11 @@ function loadAttendance(className,examRow,silent){
       ${enteredHtml}
       <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#a04;margin:12px 0 6px;">${t('attMissing')}</div>
       ${missingHtml}`;
-  }).catch(function(){const body=document.getElementById('att-body');if(body&&!silent)body.innerHTML=`<div style="color:#c0392b;font-size:13px;">${t('serverErr')}</div>`;});
+  }).catch(function(){attBusy=false;if(attCurrentRow!==examRow)return;const body=document.getElementById('att-body');if(body&&!silent)body.innerHTML=`<div style="color:#c0392b;font-size:13px;">${t('serverErr')}</div>`;});
 }
 
 /* ── PROJECTOR MODE ── */
-let projectorRow=null,projectorClass=null,prjAttTimer=null;
+let projectorRow=null,projectorClass=null,prjAttTimer=null,prjBusy=false;
 function openProjector(examRow){
   const ex=currentProctorExams.find(function(e){return e.row===examRow;})||(typeof allAdminExams!=='undefined'?allAdminExams.find(function(e){return e.row===examRow;}):null);
   if(!ex)return;
@@ -2014,6 +2119,7 @@ function closeProjector(){
   projectorRow=null;projectorClass=null;
   if(prjAttTimer){clearInterval(prjAttTimer);prjAttTimer=null;}
   document.getElementById('projector-overlay').style.display='none';
+  ['prj-pw','prj-subject','prj-class','prj-att','prj-cd'].forEach(function(id){const e=document.getElementById(id);if(e)e.textContent='';});
   try{const fe=document.fullscreenElement||document.webkitFullscreenElement;const xf=document.exitFullscreen||document.webkitExitFullscreen;if(fe&&xf){const p=xf.call(document);if(p&&p.catch)p.catch(function(){});}}catch(e){}
 }
 function updateProjector(){
@@ -2031,11 +2137,14 @@ function updateProjector(){
   }
 }
 function loadPrjAttendance(){
-  if(projectorRow===null)return;
-  callAPI('getAttendance',{password:currentSession?currentSession.password:'',className:projectorClass,examRow:projectorRow}).then(function(res){
-    const el=document.getElementById('prj-att');if(!el||projectorRow===null)return;
+  if(projectorRow===null||prjBusy||document.hidden)return;
+  prjBusy=true;
+  const row=projectorRow;
+  callAPI('getAttendance',{password:currentSession?currentSession.password:'',className:projectorClass,examRow:row},{poll:true}).then(function(res){
+    prjBusy=false;
+    const el=document.getElementById('prj-att');if(!el||projectorRow!==row)return;
     if(res&&res.success)el.innerText=`👥 ${t('prjEntered')} ${res.enteredCount} / ${res.total}`;
-  }).catch(function(){});
+  }).catch(function(){prjBusy=false;});
 }
 
 /* ── STUDENT-VIEW PREVIEW (for admin & proctor) ── */
@@ -2081,6 +2190,15 @@ function forceLogoutToLogin(msg){
   // เคลียร์ตัวตั้งเวลาแจ้งเตือนของคนเดิม ไม่งั้นถ้าคนถัดไปมาล็อกอินในเครื่องเดียวกัน จะมีเด้งแจ้งเตือนของคนก่อน
   Object.keys(scheduledNotifs).forEach(function(k){clearTimeout(scheduledNotifs[k]);delete scheduledNotifs[k];});
   Object.keys(lastStatusByKey).forEach(function(k){delete lastStatusByKey[k];});
+  Object.keys(proctorCache).forEach(function(k){delete proctorCache[k];});
+  // ล้างข้อมูลลับออกจากหน้าเว็บให้หมด — เดิมแค่ซ่อนไว้ รหัสผ่านวิชายังอยู่ใน HTML
+  // ถ้าครูใช้เครื่องร่วมกับนักเรียน นักเรียนกด Inspect บน Chromebook ก็เห็นรหัสผ่านทุกวิชา
+  sessionEpoch++;
+  Object.keys(reqSeq).forEach(function(k){reqSeq[k]++;});   // คำตอบที่ยังไม่มาถึง ให้ทิ้งทั้งหมด
+  allAdminExams=[];currentProctorExams=[];
+  ['admin-grid','proctor-grid','admin-stats-bar','announce-admin-list'].forEach(function(id){const e=document.getElementById(id);if(e)e.innerHTML='';});
+  ['prj-pw','prj-subject','prj-class','prj-att','prj-cd'].forEach(function(id){const e=document.getElementById(id);if(e)e.textContent='';});
+  document.querySelectorAll('#admin-tab-add input,#admin-tab-announce textarea,#admin-tab-settings input[type=url]').forEach(function(i){i.value='';});
   hide('landing-view');hide('schedule-view');hide('proctor-view');document.getElementById('admin-view').style.display='none';
   const spw=document.getElementById('login-student-password');if(spw)spw.value='';
   const tpw=document.getElementById('login-teacher-password');if(tpw)tpw.value='';
@@ -2097,10 +2215,11 @@ function updateHeaderAuthUI(){
 /* ── CLOCK ── */
 function startClock(){if(clockInterval)clearInterval(clockInterval);updateClock();clockInterval=setInterval(updateClock,1000);}
 function updateClock(){
-  const loc=uiLang==='en'?'en-GB':'th-TH';
-  const now=new Date(),ts=now.toLocaleTimeString(loc,{hour12:false}),ds=now.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const e=function(id,v){const el=document.getElementById(id);if(el)el.innerText=v;};
-  e('student-clock',ts);e('hero-clock-mobile',ts);e('hero-date-mobile',ds);e('hero-clock-desktop',ts);e('hero-date-desktop',ds);
+  const now=nowMs(),p=thaiParts(now);
+  const ts=pad2(p.h)+':'+pad2(p.mi)+':'+pad2(p.s);
+  const ds=longDateTH(new Date(now));
+  ['student-clock','hero-clock-mobile','hero-clock-desktop'].forEach(function(id){setTxt(document.getElementById(id),ts);});
+  ['hero-date-mobile','hero-date-desktop'].forEach(function(id){setTxt(document.getElementById(id),ds);});
   if(document.getElementById('schedule-view').style.display!=='none'){
     updateExamStatusesUI();
     updateNextExamCountdown();
@@ -2167,41 +2286,58 @@ function openSchedule(className,planLabel){
   // เปิดซ้ำจึงขึ้นทันทีไม่ต้องรอ และถ้าเน็ตโรงเรียนสะดุด นักเรียนก็ยังเห็นตารางล่าสุด
   // (แคชนี้ไม่มีรหัสผ่านหรือลิงก์ข้อสอบ เพราะ getScheduleForClass ไม่ส่งมาให้อยู่แล้ว)
   const cached=readScheduleCache(className);
+  const rid=nextReq('sched');
   if(cached)renderScheduleCards(cached.exams);
-  else Swal.fire({title:t('loadingSchedule'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+  else showScheduleLoading();   // โครงร่างการ์ดแทนหน้าต่างโหลดบังทั้งจอ — เน็ตช้าก็ยังกดย้อนกลับ/ดูส่วนอื่นได้
   callAPI('getScheduleForClass',{className}).then(function(res){
-    if(!cached)Swal.close();
+    if(res.success)writeScheduleCache(className,res.exams);   // เก็บไว้เสมอ แม้จะมาช้า
+    if(!isLatest('sched',rid))return;
     if(!res.success){Swal.fire(t('errTitle'),res.message,'error');return;}
-    writeScheduleCache(className,res.exams);
     if(!cached||JSON.stringify(cached.exams)!==JSON.stringify(res.exams))renderScheduleCards(res.exams);
+    if(currentSession&&currentSession.role==='student')pollBroadcast();
   }).catch(function(err){
+    if(!isLatest('sched',rid))return;
     if(cached){showToast('warning',t('netUsingCache'));return;}
-    handleScriptError(err);
+    showScheduleLoadError(className);
   });
   startScheduleAutoRefresh(className);
   pollAnnouncements(className);
   startAnnouncePolling();
 }
 
+function showScheduleLoading(){
+  currentScheduleExams=[];
+  const g=document.getElementById('exam-grid');if(g)g.innerHTML=skeletonCards(3);
+  const s=document.getElementById('sched-summary');if(s)s.innerHTML='<span style="opacity:.7;">'+t('loadingSchedule')+'</span>';
+  ['today-alert','next-exam-card'].forEach(function(id){const e=document.getElementById(id);if(e){e.style.display='none';e.innerHTML='';}});
+}
+function showScheduleLoadError(className){
+  const g=document.getElementById('exam-grid');if(!g)return;
+  const s=document.getElementById('sched-summary');if(s)s.innerHTML='';
+  g.innerHTML=`<div class="empty-state"><div class="empty-icon">📡</div><div class="empty-text">${t('schedLoadFail')}</div><div class="empty-sub">${t('emptySubNet')}</div><button class="nb-btn nb-btn-main" style="margin-top:16px;" onclick="openSchedule('${jsAttr(className)}','')">${t('btnRetry')}</button></div>`;
+}
 function readScheduleCache(cls){try{const r=localStorage.getItem('schedCache_'+cls);if(!r)return null;const o=JSON.parse(r);return (o&&Array.isArray(o.exams))?o:null;}catch(e){return null;}}
 function writeScheduleCache(cls,exams){try{localStorage.setItem('schedCache_'+cls,JSON.stringify({ts:Date.now(),exams:exams||[]}));}catch(e){}}
 
 /* ── AUTO-REFRESH (student schedule silently re-syncs every 5 min) ── */
-let schedAutoTimer=null;
+let schedAutoTimer=null,schedBusy=false;
 function startScheduleAutoRefresh(className){
   stopScheduleAutoRefresh();
   schedAutoTimer=setInterval(function(){silentReloadSchedule(className);},5*60000);
 }
 function stopScheduleAutoRefresh(){if(schedAutoTimer){clearInterval(schedAutoTimer);schedAutoTimer=null;}}
 function silentReloadSchedule(className){
-  if(document.hidden)return;
-  callAPI('getScheduleForClass',{className}).then(function(res){
+  if(document.hidden||schedBusy)return;
+  schedBusy=true;
+  callAPI('getScheduleForClass',{className},{poll:true}).then(function(res){
+    schedBusy=false;
     if(!res||!res.success)return;
     writeScheduleCache(className,res.exams);
+    if(currentStudentClass!==className)return;   // เปลี่ยนห้องไปแล้ว ไม่ต้องวาดทับ
     const next=JSON.stringify(res.exams||[]);
     const cur=JSON.stringify(currentScheduleExams||[]);
     if(next!==cur){renderScheduleCards(res.exams);showToast('info',t('schedUpdated'));}
-  }).catch(function(){});
+  }).catch(function(){schedBusy=false;});
 }
 function backToLanding(){
   stopScheduleAutoRefresh();stopAnnouncePolling();
@@ -2286,15 +2422,11 @@ function applyScheduleView(){
 
 /* 🎯 NEXT EXAM — find the upcoming/active exam soonest by datetime */
 function getNextExam(){
-  const now=new Date();let best=null,bestStart=null;
+  const now=nowMs();let best=null,bestStart=null;
   currentScheduleExams.forEach(function(ex){
-    if(!ex.date||!ex.time)return;
-    const p=ex.time.split('-');if(p.length<2)return;
-    let start,end;
-    try{start=new Date(`${ex.date}T${p[0].trim()}:00`);end=new Date(`${ex.date}T${p[1].trim()}:00`);}catch(e){return;}
-    if(isNaN(start)||isNaN(end))return;
-    if(now>end)return; // already finished
-    if(best===null||start<bestStart){best=ex;bestStart=start;}
+    const et=examTimes(ex.date,ex.time);
+    if(!et||now>et.end)return;   // ข้อมูลผิด หรือสอบจบแล้ว
+    if(best===null||et.start<bestStart){best=ex;bestStart=et.start;}
   });
   return best;
 }
@@ -2329,13 +2461,17 @@ function updateTableStatuses(){
     tr.classList.toggle('rt-active',s.code==='active');
     tr.classList.toggle('rt-passed',s.code==='passed');
     const badge=tr.querySelector('.tbl-status');
-    if(badge){badge.className='tbl-status '+(s.badgeClass.indexOf('nb-badge')>-1?s.badgeClass:'nb-badge '+s.badgeClass);badge.style.fontSize='10px';badge.innerHTML=s.code==='active'?`<span class="pulse-dot"></span>${s.text}`:s.text;}
+    setCls(badge,'tbl-status '+(s.badgeClass.indexOf('nb-badge')>-1?s.badgeClass:'nb-badge '+s.badgeClass));
+    if(badge&&badge.style.fontSize!=='10px')badge.style.fontSize='10px';
+    setHTML(badge,s.code==='active'?'<span class="pulse-dot"></span>'+s.text:s.text);
     const btn=tr.querySelector('.tbl-enter');
-    if(btn){btn.disabled=examBtnDisabled(s);btn.className='nb-btn tbl-enter '+(s.code==='passed'?'enter-btn-makeup':(s.canEnter?'nb-btn-main':'enter-btn-passed'));btn.style.cssText='font-size:11px;padding:7px 12px;white-space:nowrap;';btn.innerText=examBtnLabel(s);}
+    setDis(btn,examBtnDisabled(s));
+    setCls(btn,'nb-btn tbl-enter '+(s.code==='passed'?'enter-btn-makeup':(s.canEnter?'nb-btn-main':'enter-btn-passed')));
+    setCss(btn,'font-size:11px;padding:7px 12px;white-space:nowrap;');setTxt(btn,examBtnLabel(s));
     const cd=tr.querySelector('.tbl-cd');
-    if(cd){const cinfo=getCountdownText(tr.dataset.date,tr.dataset.time);
-      if(cinfo){cd.style.display='';cd.style.color=cinfo.type==='active'?'#dc2626':'#b45309';cd.innerText=`⏱ ${cinfo.label} ${msToHHMMSS(cinfo.ms)}`;}
-      else{cd.style.display='none';}}
+    if(cd){const ci=getCountdownText(tr.dataset.date,tr.dataset.time);
+      setCss(cd,ci?('font-size:11px;font-weight:800;margin-top:3px;color:'+(ci.type==='active'?'#dc2626':'#b45309')+';'):'display:none;');
+      setTxt(cd,ci?('⏱ '+ci.label+' '+msToHHMMSS(ci.ms)):'');}
     checkStatusTransition('r'+tr.dataset.row,s.code,tr.dataset.subject);
   });
 }
@@ -2465,14 +2601,20 @@ function renderScheduleGrid(exams,todayISO){
 }
 
 function updateExamStatusesUI(){
+  // เรียกทุก 1 วินาที — เขียน DOM เฉพาะส่วนที่เปลี่ยนจริง (เดิมเขียนใหม่ทุกช่องทุกวินาที เครื่องเก่าจึงกระตุก)
   document.querySelectorAll('#exam-grid .exam-card').forEach(function(card){
     const s=checkExamStatus(card.dataset.date,card.dataset.time);
     const ct=getCountdownText(card.dataset.date,card.dataset.time);
     const badge=card.querySelector('.exam-status-badge'),btn=card.querySelector('.exam-enter-btn'),cd=card.querySelector('.exam-countdown');
-    if(badge){badge.className=`nb-badge exam-status-badge ${s.badgeClass}`;badge.innerHTML=s.code==='active'?`<span class="pulse-dot"></span>${s.text}`:s.text;}
-    if(btn){btn.className=`nb-btn exam-enter-btn ${examBtnClass(s)}`;btn.disabled=examBtnDisabled(s);btn.innerText=examBtnLabel(s);}
+    setCls(badge,'nb-badge exam-status-badge '+s.badgeClass);
+    setHTML(badge,s.code==='active'?'<span class="pulse-dot"></span>'+s.text:s.text);
+    setCls(btn,'nb-btn exam-enter-btn '+examBtnClass(s));setDis(btn,examBtnDisabled(s));setTxt(btn,examBtnLabel(s));
     checkStatusTransition('r'+card.dataset.row,s.code,card.dataset.subject);
-    if(cd){if(ct){const clr=ct.type==='active'?'#7A4A0F':'#92400e',bg=ct.type==='active'?'#FBEBD2':'#fef3c7';cd.innerHTML=`<span style="background:${bg};color:${clr};border-radius:99px;padding:2px 8px;font-size:10px;font-weight:800;font-family:'Sarabun',monospace;letter-spacing:.5px;">${ct.label} ${msToHHMMSS(ct.ms)}</span>`;}else{cd.innerHTML='';}}
+    if(cd){
+      if(ct){const clr=ct.type==='active'?'#7A4A0F':'#92400e',bg=ct.type==='active'?'#FBEBD2':'#fef3c7';
+        setHTML(cd,`<span style="background:${bg};color:${clr};border-radius:99px;padding:2px 8px;font-size:10px;font-weight:800;font-family:'Sarabun',monospace;letter-spacing:.5px;">${ct.label} ${msToHHMMSS(ct.ms)}</span>`);}
+      else setHTML(cd,'');
+    }
   });
 }
 
@@ -2481,9 +2623,10 @@ function updateTimelineStatuses(){
   document.querySelectorAll('#exam-grid .tl-card').forEach(function(card){
     const s=checkExamStatus(card.dataset.date,card.dataset.time);
     const badge=card.querySelector('.tl-status'),btn=card.querySelector('.tl-enter'),dot=card.parentElement.querySelector('.tl-dot');
-    if(badge){badge.className=`nb-badge tl-status ${s.badgeClass}`;badge.innerText=s.text;}
-    if(btn){btn.className=`nb-btn tl-enter ${s.code==='passed'?'enter-btn-makeup':(s.canEnter?'nb-btn-main':'enter-btn-passed')}`;btn.disabled=examBtnDisabled(s);btn.innerText=examBtnLabel(s);btn.style.cssText='font-size:12px;padding:8px 16px;';}
-    if(dot){dot.className='tl-dot '+(s.code==='active'?'s-active':(s.code==='waiting'?'s-waiting':(s.code==='passed'?'s-passed':'')));}
+    setCls(badge,'nb-badge tl-status '+s.badgeClass);setTxt(badge,s.text);
+    setCls(btn,'nb-btn tl-enter '+(s.code==='passed'?'enter-btn-makeup':(s.canEnter?'nb-btn-main':'enter-btn-passed')));
+    setDis(btn,examBtnDisabled(s));setTxt(btn,examBtnLabel(s));setCss(btn,'font-size:12px;padding:8px 16px;');
+    setCls(dot,'tl-dot '+(s.code==='active'?'s-active':(s.code==='waiting'?'s-waiting':(s.code==='passed'?'s-passed':''))));
     checkStatusTransition('r'+card.dataset.row,s.code,card.dataset.subject);
   });
 }
@@ -2536,12 +2679,14 @@ function loadClassSessions(){
   if(!box||!list)return;
   if(!cls){box.style.display='none';return;}
   box.style.display='';list.innerHTML=`<div style="font-size:12px;color:#888;padding:6px;">${t('loadingShort')}</div>`;
+  const rid=nextReq('sessions');
   callAPI('getClassSessions',{password:currentSession?currentSession.password:'',className:cls}).then(function(res){
+    if(!isLatest('sessions',rid))return;
     if(!res||!res.success){list.innerHTML=`<div style="color:#c0392b;font-size:12px;padding:6px;">${(res&&res.message)||t('errTitle')}</div>`;return;}
     if(!res.students.length){list.innerHTML=`<div style="font-size:12px;color:#888;padding:6px;">${t('optNoNames')}</div>`;return;}
     list.innerHTML=`<div style="font-size:12px;font-weight:800;margin-bottom:8px;">${tf('sessSummary',{n:res.lockedCount,total:res.students.length})}</div>`+
       res.students.map(function(s){
-        const tm=s.ts?(function(){const dd=new Date(s.ts);return isNaN(dd.getTime())?'':dd.toLocaleTimeString(uiLang==='en'?'en-GB':'th-TH',{hour:'2-digit',minute:'2-digit'});})():'';
+        const tm=s.ts?(function(){const dd=new Date(s.ts);return isNaN(dd.getTime())?'':hhmmTH(dd);})():'';
         return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;margin-bottom:5px;background:${s.locked?'#FBEBD2':'#f5f3ee'};">
           <span style="font-size:13px;font-weight:700;">${s.locked?'🔒':'⬜'} ${escHtml(s.label)}</span>
           <span style="font-size:11px;font-weight:700;color:${s.locked?'#7A4A0F':'#999'};white-space:nowrap;">${s.locked?(t('sessSince')+' '+tm):t('sessFree')}</span>
@@ -2565,18 +2710,7 @@ function unlockWholeClass(){
 }
 function onUnlockClassChange(){
   loadClassSessions();
-  const cls=document.getElementById('unlock-class').value;
-  const nameSel=document.getElementById('unlock-name');
-  nameSel.disabled=true;nameSel.innerHTML='<option value="">'+t('optLoadingNames')+'</option>';
-  if(!cls)return;
-  callAPI('getStudentsForClass',{className:cls}).then(function(res){
-    if(res.success&&res.students&&res.students.length){
-      nameSel.innerHTML='<option value="" selected disabled>'+t('optSelectName')+'</option>'+res.students.map(s=>`<option value="${s.token}">${encAttr(s.label)}</option>`).join('');
-      nameSel.disabled=false;
-    }else{
-      nameSel.innerHTML='<option value="">'+t('optNoNames')+'</option>';
-    }
-  }).catch(function(){nameSel.innerHTML='<option value="">'+t('optLoadFail')+'</option>';});
+  loadNamesInto(document.getElementById('unlock-name'),document.getElementById('unlock-class').value,'unlockNames');
 }
 function unlockStudentDevice(){
   const token=document.getElementById('unlock-name').value;
@@ -2667,6 +2801,16 @@ function clearPortalImages(){
   savePortalImages();
 }
 
+function clearAllCaches(){
+  Swal.fire({title:t('saving'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+  callAPI('clearServerCache',{password:currentSession?currentSession.password:''}).then(function(res){
+    if(!res.success){Swal.fire(t('errTitle'),res.message,'error');return;}
+    try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(schedCache_|namesCache_)/.test(k))ks.push(k);}ks.forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+    Swal.fire({icon:'success',title:t('cacheCleared'),timer:1800,showConfirmButton:false});
+    loadAdminData();
+  }).catch(handleScriptError);
+}
+
 /* ── AUDIT LOG ── */
 const AUDIT_ACTION_KEYS={add:'actAdd',edit:'actEdit',delete:'actDelete',broadcast:'actBroadcast',unlock:'actUnlock',duplicate:'actDuplicate',settings:'actSettings',announce:'actAnnounce',delete_announce:'actDeleteAnnounce',makeup:'actMakeup'};
 function viewAuditLog(){
@@ -2682,7 +2826,7 @@ function viewAuditLog(){
         body.innerHTML=res.entries.map(function(en){
           const label=t(AUDIT_ACTION_KEYS[en.action]||en.action);
           const d=new Date(en.ts);
-          const tm=isNaN(d.getTime())?en.ts:(formatDate(localISODate(d))+' '+d.toLocaleTimeString(uiLang==='en'?'en-GB':'th-TH',{hour:'2-digit',minute:'2-digit'}));
+          const tm=isNaN(d.getTime())?en.ts:(formatDate(localISODate(d))+' '+hhmmTH(d));
           return `<div style="padding:9px 12px;border-bottom:1.5px solid #eee;font-size:13px;">
             <div style="display:flex;justify-content:space-between;gap:8px;"><b>${label}</b><span style="color:#999;font-size:11px;white-space:nowrap;">${tm}</span></div>
             <div style="color:#666;font-size:12px;margin-top:2px;">${escHtml(en.detail||'')}</div>
@@ -2736,7 +2880,7 @@ function loadAnnouncementsAdminList(){
     if(!res.announcements.length){box.innerHTML=`<div style="padding:8px;">${t('announceEmpty')}</div>`;return;}
     box.innerHTML=res.announcements.map(function(a){
       const d=new Date(a.ts);
-      const tm=isNaN(d.getTime())?a.ts:(formatDate(localISODate(d))+' '+d.toLocaleTimeString(uiLang==='en'?'en-GB':'th-TH',{hour:'2-digit',minute:'2-digit'}));
+      const tm=isNaN(d.getTime())?a.ts:(formatDate(localISODate(d))+' '+hhmmTH(d));
       const targetLabel=a.classes==='ALL'?t('announceTargetAll'):a.classes;
       const chips=(a.classes==='ALL'?[t('announceTargetAll')]:a.classes.split(',')).map(function(x){return `<span class="nb-badge" style="font-size:10px;background:#FBEBD2;border-color:#D9A55C;color:#7A4A0F;margin-right:4px;">${x}</span>`;}).join('');
       return `<div style="padding:12px;border-bottom:1.5px solid #eee;">
@@ -2765,11 +2909,13 @@ function deleteAnnouncementAdmin(id){
 
 /* ── ADMIN DATA ── */
 function loadAdminData(){
+  const ep=sessionEpoch;
   document.getElementById('admin-grid').innerHTML='<div style="grid-column:1/-1;padding:30px;text-align:center;"><div class="skeleton" style="height:180px;margin-bottom:12px;"></div><div class="skeleton" style="height:180px;"></div></div>';
   callAPI('getAdminExams',{password:currentSession?currentSession.password:''}).then(function(res){
+    if(ep!==sessionEpoch)return;   // ออกจากระบบไปแล้วระหว่างรอ ห้ามเขียนรหัสผ่านลงหน้า
     if(res&&res.success){allAdminExams=res.exams||[];renderAdminStats(allAdminExams);applyAdminFilter();}
     else{forceLogoutToLogin((res&&res.message)||t('reLogin'));}
-  }).catch(handleScriptError);
+  }).catch(function(err){if(ep===sessionEpoch)handleScriptError(err);});
 }
 function applyAdminFilter(){
   const fc=document.getElementById('filter-class').value,fd=document.getElementById('filter-date').value;
@@ -2792,12 +2938,10 @@ function quickDateFilter(kind){
     applyAdminFilter();
   }else if(kind==='week'){
     document.getElementById('filter-date').value='';
-    const now=new Date();
-    const day=now.getDay();
-    const monday=new Date(now);monday.setDate(now.getDate()-((day+6)%7));monday.setHours(0,0,0,0);
-    const sunday=new Date(monday);sunday.setDate(monday.getDate()+6);sunday.setHours(23,59,59,999);
-    const inRange=function(ds){const d=new Date(ds+'T00:00:00');return d>=monday&&d<=sunday;};
-    renderAdminGrid(allAdminExams.filter(function(ex){return inRange(ex.date);}));
+    // สัปดาห์ จันทร์–อาทิตย์ ตามวันที่ไทย เทียบเป็นข้อความ ไม่ขึ้นกับโซนเวลาของเครื่อง
+    const base=new Date(localISODate()+'T00:00:00Z').getTime(),dow=(new Date(base).getUTCDay()+6)%7;
+    const mon=new Date(base-dow*86400000).toISOString().slice(0,10),sun=new Date(base+(6-dow)*86400000).toISOString().slice(0,10);
+    renderAdminGrid(allAdminExams.filter(function(ex){return ex.date>=mon&&ex.date<=sun;}));
     showToast('info',t('weekToast'));
   }
 }
