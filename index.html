@@ -686,10 +686,48 @@
     @keyframes swf-rot{to{transform:rotate(360deg);}}
     .swf-toast{position:fixed;top:14px;right:14px;z-index:10003;background:var(--black);color:#fff;font-weight:700;font-size:13px;padding:10px 16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:80vw;}
     html.dark .swf-box{background:#16162e;color:#e0ddf4;}
+
+    /* ═══════════ แก้จากการทดสอบในเบราว์เซอร์จริง ═══════════ */
+    /* มือถือหลังล็อกอิน: หัวเว็บกว้าง 461px เกินจอ 390px — ชื่อระบบถูกบีบตัดทีละคำ ปุ่มออกจากระบบถูกตัดขาด */
+    @media(max-width:560px){
+      #app-header{padding-left:12px;padding-right:12px;gap:8px;}
+      #app-header .header-logo{min-width:0;flex:1;gap:8px;}
+      #app-header .header-logo>div{min-width:0;}
+      #app-header .header-title,#app-header .header-subtitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      #app-header .header-title{font-size:14px;}
+      #app-header>div:last-child{gap:5px!important;flex-shrink:0;}
+      #app-header .nb-btn-ghost{min-width:34px!important;padding:6px 7px!important;font-size:14px!important;box-shadow:none;}
+      #header-auth-btn span{display:none;}   /* เหลือแค่ไอคอน */
+    }
+    /* รหัสผ่านห้ามตัดขึ้นบรรทัดใหม่ ("ค31101" เคยกลายเป็น "ค3110 / 1") — ตัวอักษรจะย่อให้พอดีกล่องแทน */
+    .pr-pw,.pw-value{white-space:nowrap;word-break:keep-all;overflow-wrap:normal;}
+    .pr-pw-box>div:first-child,.pw-box>div:first-child{min-width:0;flex:1;}
+    /* หัวการ์ดผู้คุมสอบ: ป้ายสถานะไม่ตัดกลางคำ ถ้าที่ไม่พอให้ลงบรรทัดใหม่ทั้งป้าย */
+    .pr-card .pr-status{white-space:nowrap;}
+    .pr-card .exam-teacher-tag{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+    .pr-act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1;}
+    .pr-act .pa-ic{font-size:15px;}
+    .pr-act .pa-tx{font-size:10px;font-weight:800;white-space:nowrap;}
+    /* หน้าต่างที่กำลังจางหายไม่ต้องรับการคลิก — เดิมกดอะไรในหน้าไม่ติดอีกครึ่งถึงหนึ่งวินาทีหลังหน้าต่างปิด */
+    .swal2-container.swal2-backdrop-hide{pointer-events:none!important;}
   </style>
 </head>
 <body class="bg-pattern" onload="initApp()">
 <div id="net-banner" role="status" aria-live="polite"></div>
+<!-- 📽️ PROJECTOR MODE — ต้องอยู่ระดับบนสุดของ body ห้ามอยู่ใน view อื่น
+     (เดิมอยู่ใน #schedule-view ที่ถูกซ่อนตอนผู้คุมสอบใช้งาน -> เต็มจอแต่มองไม่เห็นอะไร กดอะไรไม่ได้) -->
+<div id="projector-overlay" style="display:none;">
+    <button onclick="closeProjector()" id="prj-exit-btn" title="Esc"><span data-i18n="prjExit">กด Esc หรือคลิกที่นี่เพื่อออก</span> ✕</button>
+    <div class="prj-inner">
+      <div class="prj-class" id="prj-class"></div>
+      <div class="prj-subject" id="prj-subject"></div>
+      <div class="prj-pw-label" data-i18n="cardPw">รหัสผ่าน</div>
+      <div class="prj-pw" id="prj-pw">••••••</div>
+      <div class="prj-cd" id="prj-cd"></div>
+      <div class="prj-att" id="prj-att"></div>
+    </div>
+  </div>
+
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true" focusable="false">
   <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
   <symbol id="ic-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
@@ -705,7 +743,7 @@
     <button onclick="toggleSound()" id="sound-toggle" class="nb-btn nb-btn-ghost" style="font-size:16px;padding:6px 10px;line-height:1;min-width:40px;" title="เสียงแจ้งเตือน">🔔</button>
     <button onclick="toggleLanguage()" id="lang-toggle" class="nb-btn nb-btn-ghost" style="font-size:12px;padding:7px 12px;font-weight:800;letter-spacing:.5px;" title="Switch language">EN</button>
     <button onclick="openThemePicker()" id="theme-toggle" class="nb-btn nb-btn-ghost" style="font-size:16px;padding:6px 10px;line-height:1;min-width:40px;" title="Theme">🎨</button>
-    <button id="header-auth-btn" onclick="generalLogout()" class="nb-btn nb-btn-ghost" style="font-size:12px;padding:7px 14px;display:none;">
+    <button id="header-auth-btn" onclick="generalLogout()" class="nb-btn nb-btn-ghost" style="font-size:12px;padding:7px 14px;display:none;" title="ออกจากระบบ / Logout" aria-label="ออกจากระบบ / Logout">
       <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
       <span data-i18n="logout">ออกจากระบบ</span>
     </button>
@@ -851,17 +889,6 @@
   <div id="notif-banner" onclick="this.style.display='none'" data-i18n="notifBanner">🔔 ตั้งแจ้งเตือนแล้ว — ต้องเปิดหน้านี้ทิ้งไว้จึงจะแจ้งเตือนได้ (แตะปิด)</div>
 
   <!-- PROJECTOR MODE OVERLAY -->
-  <div id="projector-overlay" style="display:none;">
-    <button onclick="closeProjector()" id="prj-exit-btn" title="Esc"><span data-i18n="prjExit">กด Esc หรือคลิกที่นี่เพื่อออก</span> ✕</button>
-    <div class="prj-inner">
-      <div class="prj-class" id="prj-class"></div>
-      <div class="prj-subject" id="prj-subject"></div>
-      <div class="prj-pw-label" data-i18n="cardPw">รหัสผ่าน</div>
-      <div class="prj-pw" id="prj-pw">••••••</div>
-      <div class="prj-cd" id="prj-cd"></div>
-      <div class="prj-att" id="prj-att"></div>
-    </div>
-  </div>
   <div class="content-wrap">
     <!-- ⚠️ TODAY EXAM ALERT BANNER -->
     <div id="today-alert" class="no-print" style="display:none;"></div>
@@ -1101,7 +1128,7 @@ const API_URL='https://script.google.com/macros/s/AKfycbzi5zipyRAP4sfW9JPghV6tvH
 // หรือ Chromebook ถูกตั้งโซนเวลาเป็น UTC สถานะสอบจะคลาดไป 7 ชั่วโมง
 // และนักเรียนจะไม่ได้รับรหัสผ่านที่ครูประกาศ (ระบบคิดว่ายังไม่ถึงเวลาสอบ)
 // ตอนนี้: แปลงเวลาสอบเป็น +07:00 เสมอ และปรับตามเวลาที่เซิร์ฟเวอร์ส่งกลับมาทุกครั้ง
-let clockSkew=0,apiLatencyEma=0;
+let clockSkew=0,apiLatencyEma=0,lastApiAt=0,RETRY_BASE_MS=700;
 function nowMs(){return Date.now()+clockSkew;}
 function thaiParts(ms){const x=new Date(ms+7*3600000);return{y:x.getUTCFullYear(),mo:x.getUTCMonth()+1,d:x.getUTCDate(),h:x.getUTCHours(),mi:x.getUTCMinutes(),s:x.getUTCSeconds(),dow:x.getUTCDay()};}
 function pad2(n){return String(n).padStart(2,'0');}
@@ -1145,7 +1172,7 @@ function apiFetchOnce(action,payload,timeoutMs){
       if(done)return;done=true;try{if(ctrl)ctrl.abort();}catch(e){}
       reject(new Error(t('errTimeout')));
     },timeoutMs);
-    const t0=Date.now();
+    const t0=Date.now();lastApiAt=t0;
     const opts={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action},payload||{}))};
     if(ctrl)opts.signal=ctrl.signal;
     fetch(API_URL,opts).then(function(res){
@@ -1174,11 +1201,15 @@ async function callAPI(action,payload,opts){
   if(String(API_URL).indexOf('PASTE_')===0)throw new Error(t('errNoApi'));
   // opts.poll = คำขอที่ยิงวนเป็นรอบ: ไม่ลองซ้ำ (รอบหน้าก็มาอยู่แล้ว) และรอสั้นกว่า
   const safe=!!RETRY_SAFE_ACTIONS[action]&&!opts.poll;
-  const tries=safe?3:1, timeoutMs=opts.poll?15000:(safe?25000:45000);
+  const tries=safe?4:1, timeoutMs=opts.poll?15000:(safe?25000:45000);
   let lastErr=null;
   for(let i=0;i<tries;i++){
     try{return await apiFetchOnce(action,payload,timeoutMs);}
-    catch(e){lastErr=e;if(i<tries-1)await new Promise(function(r){setTimeout(r,900*Math.pow(2,i));});}
+    catch(e){lastErr=e;if(i<tries-1){
+      // สุ่มเวลารอ ±40% — ตอนคนเยอะ ถ้าทุกเครื่องลองใหม่พร้อมกันเป๊ะจะชนเพดานของ Apps Script ซ้ำทั้งหมด
+      const wait=RETRY_BASE_MS*Math.pow(2,i)*(0.6+Math.random()*0.8);
+      await new Promise(function(r){setTimeout(r,wait);});
+    }}
   }
   throw lastErr;
 }
@@ -1214,13 +1245,14 @@ let currentSession=null; // {role:'student'|'teacher'|'proctor',...}
 let sessionEpoch=0;   // เพิ่มขึ้นทุกครั้งที่ออกจากระบบ คำตอบของรอบก่อนที่มาถึงทีหลังจะถูกทิ้ง
 let loginRole='student';
 let currentProctorExams=[];
-const proctorCache={};   // เก็บในหน่วยความจำเท่านั้น ไม่เขียนรหัสผ่านวิชาลงเครื่อง
+let proctorAll=null,proctorAllAt=0;   // ข้อมูลทุกห้อง เก็บในหน่วยความจำเท่านั้น ไม่เขียนรหัสผ่านวิชาลงเครื่อง
 const STRIP_COLORS=['#FFE135','#BE8324','#4169E1','#FF6B35','#7B5EA7','#8A5A12','#FF6B9D'];
 
 /* ── i18n ── */
 let uiLang=(typeof localStorage!=='undefined'&&localStorage.getItem('uiLang'))||'th';
 const I18N={
-th:{errOldBackend:'ระบบฝั่งเซิร์ฟเวอร์ยังเป็นเวอร์ชันเก่า — กรุณาวาง Code.gs ใหม่แล้ว Deploy เวอร์ชันใหม่',
+th:{paBroadcast:'ประกาศ',paAttendance:'เช็คชื่อ',paProjector:'ฉายจอ',cdDayUnit:' วัน',
+errOldBackend:'ระบบฝั่งเซิร์ฟเวอร์ยังเป็นเวอร์ชันเก่า — กรุณาวาง Code.gs ใหม่แล้ว Deploy เวอร์ชันใหม่',
 perfEyebrow:'ความเร็วระบบ',perfDesc:'ระบบจำข้อมูลที่นักเรียนเปิดบ่อย (ตารางสอบ รายชื่อ ประกาศ) ไว้ในหน่วยความจำของเซิร์ฟเวอร์ 1–5 นาที ทำให้โหลดเร็วขึ้นหลายเท่าและรับนักเรียนเข้าพร้อมกันได้มาก — แก้ข้อมูลผ่านหน้าแอดมินจะอัปเดตทันที ถ้าแก้ในชีทโดยตรงแล้วยังไม่เห็นผล ให้กดปุ่มนี้',btnClearCache:'🔄 ล้างแคชข้อมูล',cacheCleared:'ล้างแคชแล้ว ทุกเครื่องจะเห็นข้อมูลล่าสุด ✅',schedLoadFail:'โหลดตารางสอบไม่สำเร็จ',emptySubNet:'อินเทอร์เน็ตอาจช้าหรือหลุด ตรวจสอบ Wi-Fi แล้วกดลองใหม่',btnRetry:'🔄 ลองใหม่',
 errTimeout:'เซิร์ฟเวอร์ตอบช้าเกินไป กรุณาลองใหม่อีกครั้ง',errHttp:'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ',errBusy:'ระบบมีผู้ใช้งานพร้อมกันจำนวนมาก กรุณารอสักครู่แล้วลองใหม่',errNetwork:'ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้ กรุณาตรวจสอบ Wi-Fi แล้วลองใหม่',errNoApi:'ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html',netOffline:'📡 ไม่มีการเชื่อมต่ออินเทอร์เน็ต — ระบบจะทำงานต่อเองเมื่อเน็ตกลับมา',netBack:'กลับมาออนไลน์แล้ว ✅',netUsingCache:'เน็ตไม่เสถียร — กำลังแสดงตารางสอบที่บันทึกไว้ล่าสุด',copyManual:'กดค้างที่รหัสเพื่อคัดลอก',imgDimOk:'✓ ขนาดรูป {w} x {h} px',imgDimBig:'⚠ รูปใหญ่ {w} x {h} px เกินจำเป็น (แนะนำกว้าง {r} px) ย่อรูปก่อนจะโหลดเร็วขึ้นมาก',imgDimSmall:'⚠ รูปเล็ก {w} x {h} px อาจแตกบนจอใหญ่ (แนะนำกว้าง {r} px)',
 appTitle:'ระบบสอบปลายภาค',schoolName:'โรงเรียนธนาคารออมสิน',logout:'ออกจากระบบ',
@@ -1281,7 +1313,8 @@ announceListEyebrow:'ประกาศที่มีอยู่',announceEmpt
 studentAnnounceTitle:'📢 ประกาศ',studentAnnounceEmpty:'ยังไม่มีประกาศสำหรับห้องนี้',
 actAnnounce:'📢 โพสต์ประกาศ',actDeleteAnnounce:'🗑️ ลบประกาศ',actMakeup:'🔓 ให้สอบย้อนหลัง',
 btnMakeup:'🔓 สอบย้อนหลัง',makeupPwModalTitle:'🔓 สอบย้อนหลัง — ให้คุณครูพิมพ์รหัส',makeupPwPh:'รหัสจากคุณครู (สำหรับสอบย้อนหลัง)'},
-en:{errOldBackend:'The server is still running an old version — paste the new Code.gs and deploy a new version',
+en:{paBroadcast:'Announce',paAttendance:'Check-in',paProjector:'Project',cdDayUnit:'d',
+errOldBackend:'The server is still running an old version — paste the new Code.gs and deploy a new version',
 perfEyebrow:'System speed',perfDesc:'Frequently opened data (schedules, names, announcements) is kept in server memory for 1–5 minutes, making pages load several times faster and letting many students in at once. Edits made in the admin panel update instantly — if you edit the Sheet directly and do not see the change, press this button.',btnClearCache:'🔄 Clear data cache',cacheCleared:'Cache cleared — every device will see the latest data ✅',schedLoadFail:'Could not load the exam schedule',emptySubNet:'Your internet may be slow or disconnected — check your Wi-Fi and try again',btnRetry:'🔄 Try again',
 errTimeout:'The server took too long to respond — please try again',errHttp:'Could not reach the server',errBusy:'The system is busy with many users right now — please wait a moment and try again',errNetwork:'No internet connection — please check your Wi-Fi and try again',errNoApi:'API_URL has not been set in index.html',netOffline:'📡 You are offline — the page will resume automatically when the connection returns',netBack:'Back online ✅',netUsingCache:'Unstable connection — showing the last saved schedule',copyManual:'Press and hold the code to copy it',imgDimOk:'✓ Image size {w} x {h} px',imgDimBig:'⚠ Image is {w} x {h} px — larger than needed (recommended {r} px wide). Resize it to load much faster',imgDimSmall:'⚠ Image is only {w} x {h} px and may look blurry on large screens (recommended {r} px wide)',
 appTitle:'Final Exam System',schoolName:'Thanakhan Oomsin School',logout:'Log out',
@@ -1442,6 +1475,17 @@ function checkStatusTransition(key,code,subject){
   lastStatusByKey[key]=code;
 }
 
+/* ── ปลุกเซิร์ฟเวอร์ล่วงหน้า ──
+   Apps Script ที่ไม่มีใครใช้สักพักจะ "หลับ" คำขอแรกหลังจากนั้นช้ากว่าปกติหลายวินาที
+   ถ้ารอให้กดเข้าสู่ระบบแล้วค่อยปลุก ผู้ใช้ต้องนั่งรอเต็มๆ — จึงส่งคำขอเล็กๆ ไปปลุกทันทีที่เริ่มเลือกห้อง/พิมพ์รหัส
+   ช่วงที่กำลังพิมพ์ เซิร์ฟเวอร์ก็ตื่นเสร็จพอดี (ส่งไม่เกิน 1 ครั้งต่อ 45 วินาที) */
+let lastWarm=0,WARM_EVERY_MS=45000;
+function warmUp(){
+  if(String(API_URL).indexOf('PASTE_')===0)return;
+  const n=Date.now();if(n-lastWarm<WARM_EVERY_MS||n-lastApiAt<WARM_EVERY_MS)return;lastWarm=n;
+  callAPI('getSettings',{},{poll:true}).then(function(res){if(res&&res.success)applyPortalImages(res.settings);}).catch(function(){});
+}
+
 /* ── ความเสถียร: ออฟไลน์ / กลับมาที่หน้าเว็บ ── */
 function catchUpNow(){
   // กลับมาที่หน้าเว็บ (ปลดล็อก iPad / เปิดฝา Chromebook / เน็ตกลับมา) -> ดึงข้อมูลล่าสุดทันที ไม่ต้องรอรอบถัดไป
@@ -1554,7 +1598,10 @@ function examBtnClass(s){return s.code==='passed'?'enter-btn-makeup':s.btnClass;
 function handleScriptError(error){Swal.close();Swal.fire({icon:'error',title:t('serverErr'),text:(error&&error.message)?error.message:String(error),confirmButtonColor:'#8A5A12'});}
 
 /* ── COUNTDOWN ── */
-function msToHHMMSS(ms){if(ms<0)return'00:00';const h=Math.floor(ms/3600000),m=Math.floor((ms%3600000)/60000),s=Math.floor((ms%60000)/1000);const mm=String(m).padStart(2,'0'),ss=String(s).padStart(2,'0');return h>0?`${h}:${mm}:${ss}`:`${mm}:${ss}`;}
+function msToHHMMSS(ms){if(ms<0)return'00:00';const h=Math.floor(ms/3600000),m=Math.floor((ms%3600000)/60000),s=Math.floor((ms%60000)/1000);const mm=String(m).padStart(2,'0'),ss=String(s).padStart(2,'0');
+  // เกิน 24 ชั่วโมงแสดงเป็นวัน อ่านง่ายกว่าชั่วโมงล้วน
+  if(h>=24)return `${Math.floor(h/24)}${t('cdDayUnit')} ${h%24}:${mm}:${ss}`;
+  return h>0?`${h}:${mm}:${ss}`:`${mm}:${ss}`;}
 function getCountdownText(dateStr,timeStr){
   const et=examTimes(dateStr,timeStr);if(!et)return null;
   const now=nowMs();
@@ -1649,10 +1696,17 @@ function renderQuickAccess(){
 function initApp(){
   if(typeof window.Swal==='undefined')installSwalFallback();
   window.addEventListener('offline',updateNetBanner);
-  window.addEventListener('online',function(){updateNetBanner();showToast('success',t('netBack'));catchUpNow();});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)catchUpNow();});
+  window.addEventListener('online',function(){updateNetBanner();showToast('success',t('netBack'));setTimeout(catchUpNow,Math.random()*8000);});   // กระจายเวลา 0–8 วิ ไม่ให้ทุกเครื่องรุมพร้อมกัน
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(catchUpNow,Math.random()*1500);});   // ครูสั่งเปิดเครื่องพร้อมกันทั้งห้อง
   // Safari เก็บหน้าไว้ในหน่วยความจำตอนกดย้อนกลับจากหน้าข้อสอบ ตัวจับเวลาหยุดนิ่ง -> ดึงข้อมูลใหม่ทันที
   window.addEventListener('pageshow',function(e){if(e&&e.persisted)catchUpNow();});
+  ['login-class','login-name','login-student-password','login-teacher-password','login-proctor-password'].forEach(function(id){
+    const el=document.getElementById(id);if(!el)return;
+    el.addEventListener('focus',warmUp);el.addEventListener('input',warmUp);el.addEventListener('change',warmUp);
+  });
+  // หมุน iPad / ปรับขนาดหน้าต่าง -> ความกว้างการ์ดเปลี่ยน ต้องจัดขนาดรหัสผ่านใหม่
+  let fitTimer=null;
+  window.addEventListener('resize',function(){clearTimeout(fitTimer);fitTimer=setTimeout(function(){fitPasswords(document);},200);});
   updateNetBanner();
   try{const _th=localStorage.getItem('uiTheme');if(_th==='neon'){document.documentElement.classList.add('neon','dark');}else if(_th&&_th!=='neo'){document.documentElement.classList.add(_th);}}catch(e){}
   if(document.documentElement.classList.contains('dark'))document.getElementById('dark-toggle').innerText='☀️';
@@ -1671,6 +1725,15 @@ function initApp(){
   // iOS 12 ไม่มี pointerdown — ฟังหลายเหตุการณ์ อันไหนมาก่อนก็ปลดล็อกเสียงได้
   ['pointerdown','touchstart','mousedown','keydown'].forEach(function(ev){document.addEventListener(ev,ensureAudio,{once:true,passive:true});});
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&projectorRow!==null)closeProjector();});
+  // เบราว์เซอร์ใช้ปุ่ม Esc ออกจากเต็มจอเองโดยไม่ส่งต่อให้หน้าเว็บ (Chrome/Brave ต้องกดค้าง)
+  // เดิมออกจากเต็มจอแล้ว หน้าจอโปรเจคเตอร์ยังค้างอยู่ ตอนนี้ออกจากเต็มจอด้วยวิธีใดก็ตาม = ปิดโหมดฉายจอด้วย
+  // (ปิดเฉพาะเมื่อเคยเข้าเต็มจอสำเร็จจริง — iPhone ไม่รองรับเต็มจอ ต้องแสดงแบบปกติต่อไป)
+  ['fullscreenchange','webkitfullscreenchange'].forEach(function(evn){document.addEventListener(evn,function(){
+    const fe=document.fullscreenElement||document.webkitFullscreenElement;
+    if(fe&&fe.id==='projector-overlay'){prjWasFullscreen=true;return;}
+    if(!fe&&prjWasFullscreen&&projectorRow!==null)closeProjector();
+    prjWasFullscreen=false;
+  });});
   try{history.replaceState({},'',window.location.pathname);}catch(e){}
   window.addEventListener('popstate',function(){
     const p=new URLSearchParams(window.location.search).get('class');
@@ -1686,6 +1749,7 @@ function initApp(){
 
 /* ── LOGIN / SESSION ── */
 function setLoginRole(role){
+  warmUp();
   loginRole=role;
   ['student','teacher','proctor'].forEach(function(r){
     document.getElementById('role-btn-'+r).classList.toggle('active',role===r);
@@ -1766,6 +1830,7 @@ function studentLogin(){
     Swal.close();
     if(res.success){
       currentSession={role:'student',className:cls,name:res.studentName,token:res.studentToken||token};
+      if(Array.isArray(res.schedule)){writeScheduleCache(cls,res.schedule);preloadedSched={cls:cls,exams:res.schedule,at:Date.now()};}
       try{localStorage.setItem('lastLogin',JSON.stringify({className:cls,token:res.studentToken||token,label:label}));}catch(e){}
       document.getElementById('login-student-password').value='';
       hide('login-view');updateHeaderAuthUI();
@@ -1805,10 +1870,16 @@ function proctorLogin(){
   const pw=document.getElementById('login-proctor-password').value.trim();
   if(!pw){Swal.fire(t('warnTitle'),t('warnPwOnly'),'warning');return;}
   Swal.fire({title:t('verifying'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
-  callAPI('verifyAdmin',{password:pw}).then(function(ok){
+  // ขอข้อมูลทุกห้องพร้อมตรวจรหัสในคำขอเดียว (ผู้คุมสอบใช้รหัสเดียวกับแอดมิน และเลือกดูได้ทุกห้องอยู่แล้ว)
+  // เดิม: ตรวจรหัส 1 รอบ + โหลดห้องที่เลือก 1 รอบ + โหลดใหม่ทุกครั้งที่เปลี่ยนห้อง
+  const ep=sessionEpoch;
+  callAPI('getAdminExams',{password:pw}).then(function(res){
     Swal.close();
+    if(ep!==sessionEpoch)return;
+    const ok=!!(res&&res.success);
     if(ok){
       currentSession={role:'proctor',password:pw};
+      proctorAll=res.exams||[];proctorAllAt=Date.now();
       document.getElementById('login-proctor-password').value='';
       hide('login-view');hide('hero-wrap');updateHeaderAuthUI();
       show('proctor-view');window.scrollTo(0,0);
@@ -1836,28 +1907,36 @@ function loadProctorExams(fresh){
   const cls=document.getElementById('proctor-class').value;
   const rid=nextReq('proctor');
   if(!cls){currentProctorExams=[];renderProctorExams();return;}
-  if(proctorCache[cls]){currentProctorExams=proctorCache[cls];renderProctorExams();}
-  else{currentProctorExams=[];const g=document.getElementById('proctor-grid');if(g)g.innerHTML=skeletonCards(3);}
-  callAPI('getProctorExams',{password:currentSession?currentSession.password:'',className:cls,fresh:!!fresh}).then(function(res){
-    // คำตอบที่มาช้ายังใช้ได้กับห้องของมันเอง -> เก็บไว้ สลับกลับมาจะขึ้นทันที
-    if(res&&res.success)proctorCache[cls]=res.exams||[];
-    // แต่ถ้าระหว่างรอ ผู้คุมสอบเปลี่ยนห้องไปแล้ว ห้ามเอารหัสผ่านของห้องเก่ามาแสดงเด็ดขาด
+  const show=function(){
+    currentProctorExams=proctorAll.filter(function(e){return e.className===cls;})
+      .sort(function(a,b){return String(a.date).localeCompare(String(b.date))||String(a.time).localeCompare(String(b.time));});
+    renderProctorExams();
+  };
+  // มีข้อมูลทุกห้องอยู่แล้ว -> เปลี่ยนห้องแสดงทันที ไม่ต้องรอเซิร์ฟเวอร์
+  if(proctorAll&&!fresh){show();if(Date.now()-proctorAllAt<60000)return;}   // เก่าเกิน 1 นาที ค่อยอัปเดตเบื้องหลัง
+  else if(!proctorAll){currentProctorExams=[];const gr=document.getElementById('proctor-grid');if(gr)gr.innerHTML=skeletonCards(3);}
+  const ep=sessionEpoch;
+  callAPI('getAdminExams',{password:currentSession?currentSession.password:'',fresh:!!fresh}).then(function(res){
+    if(ep!==sessionEpoch)return;   // ออกจากระบบไปแล้วระหว่างรอ
+    if(res&&res.success){proctorAll=res.exams||[];proctorAllAt=Date.now();}
+    // ถ้าระหว่างรอ ผู้คุมสอบเปลี่ยนห้องไปแล้ว ไม่ต้องวาดทับ (ห้องใหม่วาดจากข้อมูลล่าสุดไปแล้ว)
     if(!isLatest('proctor',rid))return;
-    if(res&&res.success){currentProctorExams=proctorCache[cls];renderProctorExams();}
-    else{forceLogoutToLogin((res&&res.message)||t('reLogin'));}
+    if(res&&res.success)show();
+    else forceLogoutToLogin((res&&res.message)||t('reLogin'));
   }).catch(function(err){
-    if(!isLatest('proctor',rid))return;
-    if(proctorCache[cls])showToast('warning',t('netUsingCache'));else handleScriptError(err);
+    if(ep!==sessionEpoch||!isLatest('proctor',rid))return;
+    if(proctorAll)showToast('warning',t('netUsingCache'));else handleScriptError(err);
   });
 }
+
 function buildProctorCardHTML(ex,ci){
   const strip=STRIP_COLORS[ci%STRIP_COLORS.length];
   const pw=jsAttr(ex.password);
   return `<div class="exam-card pr-card" data-date="${ex.date}" data-time="${ex.time}" data-row="${ex.row}" data-subject="${encAttr(ex.subject)}">
     <div class="tag-strip" style="background:${strip};border-color:#1a1a2e;"></div>
     <div class="exam-card-body">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:8px;">
-        <span class="exam-teacher-tag">${escHtml(ex.teacher)||'—'}</span>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+        <span class="exam-teacher-tag" title="${encAttr(ex.teacher)}">${escHtml(ex.teacher)||'—'}</span>
         <span class="nb-badge pr-status" style="font-size:10px;"></span>
       </div>
       <div class="exam-subject">${escHtml(ex.subject)}</div>
@@ -1870,13 +1949,24 @@ function buildProctorCardHTML(ex,ci){
         </button>
       </div>
       <div style="display:flex;gap:6px;margin-top:8px;">
-        <button onclick="broadcastExamPassword(${ex.row})" class="nb-btn" style="flex:1;background:#3B6FE0;color:#fff;font-size:11px;padding:9px 6px;" title="${t('btnBroadcast')}">📢</button>
-        <button onclick="openAttendance(${ex.row})" class="nb-btn nb-btn-white" style="flex:1;font-size:11px;padding:9px 6px;" title="${t('btnAttendance')}">👥</button>
-        <button onclick="openProjector(${ex.row})" class="nb-btn nb-btn-black" style="flex:1;font-size:11px;padding:9px 6px;" title="${t('btnProjector')}">📽️</button>
+        <button onclick="broadcastExamPassword(${ex.row})" class="nb-btn" style="flex:1;min-width:0;background:#3B6FE0;color:#fff;font-size:11px;padding:7px 4px;" title="${t('btnBroadcast')}"><span class="pr-act"><span class="pa-ic">📢</span><span class="pa-tx">${t('paBroadcast')}</span></span></button>
+        <button onclick="openAttendance(${ex.row})" class="nb-btn nb-btn-white" style="flex:1;min-width:0;font-size:11px;padding:7px 4px;" title="${t('btnAttendance')}"><span class="pr-act"><span class="pa-ic">👥</span><span class="pa-tx">${t('paAttendance')}</span></span></button>
+        <button onclick="openProjector(${ex.row})" class="nb-btn nb-btn-black" style="flex:1;min-width:0;font-size:11px;padding:7px 4px;" title="${t('btnProjector')}"><span class="pr-act"><span class="pa-ic">📽️</span><span class="pa-tx">${t('paProjector')}</span></span></button>
       </div>
       ${ex.link?`<a href="${encAttr(ex.link)}" target="_blank" style="font-size:12px;color:var(--blue);font-weight:700;display:block;margin-top:8px;text-decoration:none;">${t('cardLink')}</a>`:''}
     </div>
   </div>`;
+}
+// ย่อตัวอักษรรหัสผ่านทีละ 1px จนพอดีกล่อง (ใช้กับการ์ดผู้คุมสอบและแอดมิน)
+// อ่านค่าทั้งหมดก่อนแล้วค่อยแก้ ไม่สลับอ่าน-เขียน เพื่อไม่ให้เบราว์เซอร์ต้องคำนวณหน้าใหม่ทุกช่อง
+function fitPasswords(root){
+  const els=Array.prototype.slice.call((root||document).querySelectorAll('.pr-pw,.pw-value'));
+  els.forEach(function(el){if(el.style.fontSize)el.style.fontSize='';});
+  const over=els.filter(function(el){return el.clientWidth>0&&el.scrollWidth>el.clientWidth+1;});
+  over.forEach(function(el){
+    let fs=parseFloat(getComputedStyle(el).fontSize),n=0;
+    while(el.scrollWidth>el.clientWidth+1&&fs>13&&n<40){fs-=1;el.style.fontSize=fs+'px';n++;}
+  });
 }
 function renderProctorExams(){
   const grid=document.getElementById('proctor-grid');if(!grid)return;
@@ -1896,7 +1986,7 @@ function renderProctorExams(){
     html+=`<div class="exam-section-header other-days"><div class="section-eyebrow" style="margin:0;font-size:12px;padding:6px 14px;background:#f0ede4;">${t('secOther')}</div><div class="sep-line"></div></div>`;
   }
   oth.forEach(ex=>{html+=buildProctorCardHTML(ex,ci++);});
-  grid.innerHTML=html;updateProctorStatuses();
+  grid.innerHTML=html;updateProctorStatuses();fitPasswords(grid);
 }
 function updateProctorStatuses(){
   const todayISO=localISODate();
@@ -2112,11 +2202,11 @@ function loadAttendance(className,examRow,silent){
 }
 
 /* ── PROJECTOR MODE ── */
-let projectorRow=null,projectorClass=null,prjAttTimer=null,prjBusy=false;
+let projectorRow=null,projectorClass=null,prjAttTimer=null,prjBusy=false,prjWasFullscreen=false;
 function openProjector(examRow){
   const ex=currentProctorExams.find(function(e){return e.row===examRow;})||(typeof allAdminExams!=='undefined'?allAdminExams.find(function(e){return e.row===examRow;}):null);
   if(!ex)return;
-  projectorRow=examRow;projectorClass=ex.className;
+  projectorRow=examRow;projectorClass=ex.className;prjWasFullscreen=false;
   document.getElementById('prj-class').innerText=ex.className;
   document.getElementById('prj-subject').innerText=ex.subject;
   document.getElementById('prj-pw').innerText=ex.password;
@@ -2202,7 +2292,7 @@ function forceLogoutToLogin(msg){
   // เคลียร์ตัวตั้งเวลาแจ้งเตือนของคนเดิม ไม่งั้นถ้าคนถัดไปมาล็อกอินในเครื่องเดียวกัน จะมีเด้งแจ้งเตือนของคนก่อน
   Object.keys(scheduledNotifs).forEach(function(k){clearTimeout(scheduledNotifs[k]);delete scheduledNotifs[k];});
   Object.keys(lastStatusByKey).forEach(function(k){delete lastStatusByKey[k];});
-  Object.keys(proctorCache).forEach(function(k){delete proctorCache[k];});
+  proctorAll=null;proctorAllAt=0;
   // ล้างข้อมูลลับออกจากหน้าเว็บให้หมด — เดิมแค่ซ่อนไว้ รหัสผ่านวิชายังอยู่ใน HTML
   // ถ้าครูใช้เครื่องร่วมกับนักเรียน นักเรียนกด Inspect บน Chromebook ก็เห็นรหัสผ่านทุกวิชา
   sessionEpoch++;
@@ -2297,8 +2387,17 @@ function openSchedule(className,planLabel){
   // แสดงตารางที่เคยโหลดไว้ในเครื่องทันที (ถ้ามี) แล้วดึงของใหม่มาแทนเบื้องหลัง
   // เปิดซ้ำจึงขึ้นทันทีไม่ต้องรอ และถ้าเน็ตโรงเรียนสะดุด นักเรียนก็ยังเห็นตารางล่าสุด
   // (แคชนี้ไม่มีรหัสผ่านหรือลิงก์ข้อสอบ เพราะ getScheduleForClass ไม่ส่งมาให้อยู่แล้ว)
-  const cached=readScheduleCache(className);
   const rid=nextReq('sched');
+  const pre=(preloadedSched&&preloadedSched.cls===className&&Date.now()-preloadedSched.at<15000)?preloadedSched:null;
+  preloadedSched=null;
+  if(pre){
+    // ได้ตารางสอบมาพร้อมการล็อกอินแล้ว (เพิ่งได้มาไม่ถึง 15 วินาที) ไม่ต้องขอซ้ำ
+    renderScheduleCards(pre.exams);
+    if(currentSession&&currentSession.role==='student')pollBroadcast();
+    startScheduleAutoRefresh(className);pollAnnouncements(className);startAnnouncePolling();
+    return;
+  }
+  const cached=readScheduleCache(className);
   if(cached)renderScheduleCards(cached.exams);
   else showScheduleLoading();   // โครงร่างการ์ดแทนหน้าต่างโหลดบังทั้งจอ — เน็ตช้าก็ยังกดย้อนกลับ/ดูส่วนอื่นได้
   callAPI('getScheduleForClass',{className}).then(function(res){
@@ -2333,6 +2432,7 @@ function writeScheduleCache(cls,exams){try{localStorage.setItem('schedCache_'+cl
 
 /* ── AUTO-REFRESH (student schedule silently re-syncs every 5 min) ── */
 let schedAutoTimer=null,schedBusy=false;
+let preloadedSched=null;   // ตารางสอบที่ได้มาพร้อมการล็อกอิน ใช้ได้ทันทีไม่ต้องขอซ้ำ
 function startScheduleAutoRefresh(className){
   stopScheduleAutoRefresh();
   schedAutoTimer=setInterval(function(){silentReloadSchedule(className);},5*60000);
@@ -2756,6 +2856,7 @@ function applyPortalImages(s){
   });
 }
 function loadPortalImages(){
+  lastWarm=Date.now();   // คำขอนี้ปลุกเซิร์ฟเวอร์ไปในตัวแล้ว
   callAPI('getSettings').then(function(res){
     if(res&&res.success)applyPortalImages(res.settings);
   }).catch(function(){});
@@ -3025,12 +3126,12 @@ function renderAdminStats(exams){
 const paintTok={};
 function paintChunked(el,parts,key){
   const tok=(paintTok[key]||0)+1;paintTok[key]=tok;
-  el.innerHTML=parts.slice(0,12).join('');
+  el.innerHTML=parts.slice(0,12).join('');fitPasswords(el);
   let i=12;
   const raf=window.requestAnimationFrame||function(f){return setTimeout(f,16);};
   function more(){
     if(paintTok[key]!==tok||i>=parts.length)return;   // มีการวาดรอบใหม่แทรกเข้ามา (เช่น พิมพ์ค้นหา) ยกเลิกรอบเก่า
-    el.insertAdjacentHTML('beforeend',parts.slice(i,i+24).join(''));i+=24;raf(more);
+    el.insertAdjacentHTML('beforeend',parts.slice(i,i+24).join(''));i+=24;fitPasswords(el);raf(more);
   }
   raf(more);   // รอเฟรมถัดไปก่อน ให้เบราว์เซอร์แสดง 12 ใบแรกได้ทันที
 }
