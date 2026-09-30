@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- เปิดการเชื่อมต่อล่วงหน้า: รูป / API ของ Google Apps Script / SweetAlert — ลดเวลารอครั้งแรกได้หลายร้อยมิลลิวินาที -->
   <link rel="preconnect" href="https://i.postimg.cc"><link rel="dns-prefetch" href="https://i.postimg.cc">
-  <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
+  <link rel="preconnect" href="https://tgekgslgfufrxixckspy.supabase.co" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800;900&family=Sarabun:wght@700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
@@ -1116,7 +1116,9 @@
    -> กด Deploy แล้วก๊อป "Web app URL" มาวางแทนข้อความด้านล่าง
    ⚠️ ห้ามใช้ URL ของระบบปลายภาค ไม่งั้นข้อมูลจะไปปนกัน
    ═══════════════════════════════════════════════════════════════ */
-const API_URL='https://script.google.com/macros/s/AKfycbzi5zipyRAP4sfW9JPghV6tvH2C89jYbAa6owcZGyqdQj6tu3LeoMCuivtgcJ6LL72Obw/exec';
+const SUPABASE_URL='https://tgekgslgfufrxixckspy.supabase.co';
+const SUPABASE_KEY='sb_publishable_q3nZkq7SmuqiyxXONRlPAw_SNlgezta';
+const API_URL=SUPABASE_URL.replace(/\/+$/,'')+'/rest/v1/rpc/api';
 // ── เรียก API แบบทนทาน ─────────────────────────────────────────────────
 // 1) มี timeout: เดิมถ้า Apps Script ค้าง หน้าจอ "กำลังโหลด..." จะหมุนค้างตลอดไป
 // 2) ลองใหม่อัตโนมัติ 2 ครั้ง (เฉพาะคำสั่งที่อ่านข้อมูล/ทำซ้ำได้ปลอดภัย)
@@ -1173,9 +1175,13 @@ function apiFetchOnce(action,payload,timeoutMs){
       reject(new Error(t('errTimeout')));
     },timeoutMs);
     const t0=Date.now();lastApiAt=t0;
-    const opts={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action},payload||{}))};
+   const hdr={'Content-Type':'application/json','apikey':SUPABASE_KEY};
+if(/^eyJ/.test(SUPABASE_KEY))hdr.Authorization='Bearer '+SUPABASE_KEY;
+const opts={method:'POST',headers:hdr,body:JSON.stringify({action:action,p:payload||{}})};
     if(ctrl)opts.signal=ctrl.signal;
     fetch(API_URL,opts).then(function(res){
+      if(res.status===404)throw new Error('ไม่พบฟังก์ชัน api ใน Supabase — รัน supabase_setup.sql ก่อน');
+      if(res.status===401||res.status===403)throw new Error('SUPABASE_KEY ไม่ถูกต้อง');
       if(!res.ok)throw new Error(t('errHttp')+' (HTTP '+res.status+')');
       return res.text();
     }).then(function(txt){
@@ -1252,7 +1258,7 @@ const STRIP_COLORS=['#FFE135','#BE8324','#4169E1','#FF6B35','#7B5EA7','#8A5A12',
 let uiLang=(typeof localStorage!=='undefined'&&localStorage.getItem('uiLang'))||'th';
 const I18N={
 th:{paBroadcast:'ประกาศ',paAttendance:'เช็คชื่อ',paProjector:'ฉายจอ',cdDayUnit:' วัน',
-errOldBackend:'ระบบฝั่งเซิร์ฟเวอร์ยังเป็นเวอร์ชันเก่า — กรุณาวาง Code.gs ใหม่แล้ว Deploy เวอร์ชันใหม่',
+errOldBackend:'ฐานข้อมูล Supabase ยังเป็นเวอร์ชันเก่า — กรุณารัน supabase_setup.sql ใหม่อีกครั้ง',
 perfEyebrow:'ความเร็วระบบ',perfDesc:'ระบบจำข้อมูลที่นักเรียนเปิดบ่อย (ตารางสอบ รายชื่อ ประกาศ) ไว้ในหน่วยความจำของเซิร์ฟเวอร์ 1–5 นาที ทำให้โหลดเร็วขึ้นหลายเท่าและรับนักเรียนเข้าพร้อมกันได้มาก — แก้ข้อมูลผ่านหน้าแอดมินจะอัปเดตทันที ถ้าแก้ในชีทโดยตรงแล้วยังไม่เห็นผล ให้กดปุ่มนี้',btnClearCache:'🔄 ล้างแคชข้อมูล',cacheCleared:'ล้างแคชแล้ว ทุกเครื่องจะเห็นข้อมูลล่าสุด ✅',schedLoadFail:'โหลดตารางสอบไม่สำเร็จ',emptySubNet:'อินเทอร์เน็ตอาจช้าหรือหลุด ตรวจสอบ Wi-Fi แล้วกดลองใหม่',btnRetry:'🔄 ลองใหม่',
 errTimeout:'เซิร์ฟเวอร์ตอบช้าเกินไป กรุณาลองใหม่อีกครั้ง',errHttp:'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ',errBusy:'ระบบมีผู้ใช้งานพร้อมกันจำนวนมาก กรุณารอสักครู่แล้วลองใหม่',errNetwork:'ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้ กรุณาตรวจสอบ Wi-Fi แล้วลองใหม่',errNoApi:'ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html',netOffline:'📡 ไม่มีการเชื่อมต่ออินเทอร์เน็ต — ระบบจะทำงานต่อเองเมื่อเน็ตกลับมา',netBack:'กลับมาออนไลน์แล้ว ✅',netUsingCache:'เน็ตไม่เสถียร — กำลังแสดงตารางสอบที่บันทึกไว้ล่าสุด',copyManual:'กดค้างที่รหัสเพื่อคัดลอก',imgDimOk:'✓ ขนาดรูป {w} x {h} px',imgDimBig:'⚠ รูปใหญ่ {w} x {h} px เกินจำเป็น (แนะนำกว้าง {r} px) ย่อรูปก่อนจะโหลดเร็วขึ้นมาก',imgDimSmall:'⚠ รูปเล็ก {w} x {h} px อาจแตกบนจอใหญ่ (แนะนำกว้าง {r} px)',
 appTitle:'ระบบสอบปลายภาค',schoolName:'โรงเรียนธนาคารออมสิน',logout:'ออกจากระบบ',
@@ -1456,7 +1462,9 @@ function openThemePicker(){
 }
 function setTheme(th){
   const cl=document.documentElement.classList;
-  THEME_CLASSES.forEach(function(x){cl.remove(x);});
+  const wasNeon=cl.contains('neon');
+THEME_CLASSES.forEach(function(x){cl.remove(x);});
+if(wasNeon&&th!=='neon'){cl.remove('dark');try{localStorage.setItem('darkMode','0');}catch(e){}const db=document.getElementById('dark-toggle');if(db)db.innerText='🌙';}
   if(th==='neon'){
     cl.add('neon');cl.add('dark');
     try{localStorage.setItem('darkMode','1');}catch(e){}
@@ -1759,6 +1767,7 @@ function setLoginRole(role){
 function readNamesCache(cls){try{const r=localStorage.getItem('namesCache_'+cls);const a=r?JSON.parse(r):null;return (Array.isArray(a)&&a.length)?a:null;}catch(e){return null;}}
 function writeNamesCache(cls,list){try{localStorage.setItem('namesCache_'+cls,JSON.stringify(list||[]));}catch(e){}}
 function fillNameSelect(sel,list,keep){
+  list=list.slice().sort(function(a,b){return String(a.label).localeCompare(String(b.label),'th');});
   if(keep===undefined)keep=sel.value;
   sel.innerHTML='<option value="" disabled'+(keep?'':' selected')+'>'+t('optSelectName')+'</option>'+list.map(function(s){return '<option value="'+encAttr(s.token)+'"'+(String(s.token)===String(keep)?' selected':'')+'>'+escHtml(s.label)+'</option>';}).join('');
   sel.disabled=false;
@@ -2649,7 +2658,7 @@ function renderTodayAlert(todayISO){
   pending.sort(function(a,b){return a.time.localeCompare(b.time);});
   const first=pending[0],ft=first.time.split('-')[0].trim();
   box.style.display='';
-  box.innerHTML=`<div class="today-alert-box"><span class="ta-icon">⚠️</span><span class="ta-text">${tf('todayAlertTpl',{n:pending.length,s:first.subject,t:ft,u:t('nSuffix')})}</span></div>`;
+  box.innerHTML=`<div class="today-alert-box"><span class="ta-icon">⚠️</span><span class="ta-text">${tf('todayAlertTpl',{n:pending.length,s:escHtml(first.subject),t:ft,u:t('nSuffix')})}</span></div>`;
 }
 
 /* 🗓️ TIMELINE VIEW — group by date, order by start time */
@@ -2745,10 +2754,10 @@ function updateTimelineStatuses(){
 
 function promptExamPassword(row,subject,examDate,examTime){
   const isMakeup=examDate&&examTime&&checkExamStatus(examDate,examTime).code==='passed';
-  Swal.fire({title:isMakeup?t('makeupPwModalTitle'):t('pwModalTitle'),html:`<p style="font-weight:600;color:#555;">${subject}</p>`,input:'password',inputPlaceholder:isMakeup?t('makeupPwPh'):t('phExamPwIn'),confirmButtonText:t('btnEnterConfirm'),confirmButtonColor:isMakeup?'#3B6FE0':'#BE8324',showCancelButton:true,cancelButtonText:t('btnCancel'),inputAttributes:{autocomplete:'off'}})
+  Swal.fire({title:isMakeup?t('makeupPwModalTitle'):t('pwModalTitle'),html:`<p style="font-weight:600;color:#555;">${escHtml(subject)}</p>`,input:'password',inputPlaceholder:isMakeup?t('makeupPwPh'):t('phExamPwIn'),confirmButtonText:t('btnEnterConfirm'),confirmButtonColor:isMakeup?'#3B6FE0':'#BE8324',showCancelButton:true,cancelButtonText:t('btnCancel'),inputAttributes:{autocomplete:'off'}})
   .then(function(r){if(r.isConfirmed&&r.value){Swal.fire({title:t('verifying'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
   const payload={row,password:r.value};
-  if(currentSession&&currentSession.role==='student')payload.student={token:currentSession.token,className:currentSession.className,name:currentSession.name};
+  if(currentSession&&currentSession.role==='student')payload.student={token:currentSession.token,className:currentSession.className,name:currentSession.name,deviceId:getDeviceId()};
   callAPI('verifyAndGetExamLink',payload).then(function(res){
     if(res.success){
       Swal.fire({icon:'success',title:t('unlockedTitle'),text:t('redirecting'),confirmButtonText:t('btnOpenExamNow'),confirmButtonColor:'#8A5A12',showCancelButton:false,allowOutsideClick:false,background:'#FDF4E6'})
