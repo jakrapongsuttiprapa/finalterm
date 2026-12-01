@@ -8,7 +8,7 @@
   <title>ระบบสอบปลายภาค - โรงเรียนธนาคารออมสิน</title>
   <!-- ใส่ธีม/โหมดมืดตั้งแต่ก่อนวาดหน้าจอ ถ้าไปใส่ตอน onload ผู้ใช้จะเห็นธีมเริ่มต้นแวบหนึ่งก่อนทุกครั้งที่โหลด -->
   <script>(function(){try{var d=document.documentElement,th=localStorage.getItem('uiTheme');
-  if(th==='neon'){d.classList.add('neon','dark');}
+  if(th==='neon'||th==='espresso'){d.classList.add(th,'dark');}
   else{if(th&&th!=='neo')d.classList.add(th);if(localStorage.getItem('darkMode')==='1')d.classList.add('dark');}
   var R=/^https:\/\/[^\s'"()\\<>]+$/;
   [['imgHero','--img-hero'],['imgLogin','--img-login'],['imgMobile','--img-mobile']].forEach(function(p){
@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://i.postimg.cc"><link rel="dns-prefetch" href="https://i.postimg.cc">
   <link rel="preconnect" href="https://tgekgslgfufrxixckspy.supabase.co" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800;900&family=Sarabun:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800;900&family=Sarabun:wght@700;800&family=Trirong:wght@600;700;800&family=Taviraj:wght@600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
   <style>
     /* ═══════════════════════════════════════════════════════════════
@@ -710,6 +710,403 @@
     .pr-act .pa-tx{font-size:10px;font-weight:800;white-space:nowrap;}
     /* หน้าต่างที่กำลังจางหายไม่ต้องรับการคลิก — เดิมกดอะไรในหน้าไม่ติดอีกครึ่งถึงหนึ่งวินาทีหลังหน้าต่างปิด */
     .swal2-container.swal2-backdrop-hide{pointer-events:none!important;}
+  
+    /* ═══════════ ✨ ธีมหรูโทนน้ำตาล: ไม้สักทอง / เอสเพรสโซ่ทองคำ / ห้องสมุดโบราณ ═══════════ */
+    html.teak{--black:#2B1608;--white:#FFFBF2;--yellow:#E9C46A;--main:#C99A3B;--main-dark:#7A5214;--red:#8B2E1F;--pink:#E9C46A;--footer-bg:#2B1608;--footer-bg2:#120802;--hero-fallback:radial-gradient(120% 120% at 15% 10%,#9A6428 0%,#4A2A10 45%,#140902 100%);--login-fallback:radial-gradient(120% 120% at 20% 15%,#8C5A22 0%,#3A1E08 55%,#140902 100%);--t-head:'Trirong','Prompt',serif;--t-bg:#F6ECD7;--t-surface:#FFFBF2;--t-surface2:#F8EEDA;--t-tint:#F2E0BA;--t-input:#FFFDF8;--t-pattern:radial-gradient(90% 60% at 50% -10%,rgba(201,154,59,.20),rgba(201,154,59,0) 70%),repeating-linear-gradient(45deg,rgba(150,105,30,.07) 0 1px,rgba(0,0,0,0) 1px 26px),repeating-linear-gradient(-45deg,rgba(150,105,30,.07) 0 1px,rgba(0,0,0,0) 1px 26px);--t-pattern-size:auto;--t-ink:#2B1608;--t-muted:#7D6446;--t-accent:#C99A3B;--t-accent-ink:#8A5A12;--t-line:rgba(138,90,18,.24);--t-frame:rgba(201,154,59,.38);--t-frame-strong:rgba(201,154,59,.75);--t-glow:rgba(74,42,10,.16);--t-glow-soft:rgba(74,42,10,.06);--t-focus:rgba(201,154,59,.30);--t-deep:#2B1608;--t-deep-grad:repeating-linear-gradient(100deg,rgba(255,255,255,.028) 0 2px,rgba(0,0,0,0) 2px 9px,rgba(0,0,0,.05) 9px 11px,rgba(0,0,0,0) 11px 17px),linear-gradient(120deg,#1C0D03 0%,#4A2A10 48%,#6E4419 100%);--t-deep-grad-v:repeating-linear-gradient(100deg,rgba(255,255,255,.028) 0 2px,rgba(0,0,0,0) 2px 9px,rgba(0,0,0,.05) 9px 11px,rgba(0,0,0,0) 11px 17px),linear-gradient(180deg,#2B1608 0%,#170A02 100%);--t-on-deep:#F7E7C6;--t-on-deep-muted:#D9B96F;--t-gold-text:#F3D98B;--t-gold-solid:#C99A3B;--t-gold-hair:rgba(233,196,106,.55);--t-foil:linear-gradient(135deg,#8C6418 0%,#D8AE4F 20%,#FFF0B5 38%,#C99A3B 55%,#F2D27F 74%,#9A6E1F 100%);--t-foil-line:linear-gradient(90deg,rgba(201,154,59,0) 0%,#C99A3B 18%,#FFF0B5 50%,#C99A3B 82%,rgba(201,154,59,0) 100%);--t-btn:linear-gradient(110deg,#B8862C 0%,#F3D98B 22%,#C99A3B 45%,#FFF0B5 70%,#B8862C 100%);--t-on-btn:#2B1608;--t-btn-edge:#A57A22;--t-btn-text-shadow:0 1px 0 rgba(255,255,255,.35);--t-btn2:linear-gradient(110deg,#E9D6A6 0%,#FFF6DC 35%,#E2C88C 65%,#F6E8C2 100%);--t-on-btn2:#4A2A10;--t-card-grad:linear-gradient(170deg,#FFFBF2 0%,#F6E8CC 100%);--t-glass:rgba(28,13,3,.62);--t-side-veil:linear-gradient(160deg,rgba(43,22,8,.50) 0%,rgba(18,8,2,.84) 100%);--t-side-fallback:var(--login-fallback);--t-head-veil:linear-gradient(180deg,rgba(28,13,3,.80) 0%,rgba(28,13,3,.96) 100%);--t-next:radial-gradient(130% 150% at 0% 0%,#80501C 0%,#3E2009 55%,#1C0D03 100%);--t-live:radial-gradient(130% 150% at 0% 0%,#B85A20 0%,#702C0D 55%,#341005 100%);--t-tint-grad:linear-gradient(135deg,#FCF2DC 0%,#F3DDB0 100%);--t-danger:#A33E24;--t-danger-deep:#5E1F10;}
+    html.teak.dark{--black:#F5E6C8;--white:#21140A;--yellow:#E9C46A;--main:#C99A3B;--main-dark:#7A5214;--red:#8B2E1F;--pink:#E9C46A;--footer-bg:#2B1608;--footer-bg2:#120802;--hero-fallback:radial-gradient(120% 120% at 15% 10%,#9A6428 0%,#4A2A10 45%,#140902 100%);--login-fallback:radial-gradient(120% 120% at 20% 15%,#8C5A22 0%,#3A1E08 55%,#140902 100%);--t-head:'Trirong','Prompt',serif;--t-bg:#120902;--t-surface:#21140A;--t-surface2:#2C1B0E;--t-tint:#3A2412;--t-input:#1A0F06;--t-pattern:radial-gradient(90% 60% at 50% -10%,rgba(201,154,59,.16),rgba(201,154,59,0) 70%),repeating-linear-gradient(45deg,rgba(233,196,106,.05) 0 1px,rgba(0,0,0,0) 1px 26px),repeating-linear-gradient(-45deg,rgba(233,196,106,.05) 0 1px,rgba(0,0,0,0) 1px 26px);--t-pattern-size:auto;--t-ink:#F5E6C8;--t-muted:#C2A47C;--t-accent:#C99A3B;--t-accent-ink:#E9C46A;--t-line:rgba(233,196,106,.20);--t-frame:rgba(233,196,106,.24);--t-frame-strong:rgba(233,196,106,.55);--t-glow:rgba(0,0,0,.45);--t-glow-soft:rgba(0,0,0,.25);--t-focus:rgba(201,154,59,.30);--t-deep:#2B1608;--t-deep-grad:repeating-linear-gradient(100deg,rgba(255,255,255,.028) 0 2px,rgba(0,0,0,0) 2px 9px,rgba(0,0,0,.05) 9px 11px,rgba(0,0,0,0) 11px 17px),linear-gradient(120deg,#1C0D03 0%,#4A2A10 48%,#6E4419 100%);--t-deep-grad-v:repeating-linear-gradient(100deg,rgba(255,255,255,.028) 0 2px,rgba(0,0,0,0) 2px 9px,rgba(0,0,0,.05) 9px 11px,rgba(0,0,0,0) 11px 17px),linear-gradient(180deg,#2B1608 0%,#170A02 100%);--t-on-deep:#F7E7C6;--t-on-deep-muted:#D9B96F;--t-gold-text:#F3D98B;--t-gold-solid:#C99A3B;--t-gold-hair:rgba(233,196,106,.55);--t-foil:linear-gradient(135deg,#8C6418 0%,#D8AE4F 20%,#FFF0B5 38%,#C99A3B 55%,#F2D27F 74%,#9A6E1F 100%);--t-foil-line:linear-gradient(90deg,rgba(201,154,59,0) 0%,#C99A3B 18%,#FFF0B5 50%,#C99A3B 82%,rgba(201,154,59,0) 100%);--t-btn:linear-gradient(110deg,#B8862C 0%,#F3D98B 22%,#C99A3B 45%,#FFF0B5 70%,#B8862C 100%);--t-on-btn:#2B1608;--t-btn-edge:#A57A22;--t-btn-text-shadow:0 1px 0 rgba(255,255,255,.35);--t-btn2:linear-gradient(110deg,#E9D6A6 0%,#FFF6DC 35%,#E2C88C 65%,#F6E8C2 100%);--t-on-btn2:#4A2A10;--t-card-grad:linear-gradient(170deg,#25170B 0%,#1A0F06 100%);--t-glass:rgba(28,13,3,.62);--t-side-veil:linear-gradient(160deg,rgba(43,22,8,.50) 0%,rgba(18,8,2,.84) 100%);--t-side-fallback:var(--login-fallback);--t-head-veil:linear-gradient(180deg,rgba(28,13,3,.80) 0%,rgba(28,13,3,.96) 100%);--t-next:radial-gradient(130% 150% at 0% 0%,#80501C 0%,#3E2009 55%,#1C0D03 100%);--t-live:radial-gradient(130% 150% at 0% 0%,#B85A20 0%,#702C0D 55%,#341005 100%);--t-tint-grad:linear-gradient(135deg,#2C1B0E 0%,#3A2412 100%);--t-danger:#A33E24;--t-danger-deep:#5E1F10;}
+    html.espresso{--black:#F4E7D2;--white:#1A110B;--yellow:#E8CF95;--main:#C9A462;--main-dark:#E8CF95;--red:#B5502A;--pink:#E8CF95;--footer-bg:#140C07;--footer-bg2:#050302;--hero-fallback:radial-gradient(120% 120% at 15% 10%,#5A3A1E 0%,#24150C 45%,#050302 100%);--login-fallback:radial-gradient(120% 120% at 20% 15%,#4E321A 0%,#1E120A 55%,#050302 100%);--t-head:'Trirong','Prompt',serif;--t-bg:#0C0705;--t-surface:#1A110B;--t-surface2:#241811;--t-tint:#2F2016;--t-input:#130C08;--t-pattern:radial-gradient(70% 50% at 8% -5%,rgba(201,164,98,.22),rgba(201,164,98,0) 70%),radial-gradient(60% 45% at 105% 15%,rgba(150,70,30,.22),rgba(150,70,30,0) 70%),radial-gradient(80% 50% at 50% 115%,rgba(201,164,98,.12),rgba(201,164,98,0) 70%),radial-gradient(rgba(232,207,149,.07) 1px,rgba(0,0,0,0) 1.4px);--t-pattern-size:auto,auto,auto,18px 18px;--t-ink:#F4E7D2;--t-muted:#B9A285;--t-accent:#C9A462;--t-accent-ink:#E6C77E;--t-line:rgba(232,207,149,.18);--t-frame:rgba(232,207,149,.20);--t-frame-strong:rgba(232,207,149,.55);--t-glow:rgba(0,0,0,.55);--t-glow-soft:rgba(0,0,0,.30);--t-focus:rgba(201,164,98,.28);--t-deep:#0A0604;--t-deep-grad:linear-gradient(120deg,#070403 0%,#1E120A 50%,#33200F 100%);--t-deep-grad-v:linear-gradient(180deg,#1A110B 0%,#070403 100%);--t-on-deep:#F4E7D2;--t-on-deep-muted:#C9A462;--t-gold-text:#EED9A4;--t-gold-solid:#C9A462;--t-gold-hair:rgba(232,207,149,.40);--t-foil:linear-gradient(135deg,#7A5A2A 0%,#E8CF95 24%,#FFF4D6 40%,#C9A462 60%,#F1DDA8 80%,#8C6A35 100%);--t-foil-line:linear-gradient(90deg,rgba(201,164,98,0) 0%,#C9A462 18%,#FFF4D6 50%,#C9A462 82%,rgba(201,164,98,0) 100%);--t-btn:linear-gradient(110deg,#A9844A 0%,#F1DDA8 22%,#C9A462 45%,#FFF4D6 70%,#A9844A 100%);--t-on-btn:#1A0F08;--t-btn-edge:#8C6A35;--t-btn-text-shadow:0 1px 0 rgba(255,255,255,.30);--t-btn2:linear-gradient(110deg,#3A2716 0%,#5A3F24 40%,#3A2716 100%);--t-on-btn2:#EED9A4;--t-card-grad:linear-gradient(170deg,#21160E 0%,#140D08 100%);--t-glass:rgba(10,6,4,.66);--t-side-veil:linear-gradient(160deg,rgba(20,12,7,.55) 0%,rgba(5,3,2,.88) 100%);--t-side-fallback:var(--login-fallback);--t-head-veil:linear-gradient(180deg,rgba(7,4,3,.82) 0%,rgba(7,4,3,.97) 100%);--t-next:radial-gradient(130% 150% at 0% 0%,#4A2E16 0%,#1E120A 55%,#0A0604 100%);--t-live:radial-gradient(130% 150% at 0% 0%,#9A4518 0%,#4A1A08 55%,#1A0703 100%);--t-tint-grad:linear-gradient(135deg,#241811 0%,#33221A 100%);--t-danger:#B5502A;--t-danger-deep:#6A240F;}
+    html.library{--black:#2E1A10;--white:#FBF3E0;--yellow:#E2C27D;--main:#7B2D26;--main-dark:#7B2D26;--red:#7B2D26;--pink:#E2C27D;--footer-bg:#3B1F12;--footer-bg2:#1C0D07;--hero-fallback:radial-gradient(120% 120% at 15% 10%,#7A4A2A 0%,#3B1F12 50%,#140804 100%);--login-fallback:radial-gradient(120% 120% at 20% 15%,#6E3E22 0%,#2E160C 55%,#120704 100%);--t-head:'Taviraj','Prompt',serif;--t-bg:#EEDFC0;--t-surface:#FBF3E0;--t-surface2:#F4E6C9;--t-tint:#EAD5AB;--t-input:#FFF9EC;--t-pattern:radial-gradient(120% 90% at 50% 40%,rgba(90,50,20,0) 55%,rgba(90,50,20,.16) 100%),radial-gradient(rgba(110,70,35,.07) 1px,rgba(0,0,0,0) 1.5px),radial-gradient(rgba(110,70,35,.05) 1px,rgba(0,0,0,0) 1.5px);--t-pattern-size:100% 100%,7px 7px,11px 11px;--t-ink:#2E1A10;--t-muted:#7A5E45;--t-accent:#7B2D26;--t-accent-ink:#7B2D26;--t-line:rgba(110,70,35,.26);--t-frame:rgba(123,45,38,.26);--t-frame-strong:rgba(123,45,38,.6);--t-glow:rgba(70,35,15,.18);--t-glow-soft:rgba(70,35,15,.07);--t-focus:rgba(123,45,38,.22);--t-deep:#3B1F12;--t-deep-grad:radial-gradient(rgba(255,255,255,.035) 1px,rgba(0,0,0,0) 1.4px),linear-gradient(120deg,#25100A 0%,#4E2A17 50%,#3B1F12 100%);--t-deep-grad-v:radial-gradient(rgba(255,255,255,.035) 1px,rgba(0,0,0,0) 1.4px),linear-gradient(180deg,#3B1F12 0%,#1E0E07 100%);--t-on-deep:#F3E3C3;--t-on-deep-muted:#D8B678;--t-gold-text:#E8CD8F;--t-gold-solid:#B08A45;--t-gold-hair:rgba(226,194,125,.50);--t-foil:linear-gradient(135deg,#8C6A2E 0%,#E2C27D 28%,#FFF0C8 44%,#B08A45 64%,#E8CD8F 84%,#8C6A2E 100%);--t-foil-line:linear-gradient(90deg,rgba(176,138,69,0) 0%,#B08A45 18%,#F3DDA6 50%,#B08A45 82%,rgba(176,138,69,0) 100%);--t-btn:linear-gradient(110deg,#5A1C16 0%,#8E3A2E 25%,#6A231C 50%,#A04A3C 75%,#5A1C16 100%);--t-on-btn:#F7E4B8;--t-btn-edge:#3E120D;--t-btn-text-shadow:0 1px 0 rgba(0,0,0,.35);--t-btn2:linear-gradient(110deg,#C9A45C 0%,#F0DCA8 35%,#B9904A 65%,#E2C27D 100%);--t-on-btn2:#3B1F12;--t-card-grad:linear-gradient(170deg,#FBF3E0 0%,#F0DFBC 100%);--t-glass:rgba(30,14,7,.62);--t-side-veil:linear-gradient(160deg,rgba(59,31,18,.50) 0%,rgba(20,8,4,.86) 100%);--t-side-fallback:var(--login-fallback);--t-head-veil:linear-gradient(180deg,rgba(37,16,10,.80) 0%,rgba(37,16,10,.96) 100%);--t-next:radial-gradient(130% 150% at 0% 0%,#6E3A22 0%,#3B1F12 55%,#1E0E07 100%);--t-live:radial-gradient(130% 150% at 0% 0%,#9C3A2E 0%,#5E1F18 55%,#2A0A07 100%);--t-tint-grad:linear-gradient(135deg,#F7E9CC 0%,#EBD3A6 100%);--t-danger:#8E2F25;--t-danger-deep:#4E140F;}
+    html.library.dark{--black:#F3E3C3;--white:#22130C;--yellow:#E2C27D;--main:#C4574A;--main-dark:#E8A090;--red:#C4574A;--pink:#E2C27D;--footer-bg:#3B1F12;--footer-bg2:#1C0D07;--hero-fallback:radial-gradient(120% 120% at 15% 10%,#7A4A2A 0%,#3B1F12 50%,#140804 100%);--login-fallback:radial-gradient(120% 120% at 20% 15%,#6E3E22 0%,#2E160C 55%,#120704 100%);--t-head:'Taviraj','Prompt',serif;--t-bg:#150A06;--t-surface:#22130C;--t-surface2:#2D1A11;--t-tint:#3A2216;--t-input:#1A0E08;--t-pattern:radial-gradient(120% 90% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%),radial-gradient(rgba(226,194,125,.05) 1px,rgba(0,0,0,0) 1.5px),radial-gradient(rgba(226,194,125,.035) 1px,rgba(0,0,0,0) 1.5px);--t-pattern-size:100% 100%,7px 7px,11px 11px;--t-ink:#F3E3C3;--t-muted:#C3A381;--t-accent:#7B2D26;--t-accent-ink:#E8A090;--t-line:rgba(226,194,125,.20);--t-frame:rgba(226,194,125,.22);--t-frame-strong:rgba(226,194,125,.5);--t-glow:rgba(0,0,0,.45);--t-glow-soft:rgba(0,0,0,.25);--t-focus:rgba(123,45,38,.22);--t-deep:#3B1F12;--t-deep-grad:radial-gradient(rgba(255,255,255,.035) 1px,rgba(0,0,0,0) 1.4px),linear-gradient(120deg,#25100A 0%,#4E2A17 50%,#3B1F12 100%);--t-deep-grad-v:radial-gradient(rgba(255,255,255,.035) 1px,rgba(0,0,0,0) 1.4px),linear-gradient(180deg,#3B1F12 0%,#1E0E07 100%);--t-on-deep:#F3E3C3;--t-on-deep-muted:#D8B678;--t-gold-text:#E8CD8F;--t-gold-solid:#B08A45;--t-gold-hair:rgba(226,194,125,.50);--t-foil:linear-gradient(135deg,#8C6A2E 0%,#E2C27D 28%,#FFF0C8 44%,#B08A45 64%,#E8CD8F 84%,#8C6A2E 100%);--t-foil-line:linear-gradient(90deg,rgba(176,138,69,0) 0%,#B08A45 18%,#F3DDA6 50%,#B08A45 82%,rgba(176,138,69,0) 100%);--t-btn:linear-gradient(110deg,#5A1C16 0%,#8E3A2E 25%,#6A231C 50%,#A04A3C 75%,#5A1C16 100%);--t-on-btn:#F7E4B8;--t-btn-edge:#3E120D;--t-btn-text-shadow:0 1px 0 rgba(0,0,0,.35);--t-btn2:linear-gradient(110deg,#C9A45C 0%,#F0DCA8 35%,#B9904A 65%,#E2C27D 100%);--t-on-btn2:#3B1F12;--t-card-grad:linear-gradient(170deg,#26150D 0%,#1A0E08 100%);--t-glass:rgba(30,14,7,.62);--t-side-veil:linear-gradient(160deg,rgba(59,31,18,.50) 0%,rgba(20,8,4,.86) 100%);--t-side-fallback:var(--login-fallback);--t-head-veil:linear-gradient(180deg,rgba(37,16,10,.80) 0%,rgba(37,16,10,.96) 100%);--t-next:radial-gradient(130% 150% at 0% 0%,#6E3A22 0%,#3B1F12 55%,#1E0E07 100%);--t-live:radial-gradient(130% 150% at 0% 0%,#9C3A2E 0%,#5E1F18 55%,#2A0A07 100%);--t-tint-grad:linear-gradient(135deg,#2D1A11 0%,#3A2216 100%);--t-danger:#8E2F25;--t-danger-deep:#4E140F;}
+    html.teak{--border:1px solid var(--t-line);--shadow:0 6px 18px var(--t-glow);--shadow-lg:0 14px 34px var(--t-glow);--radius:999px;--radius-lg:18px;--radius-xl:22px;}
+    html.teak body{background-color:var(--t-bg);color:var(--t-ink);}
+    html.teak .bg-pattern{background-color:var(--t-bg);background-image:var(--t-pattern);background-size:var(--t-pattern-size);}
+    html.teak ::-webkit-scrollbar-track{background:var(--t-bg);}
+    html.teak ::-webkit-scrollbar-thumb{background:var(--t-accent);border-radius:99px;}
+
+    /* หัวเว็บ: แผ่นไม้/หนังเข้ม + เส้นทองคำเปลว */
+    html.teak #app-header{background:var(--t-deep-grad);border-bottom:2px solid transparent;border-image:var(--t-foil-line) 1;box-shadow:0 6px 22px var(--t-glow);}
+    html.teak .header-title{font-family:var(--t-head);font-weight:800;font-size:17px;letter-spacing:.2px;background:var(--t-foil);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    html.teak .header-subtitle{color:var(--t-on-deep-muted);}
+    html.teak .header-logo img{box-shadow:0 0 0 2px var(--t-deep),0 0 0 3.5px var(--t-gold-solid);}
+    html.teak .nb-btn-ghost{color:var(--t-on-deep);border:1px solid var(--t-gold-hair)!important;background:rgba(255,255,255,.04);box-shadow:none;}
+    html.teak .nb-btn-ghost:hover{background:rgba(255,255,255,.10);}
+
+    /* ปุ่ม: ทองคำเปลว มีประกายเมื่อชี้ */
+    html.teak .nb-btn{border:1px solid transparent;box-shadow:0 4px 12px var(--t-glow);transition:transform .15s,box-shadow .2s,background-position .6s;}
+    html.teak .nb-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px var(--t-glow);}
+    html.teak .nb-btn:active{transform:translateY(1px);}
+    html.teak .nb-btn-main,html.teak .nb-btn-yellow{background:var(--t-btn);background-size:220% 100%;background-position:0 0;color:var(--t-on-btn)!important;border-color:var(--t-btn-edge);text-shadow:var(--t-btn-text-shadow);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px var(--t-glow);}
+    html.teak .nb-btn-main:hover,html.teak .nb-btn-yellow:hover{background-position:100% 0;}
+    html.teak .nb-btn-yellow{background:var(--t-btn2);color:var(--t-on-btn2)!important;border-color:var(--t-line);text-shadow:none;}
+    html.teak .nb-btn-black{background:var(--t-deep-grad);color:var(--t-on-deep)!important;border-color:var(--t-gold-hair);}
+    html.teak .nb-btn-white{background:var(--t-surface)!important;color:var(--t-ink)!important;border-color:var(--t-line)!important;}
+    html.teak .nb-btn-red{background:linear-gradient(135deg,var(--t-danger),var(--t-danger-deep));color:#FFF3E6!important;}
+
+    /* การ์ด: กรอบสองชั้นแบบกรอบรูปทอง */
+    html.teak .nb-card,html.teak .exam-card,html.teak .class-card,html.teak .admin-exam-card,html.teak .stat-nb-card,html.teak .tl-card,html.teak .empty-state,html.teak .filter-bar,html.teak .exam-table{background:var(--t-surface)!important;color:var(--t-ink);border:1px solid var(--t-line)!important;border-radius:18px;box-shadow:inset 0 0 0 4px var(--t-surface),inset 0 0 0 5px var(--t-frame),0 10px 28px var(--t-glow);}
+    html.teak .filter-bar,html.teak .exam-table{box-shadow:0 8px 22px var(--t-glow);}
+    html.teak .exam-card:hover,html.teak .class-card:hover,html.teak .admin-exam-card:hover,html.teak .tl-card:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 4px var(--t-surface),inset 0 0 0 5px var(--t-frame-strong),0 18px 38px var(--t-glow);}
+    html.teak .class-card{background:var(--t-card-grad)!important;}
+    html.teak .class-card-bottom{border-color:var(--t-line)!important;background:var(--t-surface2)!important;}
+    html.teak .class-name,html.teak .exam-subject,html.teak .admin-exam-card h3,html.teak .tl-card .tl-subject{font-family:var(--t-head);color:var(--t-ink)!important;}
+    html.teak .class-plan,html.teak .empty-text,html.teak .empty-sub,html.teak .admin-exam-card p,html.teak .login-hint{color:var(--t-muted)!important;}
+    html.teak .class-meta{color:var(--t-accent-ink);}
+    html.teak .class-icon-wrap{border:1px solid var(--t-line);box-shadow:0 4px 10px var(--t-glow);}
+    html.teak .tag-strip,html.teak .admin-card-strip{border:none;background:var(--t-foil)!important;height:4px;}
+    html.teak .exam-info-row,html.teak .exam-teacher-tag,html.teak .pw-box{background:var(--t-surface2)!important;border:1px solid var(--t-line)!important;color:var(--t-ink);}
+    html.teak .exam-info-row svg,html.teak .exam-info-row .em{color:var(--t-accent-ink)!important;}
+    html.teak .pr-pw-box{background:var(--t-surface2);border:1px dashed var(--t-gold-solid);}
+    html.teak .pr-pw,html.teak .pw-value,html.teak .tl-time{color:var(--t-accent-ink)!important;}
+    html.teak .exam-table th{background:var(--t-deep-grad);color:var(--t-on-deep);font-family:var(--t-head);}
+    html.teak .exam-table td{border-top-color:var(--t-line)!important;color:var(--t-ink);}
+    html.teak .exam-table tr.rt-active td{background:var(--t-surface2)!important;}
+    html.teak .exam-table tr.rt-today td{background:var(--t-tint)!important;}
+
+    /* ป้ายหัวข้อ */
+    html.teak .section-eyebrow{background:var(--t-deep-grad);color:var(--t-gold-text);border:1px solid var(--t-gold-hair);box-shadow:0 6px 16px var(--t-glow);font-family:var(--t-head);letter-spacing:.3px;}
+    html.teak .exam-section-header .sep-line{background:var(--t-foil-line)!important;height:1.5px;opacity:.7;}
+    html.teak .nb-badge{border-color:transparent;box-shadow:0 2px 8px var(--t-glow);}
+
+    /* ฟอร์ม */
+    html.teak .nb-input,html.teak .nb-select{background:var(--t-input)!important;color:var(--t-ink)!important;border:1px solid var(--t-line)!important;border-radius:14px;box-shadow:inset 0 2px 4px var(--t-glow-soft);}
+    html.teak .nb-input:focus,html.teak .nb-select:focus{border-color:var(--t-gold-solid)!important;box-shadow:0 0 0 3px var(--t-focus)!important;outline:none;}
+    html.teak .nb-label{color:var(--t-accent-ink)!important;letter-spacing:.2px;}
+    html.teak .role-toggle{background:var(--t-surface2)!important;border:1px solid var(--t-line)!important;}
+    html.teak .role-btn{color:var(--t-muted)!important;}
+    html.teak .role-btn.active{background:var(--t-btn)!important;color:var(--t-on-btn)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px var(--t-glow);}
+
+    /* หน้าแรก: แบนเนอร์ + ฝั่งต้อนรับ มีกรอบเส้นทองด้านใน */
+    html.teak #hero-section{border:1px solid var(--t-gold-hair);border-radius:24px;box-shadow:0 18px 44px var(--t-glow);outline:1px solid var(--t-gold-hair);outline-offset:-12px;}
+    html.teak .hero-badge-corner,html.teak .htm-period-badge{background:var(--t-btn);color:var(--t-on-btn);border:1px solid var(--t-btn-edge);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:'Cinzel',var(--t-head);letter-spacing:1.2px;}
+    html.teak .hero-clock-desktop,html.teak .htm-clock-box{background:var(--t-glass);border:1px solid var(--t-gold-solid);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 3px var(--t-glass),inset 0 0 0 4px var(--t-gold-hair);}
+    html.teak .hcd-time-row,html.teak .htm-clock-time{color:var(--t-gold-text);}
+    html.teak .hcd-dot{background:var(--t-gold-solid);box-shadow:0 0 10px var(--t-gold-solid);}
+    html.teak .login-card-split{background:var(--t-surface)!important;border:1px solid var(--t-gold-hair)!important;border-radius:24px;box-shadow:0 22px 50px var(--t-glow);}
+    html.teak .login-side{background-color:var(--t-deep);background-image:var(--t-side-veil),var(--img-login),var(--t-side-fallback);outline:1px solid var(--t-gold-hair);outline-offset:-14px;}
+    html.teak .login-side-title{font-family:var(--t-head);font-weight:800;font-size:32px;line-height:1.3;letter-spacing:0;background:var(--t-foil);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));}
+    html.teak .login-side-sub{color:var(--t-gold-text);font-family:'Cinzel',var(--t-head);letter-spacing:2px;}
+    html.teak .login-side-pill{border-color:var(--t-gold-hair);background:rgba(0,0,0,.25);}
+    html.teak .login-form-side{background:var(--t-surface);}
+
+    /* หัวหน้าตารางสอบ / ผู้คุมสอบ / แถบแอดมิน */
+    html.teak .schedule-header,html.teak .proctor-header,html.teak .admin-sidebar-head{background-color:var(--t-deep);background-image:var(--t-head-veil),var(--img-hero),var(--hero-fallback);border-bottom:2px solid transparent;border-image:var(--t-foil-line) 1;}
+    html.teak .sched-title{font-family:var(--t-head);font-weight:800;letter-spacing:.2px;color:var(--t-on-deep);}
+    html.teak .schedule-header,html.teak .proctor-header{color:var(--t-on-deep);}
+    html.teak #schedule-plan-badge{background:var(--t-btn2)!important;color:var(--t-on-btn2)!important;border-color:var(--t-line)!important;}
+    html.teak .nec-enter-btn{background:var(--t-btn2)!important;background-size:220% 100%!important;color:var(--t-on-btn2)!important;border:1px solid var(--t-gold-solid)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px rgba(0,0,0,.35)!important;}
+    html.teak .nec-live .nec-enter-btn{background:var(--t-btn)!important;color:var(--t-on-btn)!important;animation:lux-sheen 5s linear infinite;}
+    html.teak #sched-summary{color:var(--t-muted)!important;}
+    html.teak #sched-summary>div>div:first-child{background:var(--t-surface2)!important;border:1px solid var(--t-line)!important;}
+    html.teak #sched-summary>div>div:first-child>div{background:var(--t-foil)!important;}
+    html.teak .sched-title .hl{background:var(--t-foil);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    html.teak .clock-box{border-color:var(--t-gold-hair);color:var(--t-gold-text);background:rgba(0,0,0,.22);}
+
+    /* การ์ดวิชาถัดไป / กำลังสอบ */
+    html.teak .next-exam-card{border:1px solid var(--t-gold-hair)!important;border-radius:24px;background:var(--t-next)!important;box-shadow:0 18px 44px var(--t-glow);outline:1px solid var(--t-gold-hair);outline-offset:-10px;}
+    html.teak .nec-live{background:var(--t-live)!important;}
+    html.teak .nec-subject{font-family:var(--t-head);}
+    html.teak .nec-count-box{border-color:var(--t-gold-hair)!important;background:rgba(0,0,0,.22)!important;}
+
+    html.teak .quick-access-card{background:var(--t-deep-grad)!important;border:1px solid var(--t-gold-hair)!important;box-shadow:0 10px 26px var(--t-glow);}
+    html.teak .today-alert-box{background:var(--t-tint-grad)!important;border:1px solid var(--t-gold-solid)!important;box-shadow:inset 0 0 0 3px var(--t-surface),inset 0 0 0 4px var(--t-frame),0 8px 22px var(--t-glow)!important;}
+    html.teak .other-days .section-eyebrow{background:var(--t-surface2)!important;color:var(--t-accent-ink)!important;border-color:var(--t-line)!important;box-shadow:none;}
+    html.teak .enter-btn-active{background:var(--t-btn)!important;background-size:220% 100%!important;color:var(--t-on-btn)!important;border:1px solid var(--t-btn-edge)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px var(--t-glow)!important;animation:lux-sheen 5s linear infinite;}
+    html.teak .enter-btn-waiting{background:var(--t-btn2)!important;color:var(--t-on-btn2)!important;border:1px solid var(--t-line)!important;}
+    html.teak .enter-btn-passed{background:var(--t-surface2)!important;color:var(--t-muted)!important;border:1px solid var(--t-line)!important;}
+    html.teak .today-alert-box .ta-text,html.teak .today-alert-box .ta-text b{color:var(--t-ink)!important;}
+
+    /* ไทม์ไลน์ */
+    html.teak .tl-day-head{background:var(--t-deep-grad);color:var(--t-gold-text);border-color:transparent;font-family:var(--t-head);}
+    html.teak .tl-day-head.is-today{background:var(--t-btn);color:var(--t-on-btn);}
+    html.teak .tl-track::before{background:var(--t-foil-line)!important;opacity:.6;}
+
+    /* แอดมิน */
+    html.teak .admin-body{background:var(--t-bg);}
+    html.teak .admin-sidebar{background:var(--t-deep-grad-v);border-right:1px solid var(--t-gold-hair);}
+    html.teak .admin-title{font-family:'Cinzel',var(--t-head);letter-spacing:1px;color:var(--t-gold-text);}
+    html.teak .sidebar-btn.active{background:var(--t-btn);color:var(--t-on-btn);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 14px rgba(0,0,0,.35);}
+    html.teak .admin-topbar{background:var(--t-surface);border-bottom:1px solid var(--t-line);color:var(--t-ink);}
+    html.teak .mobile-tab-bar{background:var(--t-deep-grad);}
+
+    /* ส่วนท้าย */
+    html.teak .site-footer,html.teak .landing-footer{border-top:2px solid transparent;border-image:var(--t-foil-line) 1;}
+    html.teak .sf-title{font-family:var(--t-head);background:var(--t-foil);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    html.teak .footer-pill{border-color:var(--t-gold-hair);}
+
+    /* หน้าต่างแจ้งเตือน */
+    html.teak .swal2-popup,html.teak .swf-box{background:var(--t-surface)!important;color:var(--t-ink)!important;border:1px solid var(--t-gold-hair)!important;border-radius:22px!important;box-shadow:inset 0 0 0 5px var(--t-surface),inset 0 0 0 6px var(--t-frame),0 24px 60px rgba(0,0,0,.35)!important;}
+    html.teak .swal2-title{font-family:var(--t-head)!important;color:var(--t-ink)!important;}
+    html.teak .swal2-html-container{color:var(--t-ink)!important;}
+    html.teak .swal2-confirm{background:var(--t-btn)!important;color:var(--t-on-btn)!important;border:1px solid var(--t-btn-edge)!important;}
+    html.teak .skeleton{background:linear-gradient(90deg,var(--t-surface2) 25%,var(--t-tint) 50%,var(--t-surface2) 75%);background-size:800px 100%;}
+    html.espresso{--border:1px solid var(--t-line);--shadow:0 6px 18px var(--t-glow);--shadow-lg:0 14px 34px var(--t-glow);--radius:999px;--radius-lg:18px;--radius-xl:22px;}
+    html.espresso body{background-color:var(--t-bg);color:var(--t-ink);}
+    html.espresso .bg-pattern{background-color:var(--t-bg);background-image:var(--t-pattern);background-size:var(--t-pattern-size);}
+    html.espresso ::-webkit-scrollbar-track{background:var(--t-bg);}
+    html.espresso ::-webkit-scrollbar-thumb{background:var(--t-accent);border-radius:99px;}
+
+    /* หัวเว็บ: แผ่นไม้/หนังเข้ม + เส้นทองคำเปลว */
+    html.espresso #app-header{background:var(--t-deep-grad);border-bottom:2px solid transparent;border-image:var(--t-foil-line) 1;box-shadow:0 6px 22px var(--t-glow);}
+    html.espresso .header-title{font-family:var(--t-head);font-weight:800;font-size:17px;letter-spacing:.2px;background:var(--t-foil);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    html.espresso .header-subtitle{color:var(--t-on-deep-muted);}
+    html.espresso .header-logo img{box-shadow:0 0 0 2px var(--t-deep),0 0 0 3.5px var(--t-gold-solid);}
+    html.espresso .nb-btn-ghost{color:var(--t-on-deep);border:1px solid var(--t-gold-hair)!important;background:rgba(255,255,255,.04);box-shadow:none;}
+    html.espresso .nb-btn-ghost:hover{background:rgba(255,255,255,.10);}
+
+    /* ปุ่ม: ทองคำเปลว มีประกายเมื่อชี้ */
+    html.espresso .nb-btn{border:1px solid transparent;box-shadow:0 4px 12px var(--t-glow);transition:transform .15s,box-shadow .2s,background-position .6s;}
+    html.espresso .nb-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px var(--t-glow);}
+    html.espresso .nb-btn:active{transform:translateY(1px);}
+    html.espresso .nb-btn-main,html.espresso .nb-btn-yellow{background:var(--t-btn);background-size:220% 100%;background-position:0 0;color:var(--t-on-btn)!important;border-color:var(--t-btn-edge);text-shadow:var(--t-btn-text-shadow);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px var(--t-glow);}
+    html.espresso .nb-btn-main:hover,html.espresso .nb-btn-yellow:hover{background-position:100% 0;}
+    html.espresso .nb-btn-yellow{background:var(--t-btn2);color:var(--t-on-btn2)!important;border-color:var(--t-line);text-shadow:none;}
+    html.espresso .nb-btn-black{background:var(--t-deep-grad);color:var(--t-on-deep)!important;border-color:var(--t-gold-hair);}
+    html.espresso .nb-btn-white{background:var(--t-surface)!important;color:var(--t-ink)!important;border-color:var(--t-line)!important;}
+    html.espresso .nb-btn-red{background:linear-gradient(135deg,var(--t-danger),var(--t-danger-deep));color:#FFF3E6!important;}
+
+    /* การ์ด: กรอบสองชั้นแบบกรอบรูปทอง */
+    html.espresso .nb-card,html.espresso .exam-card,html.espresso .class-card,html.espresso .admin-exam-card,html.espresso .stat-nb-card,html.espresso .tl-card,html.espresso .empty-state,html.espresso .filter-bar,html.espresso .exam-table{background:var(--t-surface)!important;color:var(--t-ink);border:1px solid var(--t-line)!important;border-radius:18px;box-shadow:inset 0 0 0 4px var(--t-surface),inset 0 0 0 5px var(--t-frame),0 10px 28px var(--t-glow);}
+    html.espresso .filter-bar,html.espresso .exam-table{box-shadow:0 8px 22px var(--t-glow);}
+    html.espresso .exam-card:hover,html.espresso .class-card:hover,html.espresso .admin-exam-card:hover,html.espresso .tl-card:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 4px var(--t-surface),inset 0 0 0 5px var(--t-frame-strong),0 18px 38px var(--t-glow);}
+    html.espresso .class-card{background:var(--t-card-grad)!important;}
+    html.espresso .class-card-bottom{border-color:var(--t-line)!important;background:var(--t-surface2)!important;}
+    html.espresso .class-name,html.espresso .exam-subject,html.espresso .admin-exam-card h3,html.espresso .tl-card .tl-subject{font-family:var(--t-head);color:var(--t-ink)!important;}
+    html.espresso .class-plan,html.espresso .empty-text,html.espresso .empty-sub,html.espresso .admin-exam-card p,html.espresso .login-hint{color:var(--t-muted)!important;}
+    html.espresso .class-meta{color:var(--t-accent-ink);}
+    html.espresso .class-icon-wrap{border:1px solid var(--t-line);box-shadow:0 4px 10px var(--t-glow);}
+    html.espresso .tag-strip,html.espresso .admin-card-strip{border:none;background:var(--t-foil)!important;height:4px;}
+    html.espresso .exam-info-row,html.espresso .exam-teacher-tag,html.espresso .pw-box{background:var(--t-surface2)!important;border:1px solid var(--t-line)!important;color:var(--t-ink);}
+    html.espresso .exam-info-row svg,html.espresso .exam-info-row .em{color:var(--t-accent-ink)!important;}
+    html.espresso .pr-pw-box{background:var(--t-surface2);border:1px dashed var(--t-gold-solid);}
+    html.espresso .pr-pw,html.espresso .pw-value,html.espresso .tl-time{color:var(--t-accent-ink)!important;}
+    html.espresso .exam-table th{background:var(--t-deep-grad);color:var(--t-on-deep);font-family:var(--t-head);}
+    html.espresso .exam-table td{border-top-color:var(--t-line)!important;color:var(--t-ink);}
+    html.espresso .exam-table tr.rt-active td{background:var(--t-surface2)!important;}
+    html.espresso .exam-table tr.rt-today td{background:var(--t-tint)!important;}
+
+    /* ป้ายหัวข้อ */
+    html.espresso .section-eyebrow{background:var(--t-deep-grad);color:var(--t-gold-text);border:1px solid var(--t-gold-hair);box-shadow:0 6px 16px var(--t-glow);font-family:var(--t-head);letter-spacing:.3px;}
+    html.espresso .exam-section-header .sep-line{background:var(--t-foil-line)!important;height:1.5px;opacity:.7;}
+    html.espresso .nb-badge{border-color:transparent;box-shadow:0 2px 8px var(--t-glow);}
+
+    /* ฟอร์ม */
+    html.espresso .nb-input,html.espresso .nb-select{background:var(--t-input)!important;color:var(--t-ink)!important;border:1px solid var(--t-line)!important;border-radius:14px;box-shadow:inset 0 2px 4px var(--t-glow-soft);}
+    html.espresso .nb-input:focus,html.espresso .nb-select:focus{border-color:var(--t-gold-solid)!important;box-shadow:0 0 0 3px var(--t-focus)!important;outline:none;}
+    html.espresso .nb-label{color:var(--t-accent-ink)!important;letter-spacing:.2px;}
+    html.espresso .role-toggle{background:var(--t-surface2)!important;border:1px solid var(--t-line)!important;}
+    html.espresso .role-btn{color:var(--t-muted)!important;}
+    html.espresso .role-btn.active{background:var(--t-btn)!important;color:var(--t-on-btn)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px var(--t-glow);}
+
+    /* หน้าแรก: แบนเนอร์ + ฝั่งต้อนรับ มีกรอบเส้นทองด้านใน */
+    html.espresso #hero-section{border:1px solid var(--t-gold-hair);border-radius:24px;box-shadow:0 18px 44px var(--t-glow);outline:1px solid var(--t-gold-hair);outline-offset:-12px;}
+    html.espresso .hero-badge-corner,html.espresso .htm-period-badge{background:var(--t-btn);color:var(--t-on-btn);border:1px solid var(--t-btn-edge);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:'Cinzel',var(--t-head);letter-spacing:1.2px;}
+    html.espresso .hero-clock-desktop,html.espresso .htm-clock-box{background:var(--t-glass);border:1px solid var(--t-gold-solid);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 3px var(--t-glass),inset 0 0 0 4px var(--t-gold-hair);}
+    html.espresso .hcd-time-row,html.espresso .htm-clock-time{color:var(--t-gold-text);}
+    html.espresso .hcd-dot{background:var(--t-gold-solid);box-shadow:0 0 10px var(--t-gold-solid);}
+    html.espresso .login-card-split{background:var(--t-surface)!important;border:1px solid var(--t-gold-hair)!important;border-radius:24px;box-shadow:0 22px 50px var(--t-glow);}
+    html.espresso .login-side{background-color:var(--t-deep);background-image:var(--t-side-veil),var(--img-login),var(--t-side-fallback);outline:1px solid var(--t-gold-hair);outline-offset:-14px;}
+    html.espresso .login-side-title{font-family:var(--t-head);font-weight:800;font-size:32px;line-height:1.3;letter-spacing:0;background:var(--t-foil);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));}
+    html.espresso .login-side-sub{color:var(--t-gold-text);font-family:'Cinzel',var(--t-head);letter-spacing:2px;}
+    html.espresso .login-side-pill{border-color:var(--t-gold-hair);background:rgba(0,0,0,.25);}
+    html.espresso .login-form-side{background:var(--t-surface);}
+
+    /* หัวหน้าตารางสอบ / ผู้คุมสอบ / แถบแอดมิน */
+    html.espresso .schedule-header,html.espresso .proctor-header,html.espresso .admin-sidebar-head{background-color:var(--t-deep);background-image:var(--t-head-veil),var(--img-hero),var(--hero-fallback);border-bottom:2px solid transparent;border-image:var(--t-foil-line) 1;}
+    html.espresso .sched-title{font-family:var(--t-head);font-weight:800;letter-spacing:.2px;color:var(--t-on-deep);}
+    html.espresso .schedule-header,html.espresso .proctor-header{color:var(--t-on-deep);}
+    html.espresso #schedule-plan-badge{background:var(--t-btn2)!important;color:var(--t-on-btn2)!important;border-color:var(--t-line)!important;}
+    html.espresso .nec-enter-btn{background:var(--t-btn2)!important;background-size:220% 100%!important;color:var(--t-on-btn2)!important;border:1px solid var(--t-gold-solid)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px rgba(0,0,0,.35)!important;}
+    html.espresso .nec-live .nec-enter-btn{background:var(--t-btn)!important;color:var(--t-on-btn)!important;animation:lux-sheen 5s linear infinite;}
+    html.espresso #sched-summary{color:var(--t-muted)!important;}
+    html.espresso #sched-summary>div>div:first-child{background:var(--t-surface2)!important;border:1px solid var(--t-line)!important;}
+    html.espresso #sched-summary>div>div:first-child>div{background:var(--t-foil)!important;}
+    html.espresso .sched-title .hl{background:var(--t-foil);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    html.espresso .clock-box{border-color:var(--t-gold-hair);color:var(--t-gold-text);background:rgba(0,0,0,.22);}
+
+    /* การ์ดวิชาถัดไป / กำลังสอบ */
+    html.espresso .next-exam-card{border:1px solid var(--t-gold-hair)!important;border-radius:24px;background:var(--t-next)!important;box-shadow:0 18px 44px var(--t-glow);outline:1px solid var(--t-gold-hair);outline-offset:-10px;}
+    html.espresso .nec-live{background:var(--t-live)!important;}
+    html.espresso .nec-subject{font-family:var(--t-head);}
+    html.espresso .nec-count-box{border-color:var(--t-gold-hair)!important;background:rgba(0,0,0,.22)!important;}
+
+    html.espresso .quick-access-card{background:var(--t-deep-grad)!important;border:1px solid var(--t-gold-hair)!important;box-shadow:0 10px 26px var(--t-glow);}
+    html.espresso .today-alert-box{background:var(--t-tint-grad)!important;border:1px solid var(--t-gold-solid)!important;box-shadow:inset 0 0 0 3px var(--t-surface),inset 0 0 0 4px var(--t-frame),0 8px 22px var(--t-glow)!important;}
+    html.espresso .other-days .section-eyebrow{background:var(--t-surface2)!important;color:var(--t-accent-ink)!important;border-color:var(--t-line)!important;box-shadow:none;}
+    html.espresso .enter-btn-active{background:var(--t-btn)!important;background-size:220% 100%!important;color:var(--t-on-btn)!important;border:1px solid var(--t-btn-edge)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px var(--t-glow)!important;animation:lux-sheen 5s linear infinite;}
+    html.espresso .enter-btn-waiting{background:var(--t-btn2)!important;color:var(--t-on-btn2)!important;border:1px solid var(--t-line)!important;}
+    html.espresso .enter-btn-passed{background:var(--t-surface2)!important;color:var(--t-muted)!important;border:1px solid var(--t-line)!important;}
+    html.espresso .today-alert-box .ta-text,html.espresso .today-alert-box .ta-text b{color:var(--t-ink)!important;}
+
+    /* ไทม์ไลน์ */
+    html.espresso .tl-day-head{background:var(--t-deep-grad);color:var(--t-gold-text);border-color:transparent;font-family:var(--t-head);}
+    html.espresso .tl-day-head.is-today{background:var(--t-btn);color:var(--t-on-btn);}
+    html.espresso .tl-track::before{background:var(--t-foil-line)!important;opacity:.6;}
+
+    /* แอดมิน */
+    html.espresso .admin-body{background:var(--t-bg);}
+    html.espresso .admin-sidebar{background:var(--t-deep-grad-v);border-right:1px solid var(--t-gold-hair);}
+    html.espresso .admin-title{font-family:'Cinzel',var(--t-head);letter-spacing:1px;color:var(--t-gold-text);}
+    html.espresso .sidebar-btn.active{background:var(--t-btn);color:var(--t-on-btn);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 14px rgba(0,0,0,.35);}
+    html.espresso .admin-topbar{background:var(--t-surface);border-bottom:1px solid var(--t-line);color:var(--t-ink);}
+    html.espresso .mobile-tab-bar{background:var(--t-deep-grad);}
+
+    /* ส่วนท้าย */
+    html.espresso .site-footer,html.espresso .landing-footer{border-top:2px solid transparent;border-image:var(--t-foil-line) 1;}
+    html.espresso .sf-title{font-family:var(--t-head);background:var(--t-foil);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    html.espresso .footer-pill{border-color:var(--t-gold-hair);}
+
+    /* หน้าต่างแจ้งเตือน */
+    html.espresso .swal2-popup,html.espresso .swf-box{background:var(--t-surface)!important;color:var(--t-ink)!important;border:1px solid var(--t-gold-hair)!important;border-radius:22px!important;box-shadow:inset 0 0 0 5px var(--t-surface),inset 0 0 0 6px var(--t-frame),0 24px 60px rgba(0,0,0,.35)!important;}
+    html.espresso .swal2-title{font-family:var(--t-head)!important;color:var(--t-ink)!important;}
+    html.espresso .swal2-html-container{color:var(--t-ink)!important;}
+    html.espresso .swal2-confirm{background:var(--t-btn)!important;color:var(--t-on-btn)!important;border:1px solid var(--t-btn-edge)!important;}
+    html.espresso .skeleton{background:linear-gradient(90deg,var(--t-surface2) 25%,var(--t-tint) 50%,var(--t-surface2) 75%);background-size:800px 100%;}
+    html.library{--border:1px solid var(--t-line);--shadow:0 6px 18px var(--t-glow);--shadow-lg:0 14px 34px var(--t-glow);--radius:999px;--radius-lg:18px;--radius-xl:22px;}
+    html.library body{background-color:var(--t-bg);color:var(--t-ink);}
+    html.library .bg-pattern{background-color:var(--t-bg);background-image:var(--t-pattern);background-size:var(--t-pattern-size);}
+    html.library ::-webkit-scrollbar-track{background:var(--t-bg);}
+    html.library ::-webkit-scrollbar-thumb{background:var(--t-accent);border-radius:99px;}
+
+    /* หัวเว็บ: แผ่นไม้/หนังเข้ม + เส้นทองคำเปลว */
+    html.library #app-header{background:var(--t-deep-grad);border-bottom:2px solid transparent;border-image:var(--t-foil-line) 1;box-shadow:0 6px 22px var(--t-glow);}
+    html.library .header-title{font-family:var(--t-head);font-weight:800;font-size:17px;letter-spacing:.2px;background:var(--t-foil);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    html.library .header-subtitle{color:var(--t-on-deep-muted);}
+    html.library .header-logo img{box-shadow:0 0 0 2px var(--t-deep),0 0 0 3.5px var(--t-gold-solid);}
+    html.library .nb-btn-ghost{color:var(--t-on-deep);border:1px solid var(--t-gold-hair)!important;background:rgba(255,255,255,.04);box-shadow:none;}
+    html.library .nb-btn-ghost:hover{background:rgba(255,255,255,.10);}
+
+    /* ปุ่ม: ทองคำเปลว มีประกายเมื่อชี้ */
+    html.library .nb-btn{border:1px solid transparent;box-shadow:0 4px 12px var(--t-glow);transition:transform .15s,box-shadow .2s,background-position .6s;}
+    html.library .nb-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px var(--t-glow);}
+    html.library .nb-btn:active{transform:translateY(1px);}
+    html.library .nb-btn-main,html.library .nb-btn-yellow{background:var(--t-btn);background-size:220% 100%;background-position:0 0;color:var(--t-on-btn)!important;border-color:var(--t-btn-edge);text-shadow:var(--t-btn-text-shadow);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px var(--t-glow);}
+    html.library .nb-btn-main:hover,html.library .nb-btn-yellow:hover{background-position:100% 0;}
+    html.library .nb-btn-yellow{background:var(--t-btn2);color:var(--t-on-btn2)!important;border-color:var(--t-line);text-shadow:none;}
+    html.library .nb-btn-black{background:var(--t-deep-grad);color:var(--t-on-deep)!important;border-color:var(--t-gold-hair);}
+    html.library .nb-btn-white{background:var(--t-surface)!important;color:var(--t-ink)!important;border-color:var(--t-line)!important;}
+    html.library .nb-btn-red{background:linear-gradient(135deg,var(--t-danger),var(--t-danger-deep));color:#FFF3E6!important;}
+
+    /* การ์ด: กรอบสองชั้นแบบกรอบรูปทอง */
+    html.library .nb-card,html.library .exam-card,html.library .class-card,html.library .admin-exam-card,html.library .stat-nb-card,html.library .tl-card,html.library .empty-state,html.library .filter-bar,html.library .exam-table{background:var(--t-surface)!important;color:var(--t-ink);border:1px solid var(--t-line)!important;border-radius:18px;box-shadow:inset 0 0 0 4px var(--t-surface),inset 0 0 0 5px var(--t-frame),0 10px 28px var(--t-glow);}
+    html.library .filter-bar,html.library .exam-table{box-shadow:0 8px 22px var(--t-glow);}
+    html.library .exam-card:hover,html.library .class-card:hover,html.library .admin-exam-card:hover,html.library .tl-card:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 4px var(--t-surface),inset 0 0 0 5px var(--t-frame-strong),0 18px 38px var(--t-glow);}
+    html.library .class-card{background:var(--t-card-grad)!important;}
+    html.library .class-card-bottom{border-color:var(--t-line)!important;background:var(--t-surface2)!important;}
+    html.library .class-name,html.library .exam-subject,html.library .admin-exam-card h3,html.library .tl-card .tl-subject{font-family:var(--t-head);color:var(--t-ink)!important;}
+    html.library .class-plan,html.library .empty-text,html.library .empty-sub,html.library .admin-exam-card p,html.library .login-hint{color:var(--t-muted)!important;}
+    html.library .class-meta{color:var(--t-accent-ink);}
+    html.library .class-icon-wrap{border:1px solid var(--t-line);box-shadow:0 4px 10px var(--t-glow);}
+    html.library .tag-strip,html.library .admin-card-strip{border:none;background:var(--t-foil)!important;height:4px;}
+    html.library .exam-info-row,html.library .exam-teacher-tag,html.library .pw-box{background:var(--t-surface2)!important;border:1px solid var(--t-line)!important;color:var(--t-ink);}
+    html.library .exam-info-row svg,html.library .exam-info-row .em{color:var(--t-accent-ink)!important;}
+    html.library .pr-pw-box{background:var(--t-surface2);border:1px dashed var(--t-gold-solid);}
+    html.library .pr-pw,html.library .pw-value,html.library .tl-time{color:var(--t-accent-ink)!important;}
+    html.library .exam-table th{background:var(--t-deep-grad);color:var(--t-on-deep);font-family:var(--t-head);}
+    html.library .exam-table td{border-top-color:var(--t-line)!important;color:var(--t-ink);}
+    html.library .exam-table tr.rt-active td{background:var(--t-surface2)!important;}
+    html.library .exam-table tr.rt-today td{background:var(--t-tint)!important;}
+
+    /* ป้ายหัวข้อ */
+    html.library .section-eyebrow{background:var(--t-deep-grad);color:var(--t-gold-text);border:1px solid var(--t-gold-hair);box-shadow:0 6px 16px var(--t-glow);font-family:var(--t-head);letter-spacing:.3px;}
+    html.library .exam-section-header .sep-line{background:var(--t-foil-line)!important;height:1.5px;opacity:.7;}
+    html.library .nb-badge{border-color:transparent;box-shadow:0 2px 8px var(--t-glow);}
+
+    /* ฟอร์ม */
+    html.library .nb-input,html.library .nb-select{background:var(--t-input)!important;color:var(--t-ink)!important;border:1px solid var(--t-line)!important;border-radius:14px;box-shadow:inset 0 2px 4px var(--t-glow-soft);}
+    html.library .nb-input:focus,html.library .nb-select:focus{border-color:var(--t-gold-solid)!important;box-shadow:0 0 0 3px var(--t-focus)!important;outline:none;}
+    html.library .nb-label{color:var(--t-accent-ink)!important;letter-spacing:.2px;}
+    html.library .role-toggle{background:var(--t-surface2)!important;border:1px solid var(--t-line)!important;}
+    html.library .role-btn{color:var(--t-muted)!important;}
+    html.library .role-btn.active{background:var(--t-btn)!important;color:var(--t-on-btn)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px var(--t-glow);}
+
+    /* หน้าแรก: แบนเนอร์ + ฝั่งต้อนรับ มีกรอบเส้นทองด้านใน */
+    html.library #hero-section{border:1px solid var(--t-gold-hair);border-radius:24px;box-shadow:0 18px 44px var(--t-glow);outline:1px solid var(--t-gold-hair);outline-offset:-12px;}
+    html.library .hero-badge-corner,html.library .htm-period-badge{background:var(--t-btn);color:var(--t-on-btn);border:1px solid var(--t-btn-edge);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:'Cinzel',var(--t-head);letter-spacing:1.2px;}
+    html.library .hero-clock-desktop,html.library .htm-clock-box{background:var(--t-glass);border:1px solid var(--t-gold-solid);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 3px var(--t-glass),inset 0 0 0 4px var(--t-gold-hair);}
+    html.library .hcd-time-row,html.library .htm-clock-time{color:var(--t-gold-text);}
+    html.library .hcd-dot{background:var(--t-gold-solid);box-shadow:0 0 10px var(--t-gold-solid);}
+    html.library .login-card-split{background:var(--t-surface)!important;border:1px solid var(--t-gold-hair)!important;border-radius:24px;box-shadow:0 22px 50px var(--t-glow);}
+    html.library .login-side{background-color:var(--t-deep);background-image:var(--t-side-veil),var(--img-login),var(--t-side-fallback);outline:1px solid var(--t-gold-hair);outline-offset:-14px;}
+    html.library .login-side-title{font-family:var(--t-head);font-weight:800;font-size:32px;line-height:1.3;letter-spacing:0;background:var(--t-foil);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));}
+    html.library .login-side-sub{color:var(--t-gold-text);font-family:'Cinzel',var(--t-head);letter-spacing:2px;}
+    html.library .login-side-pill{border-color:var(--t-gold-hair);background:rgba(0,0,0,.25);}
+    html.library .login-form-side{background:var(--t-surface);}
+
+    /* หัวหน้าตารางสอบ / ผู้คุมสอบ / แถบแอดมิน */
+    html.library .schedule-header,html.library .proctor-header,html.library .admin-sidebar-head{background-color:var(--t-deep);background-image:var(--t-head-veil),var(--img-hero),var(--hero-fallback);border-bottom:2px solid transparent;border-image:var(--t-foil-line) 1;}
+    html.library .sched-title{font-family:var(--t-head);font-weight:800;letter-spacing:.2px;color:var(--t-on-deep);}
+    html.library .schedule-header,html.library .proctor-header{color:var(--t-on-deep);}
+    html.library #schedule-plan-badge{background:var(--t-btn2)!important;color:var(--t-on-btn2)!important;border-color:var(--t-line)!important;}
+    html.library .nec-enter-btn{background:var(--t-btn2)!important;background-size:220% 100%!important;color:var(--t-on-btn2)!important;border:1px solid var(--t-gold-solid)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px rgba(0,0,0,.35)!important;}
+    html.library .nec-live .nec-enter-btn{background:var(--t-btn)!important;color:var(--t-on-btn)!important;animation:lux-sheen 5s linear infinite;}
+    html.library #sched-summary{color:var(--t-muted)!important;}
+    html.library #sched-summary>div>div:first-child{background:var(--t-surface2)!important;border:1px solid var(--t-line)!important;}
+    html.library #sched-summary>div>div:first-child>div{background:var(--t-foil)!important;}
+    html.library .sched-title .hl{background:var(--t-foil);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    html.library .clock-box{border-color:var(--t-gold-hair);color:var(--t-gold-text);background:rgba(0,0,0,.22);}
+
+    /* การ์ดวิชาถัดไป / กำลังสอบ */
+    html.library .next-exam-card{border:1px solid var(--t-gold-hair)!important;border-radius:24px;background:var(--t-next)!important;box-shadow:0 18px 44px var(--t-glow);outline:1px solid var(--t-gold-hair);outline-offset:-10px;}
+    html.library .nec-live{background:var(--t-live)!important;}
+    html.library .nec-subject{font-family:var(--t-head);}
+    html.library .nec-count-box{border-color:var(--t-gold-hair)!important;background:rgba(0,0,0,.22)!important;}
+
+    html.library .quick-access-card{background:var(--t-deep-grad)!important;border:1px solid var(--t-gold-hair)!important;box-shadow:0 10px 26px var(--t-glow);}
+    html.library .today-alert-box{background:var(--t-tint-grad)!important;border:1px solid var(--t-gold-solid)!important;box-shadow:inset 0 0 0 3px var(--t-surface),inset 0 0 0 4px var(--t-frame),0 8px 22px var(--t-glow)!important;}
+    html.library .other-days .section-eyebrow{background:var(--t-surface2)!important;color:var(--t-accent-ink)!important;border-color:var(--t-line)!important;box-shadow:none;}
+    html.library .enter-btn-active{background:var(--t-btn)!important;background-size:220% 100%!important;color:var(--t-on-btn)!important;border:1px solid var(--t-btn-edge)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px var(--t-glow)!important;animation:lux-sheen 5s linear infinite;}
+    html.library .enter-btn-waiting{background:var(--t-btn2)!important;color:var(--t-on-btn2)!important;border:1px solid var(--t-line)!important;}
+    html.library .enter-btn-passed{background:var(--t-surface2)!important;color:var(--t-muted)!important;border:1px solid var(--t-line)!important;}
+    html.library .today-alert-box .ta-text,html.library .today-alert-box .ta-text b{color:var(--t-ink)!important;}
+
+    /* ไทม์ไลน์ */
+    html.library .tl-day-head{background:var(--t-deep-grad);color:var(--t-gold-text);border-color:transparent;font-family:var(--t-head);}
+    html.library .tl-day-head.is-today{background:var(--t-btn);color:var(--t-on-btn);}
+    html.library .tl-track::before{background:var(--t-foil-line)!important;opacity:.6;}
+
+    /* แอดมิน */
+    html.library .admin-body{background:var(--t-bg);}
+    html.library .admin-sidebar{background:var(--t-deep-grad-v);border-right:1px solid var(--t-gold-hair);}
+    html.library .admin-title{font-family:'Cinzel',var(--t-head);letter-spacing:1px;color:var(--t-gold-text);}
+    html.library .sidebar-btn.active{background:var(--t-btn);color:var(--t-on-btn);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 14px rgba(0,0,0,.35);}
+    html.library .admin-topbar{background:var(--t-surface);border-bottom:1px solid var(--t-line);color:var(--t-ink);}
+    html.library .mobile-tab-bar{background:var(--t-deep-grad);}
+
+    /* ส่วนท้าย */
+    html.library .site-footer,html.library .landing-footer{border-top:2px solid transparent;border-image:var(--t-foil-line) 1;}
+    html.library .sf-title{font-family:var(--t-head);background:var(--t-foil);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    html.library .footer-pill{border-color:var(--t-gold-hair);}
+
+    /* หน้าต่างแจ้งเตือน */
+    html.library .swal2-popup,html.library .swf-box{background:var(--t-surface)!important;color:var(--t-ink)!important;border:1px solid var(--t-gold-hair)!important;border-radius:22px!important;box-shadow:inset 0 0 0 5px var(--t-surface),inset 0 0 0 6px var(--t-frame),0 24px 60px rgba(0,0,0,.35)!important;}
+    html.library .swal2-title{font-family:var(--t-head)!important;color:var(--t-ink)!important;}
+    html.library .swal2-html-container{color:var(--t-ink)!important;}
+    html.library .swal2-confirm{background:var(--t-btn)!important;color:var(--t-on-btn)!important;border:1px solid var(--t-btn-edge)!important;}
+    html.library .skeleton{background:linear-gradient(90deg,var(--t-surface2) 25%,var(--t-tint) 50%,var(--t-surface2) 75%);background-size:800px 100%;}
+
+    /* ✨ ประกายทองไหลบนตัวหนังสือหัวเรื่อง (ปิดเองถ้าเครื่องตั้งค่าลดการเคลื่อนไหว) */
+    @keyframes lux-sheen{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+    html.teak .header-title,html.teak .login-side-title,html.teak .sched-title .hl,html.espresso .header-title,html.espresso .login-side-title,html.espresso .sched-title .hl,html.library .header-title,html.library .login-side-title,html.library .sched-title .hl{background-size:200% 100%;animation:lux-sheen 7s linear infinite;}
+    @media (prefers-reduced-motion:reduce){html.teak *,html.espresso *,html.library *{animation-duration:0s!important;}}
+    /* Espresso: เรืองแสงทองที่ขอบการ์ดสำคัญ */
+    html.espresso .next-exam-card{box-shadow:0 0 0 1px rgba(232,207,149,.25),0 20px 60px rgba(201,164,98,.18),0 18px 44px rgba(0,0,0,.6);}
+    html.espresso #hero-section{box-shadow:0 0 0 1px rgba(232,207,149,.25),0 24px 70px rgba(201,164,98,.16),0 18px 44px rgba(0,0,0,.6);}
+    html.espresso .status-waiting{background:#3A2A12;border-color:#8C6A35;color:#F1DDA8;}
+    html.espresso .status-passed{background:#241811;border-color:#4A3A2A;color:#B9A285;}
+    html.espresso .status-active{background:#4A2312;border-color:#C9622E;color:#FFD9B8;}
+    html.teak.dark .status-waiting,html.library.dark .status-waiting{background:#3A2A12;border-color:#8C6A35;color:#F1DDA8;}
+    html.teak.dark .status-passed,html.library.dark .status-passed{background:#2C1B0E;border-color:#4A3A2A;color:#C2A47C;}
+    /* Library: ป้ายแบบตราประทับครั่ง + เส้นเย็บหนังที่หัวเว็บ */
+    html.library #app-header{box-shadow:inset 0 -6px 0 -4px rgba(0,0,0,0),0 6px 22px rgba(70,35,15,.25);}
+    html.library #app-header::after{content:'';position:absolute;left:10px;right:10px;bottom:5px;border-bottom:1.5px dashed rgba(226,194,125,.45);pointer-events:none;}
+    html.library .admin-sidebar{box-shadow:inset -6px 0 0 -4px rgba(0,0,0,0);}
+    html.library .nb-badge{border-radius:99px;}
+    html.library .hero-badge-corner,html.library .htm-period-badge{background:radial-gradient(circle at 35% 30%,#B0483A 0%,#7B2D26 55%,#4E140F 100%);color:#F7E4B8;border:1px solid #3E120D;}
+    html.library .section-eyebrow{border-radius:6px;}
+    html.library .exam-card,html.library .class-card,html.library .admin-exam-card,html.library .nb-card{border-radius:10px!important;}
+    html.library .login-card-split,html.library #hero-section,html.library .next-exam-card{border-radius:14px!important;}
+    @media (max-width:640px){html.teak .login-side-title,html.espresso .login-side-title,html.library .login-side-title{font-size:25px;}}
+
   </style>
 </head>
 <body class="bg-pattern" onload="initApp()">
@@ -753,16 +1150,16 @@
 <!-- HERO BANNER (แสดงทั้งหน้า login และหน้าแรกหลังล็อกอิน) -->
 <div id="hero-wrap" class="hero-wrap">
   <section id="hero-section">
-    <div class="hero-img-desktop" role="img" aria-label="แบนเนอร์สอบปลายภาค"></div>
+    <div class="hero-img-desktop" role="img" aria-label="banner"></div>
     <div class="hero-overlay"></div>
-    <div class="hero-logo-row"><img src="https://i.postimg.cc/ydtX6mMS/logo.png" class="hero-logo-img" alt="logo" width="42" height="42" decoding="async"><span class="hero-school-name">โรงเรียนธนาคารออมสิน</span></div>
-    <div class="hero-badge-corner"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>FINAL EXAM</div>
+    <div class="hero-logo-row"><img src="https://i.postimg.cc/ydtX6mMS/logo.png" class="hero-logo-img" alt="logo" width="42" height="42" decoding="async"><span class="hero-school-name" data-i18n="schoolName">โรงเรียนธนาคารออมสิน</span></div>
+    <div class="hero-badge-corner"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span id="hero-badge-text">FINAL EXAM</span></div>
     <div class="hero-clock-desktop">
       <div class="hcd-time-row"><span class="hcd-dot"></span><svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="hero-clock-desktop">00:00:00</span></div>
       <div class="hcd-date" id="hero-date-desktop"></div>
     </div>
     <div class="hero-text-mobile">
-      <span class="htm-period-badge">Final Test 1/2026</span>
+      <span class="htm-period-badge" id="mobile-badge-text">Final Test 1/2026</span>
       <div class="htm-clock-box">
         <div class="htm-clock-time"><span class="htm-clock-dot"></span><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="hero-clock-mobile">00:00:00</span></div>
         <div class="htm-clock-date" id="hero-date-mobile"></div>
@@ -777,6 +1174,7 @@
     <div class="login-card-split">
       <div class="login-side">
         <div class="login-side-sub" data-i18n="welcome">ยินดีต้อนรับ</div>
+        <div class="site-term" style="display:none;font-weight:800;font-size:13px;color:#FFE08A;text-shadow:0 1px 6px rgba(0,0,0,.6);"></div>
         <div class="login-side-title" data-i18n="sideTitle">ระบบสอบปลายภาค<br>โรงเรียนธนาคารออมสิน</div>
         <div class="login-side-desc" data-i18n="sideDesc">เข้าสู่ระบบเพื่อดูตารางสอบปลายภาคของคุณ ตั้งแจ้งเตือนก่อนสอบ และเข้าห้องสอบได้ทันทีเมื่อถึงเวลา</div>
         <div class="login-side-pills">
@@ -800,16 +1198,16 @@
               <label class="nb-label" data-i18n="lblClassroom">ห้องเรียน</label>
               <select id="login-class" class="nb-select" onchange="onLoginClassChange()"></select>
             </div>
-            <div class="login-field">
+            <div class="login-field" id="login-name-field">
               <label class="nb-label" data-i18n="lblFullName">ชื่อ-นามสกุล</label>
               <select id="login-name" class="nb-select" disabled><option value="">— เลือกห้องเรียนก่อน —</option></select>
             </div>
             <div class="login-field">
-              <label class="nb-label" data-i18n="lblStudentPw">รหัสผ่าน (เลขประจำตัวนักเรียน)</label>
+              <label class="nb-label" id="lbl-student-pw" data-i18n="lblStudentPw">รหัสผ่าน (เลขประจำตัวนักเรียน)</label>
               <input type="password" id="login-student-password" class="nb-input" data-i18n-ph="phStudentPw" placeholder="กรอกเลขประจำตัวนักเรียน" autocomplete="off" onkeydown="if(event.key==='Enter')studentLogin()">
             </div>
             <button onclick="studentLogin()" class="nb-btn nb-btn-main login-submit-btn" data-i18n="btnLogin">เข้าสู่ระบบ ➜</button>
-            <div class="login-hint" data-i18n="hintStudent">💡 รหัสผ่านของนักเรียน คือ เลขประจำตัวนักเรียนของคุณ</div>
+            <div class="login-hint" id="hint-student" data-i18n="hintStudent">💡 รหัสผ่านของนักเรียน คือ เลขประจำตัวนักเรียนของคุณ</div>
           </div>
 
           <div id="login-form-teacher" style="display:none;">
@@ -857,7 +1255,7 @@
 <div id="schedule-view" style="display:none;">
   <div class="print-header">
     <h2 data-i18n="printH2">ตารางสอบปลายภาค</h2>
-    <p><span data-i18n="schoolName">โรงเรียนธนาคารออมสิน</span> | <span data-i18n="printRoom">ห้อง</span> <span id="print-class-name"></span></p>
+    <p><span data-i18n="schoolName">โรงเรียนธนาคารออมสิน</span> | <span data-i18n="printRoom">ห้อง</span> <span id="print-class-name"></span> <span class="site-term" style="display:none;"></span></p>
   </div>
   <div class="schedule-header">
     <div class="schedule-header-inner">
@@ -872,7 +1270,7 @@
             </button>
           </div>
           <div class="sched-title"><span data-i18n="schedTitle">ตารางสอบ</span> <span class="hl" id="schedule-class-name"></span></div>
-          <div style="margin-top:6px;"><span class="nb-badge" style="background:var(--main);border-color:var(--main-dark);color:var(--black);font-size:12px;" id="schedule-plan-badge"></span></div>
+          <div style="margin-top:6px;"><span class="nb-badge" style="background:var(--main);border-color:var(--main-dark);color:var(--black);font-size:12px;" id="schedule-plan-badge"></span> <span class="nb-badge site-term" style="display:none;background:var(--yellow);border-color:var(--black);color:#16213e;font-size:12px;"></span></div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <button onclick="openAnnouncementsViewer()" class="nb-btn nb-btn-ghost no-print" style="position:relative;font-size:13px;padding:9px 14px;" title="ประกาศ">
@@ -952,6 +1350,7 @@
       <button onclick="switchAdminTab('list')" id="btn-tab-list" class="sidebar-btn active"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg><span data-i18n="admList">รายการข้อสอบทั้งหมด</span></button>
       <button onclick="switchAdminTab('add')" id="btn-tab-add" class="sidebar-btn"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M12 4v16m8-8H4"/></svg><span data-i18n="admAdd">เพิ่มวิชาสอบใหม่</span></button>
       <button onclick="switchAdminTab('announce')" id="btn-tab-announce" class="sidebar-btn"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 0 1-5.8-1.6"/></svg><span data-i18n="admAnnounce">ประกาศ</span></button>
+      <button onclick="switchAdminTab('rights')" id="btn-tab-rights" class="sidebar-btn"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 11-5.7"/><circle cx="18" cy="17" r="4"/><line x1="15.2" y1="19.8" x2="20.8" y2="14.2"/></svg><span data-i18n="admRights">สิทธิ์เข้าสอบ</span></button>
       <button onclick="switchAdminTab('settings')" id="btn-tab-settings" class="sidebar-btn"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span data-i18n="admSettings">ตั้งค่าระบบ</span></button>
     </nav>
     <div class="sidebar-footer"><div class="sb-credit">created by <b>T.OAT</b></div><button onclick="logoutAdmin()" class="sidebar-btn" style="color:#f87171;"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg><span data-i18n="logout">ออกจากระบบ</span></button></div>
@@ -961,6 +1360,7 @@
       <button onclick="switchAdminTab('list')" id="m-btn-tab-list" class="nb-btn nb-btn-main" style="flex:0 0 auto;font-size:12px;padding:8px 14px;white-space:nowrap;"><span data-i18n="mList">📋 รายการ</span></button>
       <button onclick="switchAdminTab('add')" id="m-btn-tab-add" class="nb-btn nb-btn-white" style="flex:0 0 auto;font-size:12px;padding:8px 14px;white-space:nowrap;"><span data-i18n="mAdd">➕ เพิ่มใหม่</span></button>
       <button onclick="switchAdminTab('announce')" id="m-btn-tab-announce" class="nb-btn nb-btn-white" style="flex:0 0 auto;font-size:12px;padding:8px 14px;white-space:nowrap;"><span data-i18n="mAnnounce">📢 ประกาศ</span></button>
+      <button onclick="switchAdminTab('rights')" id="m-btn-tab-rights" class="nb-btn nb-btn-white" style="flex:0 0 auto;font-size:12px;padding:8px 14px;white-space:nowrap;"><span data-i18n="mRights">⛔ สิทธิ์สอบ</span></button>
       <button onclick="switchAdminTab('settings')" id="m-btn-tab-settings" class="nb-btn nb-btn-white" style="flex:0 0 auto;font-size:12px;padding:8px 14px;white-space:nowrap;"><span data-i18n="mSettings">⚙️ ตั้งค่า</span></button>
       <button onclick="logoutAdmin()" class="nb-btn nb-btn-red" style="flex:0 0 auto;font-size:12px;padding:8px 14px;white-space:nowrap;"><span data-i18n="mExit">ออก</span></button>
     </div>
@@ -975,6 +1375,7 @@
               <button onclick="exportAdminCSV()" class="nb-btn nb-btn-main" style="font-size:13px;padding:8px 16px;" title="ส่งออกเป็นไฟล์ CSV เปิดใน Excel ได้"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-i18n="btnExport">Export CSV</span></button>
               <button onclick="loadAdminData(true,true)" class="nb-btn nb-btn-yellow" style="font-size:13px;padding:8px 16px;"><svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span data-i18n="btnRefresh">รีเฟรช</span></button>
               <button onclick="adminStudentPreview()" class="nb-btn nb-btn-white" style="font-size:13px;padding:8px 16px;"><span data-i18n="btnStudentView">👁️ มุมมองนักเรียน</span></button>
+              <button onclick="promptDeleteAllExams()" class="nb-btn nb-btn-red" style="font-size:13px;padding:8px 16px;"><svg width="14" height="14"><use xlink:href="#ic-del"/></svg><span data-i18n="btnDelAll">ลบวิชาทั้งหมด</span></button>
             </div>
           </div>
           <div style="position:relative;margin-bottom:12px;">
@@ -1032,7 +1433,76 @@
           <div id="announce-admin-list" style="font-size:13px;color:#888;">…</div>
         </div>
       </div>
+      <div id="admin-tab-rights" style="display:none;max-width:860px;margin:0 auto;">
+        <div class="nb-card" style="padding:28px;margin-bottom:20px;">
+          <div class="section-eyebrow" style="margin-bottom:8px;"><span>⛔</span> <span data-i18n="rightsEyebrow">สิทธิ์เข้าสอบรายคน</span></div>
+          <p style="font-size:13px;color:#666;font-weight:600;margin-bottom:16px;line-height:1.7;" data-i18n="rightsDesc"></p>
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div><label class="nb-label" data-i18n="lblClassroom">ห้องเรียน</label><select id="rights-class" class="nb-select" onchange="loadStudentRights()"></select></div>
+            <div><label class="nb-label" data-i18n="rightsSearch">ค้นหาชื่อ / เลขประจำตัว</label><input type="text" id="rights-search" class="nb-input" oninput="renderStudentRights()"></div>
+          </div>
+          <div id="rights-summary" style="font-size:13px;font-weight:800;margin-bottom:10px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;cursor:pointer;"><input type="checkbox" id="rights-all" onchange="toggleRightsAll(this.checked)"> <span data-i18n="rightsSelectAll">เลือกทั้งหมดที่แสดง</span></label>
+            <input type="text" id="rights-note" class="nb-input" maxlength="200" data-i18n-ph="rightsNotePh" placeholder="เหตุผล เช่น ติด ร วิชาคณิตศาสตร์" style="flex:1;min-width:200px;">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <button onclick="applyRightsToSelected(true)" class="nb-btn nb-btn-red" style="flex:1;min-width:160px;font-size:13px;padding:10px;"><span data-i18n="btnBlockSel">⛔ ระงับสิทธิ์ที่เลือก</span></button>
+            <button onclick="applyRightsToSelected(false)" class="nb-btn nb-btn-main" style="flex:1;min-width:160px;font-size:13px;padding:10px;"><span data-i18n="btnUnblockSel">✅ คืนสิทธิ์ที่เลือก</span></button>
+          </div>
+          <div id="rights-list" style="max-height:520px;overflow:auto;"></div>
+        </div>
+        <div class="nb-card" style="padding:28px;">
+          <div class="section-eyebrow" style="margin-bottom:8px;"><span>📋</span> <span data-i18n="codesEyebrow">ระงับ/คืนสิทธิ์ด้วยเลขประจำตัว (หลายคนพร้อมกัน)</span></div>
+          <p style="font-size:13px;color:#666;font-weight:600;margin-bottom:12px;line-height:1.7;" data-i18n="codesDesc"></p>
+          <textarea id="codes-input" class="nb-input" rows="5" style="resize:vertical;font-family:'Sarabun',monospace;margin-bottom:10px;" placeholder="12345&#10;12346&#10;12347"></textarea>
+          <input type="text" id="codes-note" class="nb-input" maxlength="200" data-i18n-ph="rightsNotePh" placeholder="เหตุผล" style="margin-bottom:10px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button onclick="applyRightsByCodes(true)" class="nb-btn nb-btn-red" style="flex:1;min-width:160px;font-size:13px;padding:10px;"><span data-i18n="btnBlockCodes">⛔ ระงับสิทธิ์ตามรายการ</span></button>
+            <button onclick="applyRightsByCodes(false)" class="nb-btn nb-btn-main" style="flex:1;min-width:160px;font-size:13px;padding:10px;"><span data-i18n="btnUnblockCodes">✅ คืนสิทธิ์ตามรายการ</span></button>
+          </div>
+        </div>
+      </div>
       <div id="admin-tab-settings" style="display:none;max-width:720px;margin:0 auto;">
+        <div class="nb-card" style="padding:28px;margin-bottom:20px;">
+          <div class="section-eyebrow" style="margin-bottom:8px;"><span>🙈</span> <span data-i18n="lockEyebrow">ล็อกรายชื่อนักเรียน</span></div>
+          <p style="font-size:13px;color:#666;font-weight:600;margin-bottom:14px;line-height:1.7;" data-i18n="lockDesc"></p>
+          <div id="roster-lock-state" style="font-weight:800;font-size:14px;padding:12px 14px;border-radius:12px;margin-bottom:14px;"></div>
+          <button id="roster-lock-btn" onclick="toggleRosterLock()" class="nb-btn nb-btn-black" style="width:100%;font-size:14px;padding:12px;"></button>
+        </div>
+        <div class="nb-card" style="padding:28px;margin-bottom:20px;">
+          <div class="section-eyebrow" style="margin-bottom:8px;"><span>🎛️</span> <span data-i18n="siteEyebrow">ปรับแต่งเว็บไซต์</span></div>
+          <p style="font-size:13px;color:#666;font-weight:600;margin-bottom:14px;line-height:1.7;" data-i18n="siteDesc"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+            <button type="button" onclick="setExamPreset('กลางภาค','Midterm')" class="nb-btn nb-btn-yellow" style="font-size:12px;padding:8px 14px;">📝 กลางภาค / Midterm</button>
+            <button type="button" onclick="setExamPreset('ปลายภาค','Final')" class="nb-btn nb-btn-white" style="font-size:12px;padding:8px 14px;">🎓 ปลายภาค / Final</button>
+          </div>
+          <div class="form-grid">
+            <div><label class="nb-label" data-i18n="fExamNameTh">ชื่อการสอบ (ไทย)</label><input type="text" id="site-examNameTh" class="nb-input" maxlength="40" placeholder="ปลายภาค"></div>
+            <div><label class="nb-label" data-i18n="fExamNameEn">ชื่อการสอบ (อังกฤษ)</label><input type="text" id="site-examNameEn" class="nb-input" maxlength="40" placeholder="Final"></div>
+            <div><label class="nb-label" data-i18n="fTerm">ภาคเรียนที่</label><input type="text" id="site-term" class="nb-input" maxlength="20" placeholder="1" list="site-term-list"><datalist id="site-term-list"><option value="1"><option value="2"><option value="ฤดูร้อน"></datalist></div>
+            <div><label class="nb-label" data-i18n="fYear">ปีการศึกษา</label><input type="text" id="site-year" class="nb-input" maxlength="10" placeholder="2569" inputmode="numeric"></div>
+            <div><label class="nb-label" data-i18n="fSchoolTh">ชื่อโรงเรียน (ไทย)</label><input type="text" id="site-schoolNameTh" class="nb-input" maxlength="80" placeholder="โรงเรียนธนาคารออมสิน"></div>
+            <div><label class="nb-label" data-i18n="fSchoolEn">ชื่อโรงเรียน (อังกฤษ)</label><input type="text" id="site-schoolNameEn" class="nb-input" maxlength="80" placeholder="Thanakhan Oomsin School"></div>
+            <div class="form-full"><label class="nb-label" data-i18n="fHeroBadge">ป้ายมุมแบนเนอร์</label><input type="text" id="site-heroBadge" class="nb-input" maxlength="40" placeholder="FINAL EXAM"></div>
+            <div><label class="nb-label" data-i18n="fSiteTheme">ธีมของเว็บ (ทุกเครื่อง)</label><select id="site-siteTheme" class="nb-select">
+              <option value="" data-i18n="optFreeChoice">ให้แต่ละเครื่องเลือกเอง</option><option value="neo">🟨 Neo Brutalism</option><option value="pixar">🎈 Pixar 3D</option><option value="gsb">🌸 GSB Pink</option><option value="caramel">🍯 Caramel Velvet</option><option value="neon">🌌 Dark Neon</option><option value="teak">🏛️ Royal Teak · ไม้สักทอง</option><option value="espresso">☕ Espresso Gold · เอสเพรสโซ่ทองคำ</option><option value="library">📜 Heritage Library · ห้องสมุดโบราณ</option></select></div>
+            <div><label class="nb-label" data-i18n="fSiteDark">โหมดสว่าง/มืด (ทุกเครื่อง)</label><select id="site-siteDark" class="nb-select">
+              <option value="" data-i18n="optFreeChoice">ให้แต่ละเครื่องเลือกเอง</option><option value="0" data-i18n="optLight">☀️ สว่างเสมอ</option><option value="1" data-i18n="optDark">🌙 มืดเสมอ</option></select></div>
+            <div class="form-full"><label class="nb-label" data-i18n="fWelcomeTh">ข้อความต้อนรับหน้าเข้าสู่ระบบ (ไทย)</label><textarea id="site-welcomeTh" class="nb-input" rows="2" maxlength="400" style="resize:vertical;font-family:'Prompt',sans-serif;"></textarea></div>
+            <div class="form-full"><label class="nb-label" data-i18n="fWelcomeEn">ข้อความต้อนรับ (อังกฤษ)</label><textarea id="site-welcomeEn" class="nb-input" rows="2" maxlength="400" style="resize:vertical;font-family:'Prompt',sans-serif;"></textarea></div>
+            <div class="form-full">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                <label class="nb-label" style="margin-bottom:0;" data-i18n="fClassList">รายชื่อห้องเรียน</label>
+                <button type="button" onclick="resetClassListField()" class="nb-btn nb-btn-white" style="font-size:11px;padding:6px 10px;"><span data-i18n="btnResetClasses">คืนค่าเริ่มต้น</span></button>
+              </div>
+              <textarea id="site-classList" class="nb-input" rows="8" style="resize:vertical;font-family:'Sarabun',monospace;font-size:14px;line-height:1.6;"></textarea>
+              <div style="font-size:11px;color:#888;font-weight:600;margin-top:5px;line-height:1.6;" data-i18n="classListHint"></div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#888;font-weight:600;margin-top:10px;" data-i18n="siteBlankHint"></div>
+          <button onclick="saveSiteSettings()" class="nb-btn nb-btn-main" style="width:100%;margin-top:16px;font-size:14px;padding:12px;"><span data-i18n="btnSaveSite">💾 บันทึกการตั้งค่า</span></button>
+        </div>
         <div class="nb-card" style="padding:28px;margin-bottom:20px;">
           <div class="section-eyebrow" style="margin-bottom:8px;"><span>🖼️</span> <span data-i18n="imgEyebrow">รูปแบนเนอร์ของระบบ</span></div>
           <p style="font-size:13px;color:#666;font-weight:600;margin-bottom:18px;line-height:1.7;" data-i18n="imgDesc">วางลิงก์รูปแล้วกดบันทึก ระบบจะเปลี่ยนให้ทุกหน้าและทุกเครื่องทันที ไม่ต้องแก้ไฟล์เอง — อัปโหลดรูปที่ postimages.cc แล้วก๊อปลิงก์ที่ขึ้นต้นด้วย https:// มาวาง ถ้าเว้นว่างไว้ ระบบจะใช้พื้นหลังไล่สีน้ำตาลแทน</p>
@@ -1106,7 +1576,7 @@
     <span class="sf-sign">created by <b class="sf-name">T.OAT</b></span>
     <span class="sf-line"></span>
   </div>
-  <div class="sf-copy">© <span id="sf-year"></span> · Final Exam Portal</div>
+  <div class="sf-copy">© <span id="sf-year"></span> · <span id="sf-portal">Final Exam Portal</span> <span class="site-term-wrap" style="display:none;">· <span class="site-term"></span></span></div>
 </footer>
 <script>
 /* ═══════════════════════════════════════════════════════════════
@@ -1257,7 +1727,27 @@ const STRIP_COLORS=['#FFE135','#BE8324','#4169E1','#FF6B35','#7B5EA7','#8A5A12',
 /* ── i18n ── */
 let uiLang=(typeof localStorage!=='undefined'&&localStorage.getItem('uiLang'))||'th';
 const I18N={
-th:{paBroadcast:'ประกาศ',paAttendance:'เช็คชื่อ',paProjector:'ฉายจอ',cdDayUnit:' วัน',
+th:{admRights:'สิทธิ์เข้าสอบ',mRights:'⛔ สิทธิ์สอบ',rightsEyebrow:'สิทธิ์เข้าสอบรายคน',
+rightsDesc:'ระงับสิทธิ์นักเรียนที่ยังไม่ผ่านเงื่อนไข (เช่น ติด ร / 0 / มส.) — ชื่อจะหายจากหน้าเข้าสู่ระบบ เข้าสู่ระบบไม่ได้ และกดเข้าสอบไม่ได้ ถ้ากำลังใช้งานอยู่จะถูกตัดออกทันที พอนักเรียนแก้ผ่านแล้ว กด <b>คืนสิทธิ์</b> ก็เข้าสอบได้ทันที (ข้อมูลนักเรียนไม่ถูกลบ) — ครูยังพิมพ์รหัสแอดมินให้สอบย้อนหลังได้ตามปกติ',
+rightsSearch:'ค้นหาชื่อ / เลขประจำตัว',rightsSelectAll:'เลือกทั้งหมดที่แสดง',rightsNotePh:'เหตุผล (นักเรียนจะเห็น) เช่น ติด ร วิชาคณิตศาสตร์',
+btnBlockSel:'⛔ ระงับสิทธิ์ที่เลือก',btnUnblockSel:'✅ คืนสิทธิ์ที่เลือก',btnBlockOne:'⛔ ระงับ',btnUnblockOne:'✅ คืนสิทธิ์',
+rightsAllBlocked:'— ดูคนที่ถูกระงับ ทุกห้อง —',rightsSummary:'✅ มีสิทธิ์ {ok} คน · ⛔ ถูกระงับ {no} คน',rightsSummaryAll:'⛔ ถูกระงับทั้งหมด {no} คน (ทุกห้อง)',rightsNoneBlocked:'ยังไม่มีนักเรียนที่ถูกระงับสิทธิ์',
+rightsPickWarn:'กรุณาติ๊กเลือกนักเรียนอย่างน้อย 1 คน',rightsConfirmBlock:'ระงับสิทธิ์ {n} คน?',rightsBlockedN:'ระงับสิทธิ์แล้ว {n} คน ⛔',rightsUnblockedN:'คืนสิทธิ์แล้ว {n} คน ✅',
+codesEyebrow:'ระงับ/คืนสิทธิ์ด้วยเลขประจำตัว (หลายคนพร้อมกัน)',codesDesc:'วางเลขประจำตัวนักเรียน บรรทัดละ 1 คน (ก๊อปจากรายชื่อนักเรียนติด ร ใน Excel ได้เลย) ระบบค้นให้ทุกห้อง',codesWarn:'กรุณาวางเลขประจำตัวอย่างน้อย 1 คน',codesNotFound:'ไม่พบเลขประจำตัวเหล่านี้:',
+actBlock:'⛔ ระงับสิทธิ์สอบ',btnBlockCodes:'⛔ ระงับสิทธิ์ตามรายการ',btnUnblockCodes:'✅ คืนสิทธิ์ตามรายการ',actUnblock:'✅ คืนสิทธิ์สอบ',
+lblStudentCodeOnly:'เลขประจำตัวนักเรียน',fSiteTheme:'ธีมของเว็บ (บังคับทุกเครื่อง)',fSiteDark:'โหมดสว่าง/มืด (บังคับทุกเครื่อง)',optFreeChoice:'ให้แต่ละเครื่องเลือกเอง',optLight:'☀️ สว่างเสมอ',optDark:'🌙 มืดเสมอ',hintStudentLocked:'🔒 เลือกห้องเรียน แล้วพิมพ์เลขประจำตัวนักเรียนของคุณ',warnClassOnly:'กรุณาเลือกห้องเรียน',
+termTpl:'ภาคเรียนที่ {t} ปีการศึกษา {y}',
+lockEyebrow:'ซ่อนรายชื่อนักเรียนในหน้าเข้าสู่ระบบ',lockDesc:'ใช้กับทุกคนพร้อมกัน: ซ่อนช่องเลือกชื่อ นักเรียนยังเข้าสู่ระบบได้ตามปกติ แค่ต้องพิมพ์เลขประจำตัวเอง (ถ้าต้องการ <b>ห้ามบางคนเข้าสอบ</b> ใช้เมนู ⛔ สิทธิ์เข้าสอบ) — เมื่อเปิดใช้ หน้าเข้าสู่ระบบจะไม่แสดงรายชื่อนักเรียนให้เลือก นักเรียนต้องเลือกห้องแล้วพิมพ์เลขประจำตัวของตัวเองเท่านั้น (คนอื่นจะไม่เห็นรายชื่อเพื่อนในห้อง) — หน้าปลดล็อกอุปกรณ์และเช็คชื่อของครูยังเห็นรายชื่อตามปกติ',
+lockOnState:'🙈 ซ่อนรายชื่ออยู่ — นักเรียนพิมพ์เลขประจำตัวเพื่อเข้าสู่ระบบ',lockOffState:'👀 แสดงรายชื่อ — นักเรียนเลือกชื่อตัวเองจากรายการ',btnLockOn:'🙈 ซ่อนรายชื่อนักเรียน',btnLockOff:'👀 แสดงรายชื่อให้เลือกตามเดิม',lockSavedOn:'ซ่อนรายชื่อแล้ว 🙈',lockSavedOff:'แสดงรายชื่อแล้ว 👀',
+siteEyebrow:'ปรับแต่งเว็บไซต์',siteDesc:'เปลี่ยนชื่อการสอบ (เช่น เป็นสอบกลางภาค) ภาคเรียน ปีการศึกษา ชื่อโรงเรียน ข้อความต้อนรับ และห้องเรียน — บันทึกแล้วเปลี่ยนให้ทุกหน้า ทุกเครื่องทันที',
+fExamNameTh:'ชื่อการสอบ (ไทย)',fExamNameEn:'ชื่อการสอบ (อังกฤษ)',fTerm:'ภาคเรียนที่',fYear:'ปีการศึกษา',fSchoolTh:'ชื่อโรงเรียน (ไทย)',fSchoolEn:'ชื่อโรงเรียน (อังกฤษ)',
+fHeroBadge:'ป้ายมุมแบนเนอร์ (เว้นว่าง = สร้างจากชื่อการสอบ)',fWelcomeTh:'ข้อความต้อนรับหน้าเข้าสู่ระบบ (ไทย)',fWelcomeEn:'ข้อความต้อนรับ (อังกฤษ)',fClassList:'รายชื่อห้องเรียน',
+classListHint:'1 บรรทัด = 1 ห้อง เขียนว่า <b>ชื่อห้อง, แผนการเรียน</b> เช่น ม.4/1, วิทย์-คณิต — สีและไอคอนการ์ดเลือกให้เองจากคำในแผน (วิทย์/คณิต · ภาษา · กีฬา · อื่นๆ) ชื่อห้องต้องตรงกับในตารางสอบและรายชื่อนักเรียน',
+btnResetClasses:'คืนค่าเริ่มต้น',siteBlankHint:'ช่องที่เว้นว่าง ระบบจะใช้ค่าเดิมของระบบ',btnSaveSite:'💾 บันทึกการตั้งค่า',siteSaved:'บันทึกการตั้งค่าแล้ว ✅ ทุกเครื่องจะเห็นเมื่อเปิดหน้าใหม่',classListEmpty:'อ่านรายชื่อห้องเรียนไม่ได้ กรุณาเขียนบรรทัดละ 1 ห้อง',presetSet:'ตั้งค่าแล้ว — กดบันทึกด้านล่างเพื่อใช้งาน',
+btnDelAll:'ลบวิชาทั้งหมด',delAllTitle:'🗑️ ลบวิชาสอบทั้งหมด',delAllDesc:'ใช้ตอนขึ้นเทอมใหม่ ข้อมูลเช็คชื่อและรหัสที่ส่งของวิชาเหล่านี้จะถูกลบไปด้วย <b>กู้คืนไม่ได้</b>',delAllScopeAll:'ทุกห้องเรียน',
+delAllCount:'จะลบทั้งหมด <b>{n}</b> วิชา',delAllType:'พิมพ์คำว่า <b>ลบทั้งหมด</b> เพื่อยืนยัน',delAllWord:'ลบทั้งหมด',delAllMismatch:'พิมพ์คำยืนยันไม่ตรง',delAllNone:'ไม่มีวิชาให้ลบ',
+btnDelAllYes:'ลบเลย',delAllDone:'ลบแล้ว {n} วิชา ✅',delAllExport:'💾 Export CSV เก็บไว้ก่อน',actDeleteAll:'🗑️ ลบวิชาทั้งหมด',actImport:'📥 นำเข้าข้อมูล',
+paBroadcast:'ประกาศ',paAttendance:'เช็คชื่อ',paProjector:'ฉายจอ',cdDayUnit:' วัน',
 errOldBackend:'ฐานข้อมูล Supabase ยังเป็นเวอร์ชันเก่า — กรุณารัน supabase_setup.sql ใหม่อีกครั้ง',
 perfEyebrow:'ความเร็วระบบ',perfDesc:'ระบบจำข้อมูลที่นักเรียนเปิดบ่อย (ตารางสอบ รายชื่อ ประกาศ) ไว้ในหน่วยความจำของเซิร์ฟเวอร์ 1–5 นาที ทำให้โหลดเร็วขึ้นหลายเท่าและรับนักเรียนเข้าพร้อมกันได้มาก — แก้ข้อมูลผ่านหน้าแอดมินจะอัปเดตทันที ถ้าแก้ในชีทโดยตรงแล้วยังไม่เห็นผล ให้กดปุ่มนี้',btnClearCache:'🔄 ล้างแคชข้อมูล',cacheCleared:'ล้างแคชแล้ว ทุกเครื่องจะเห็นข้อมูลล่าสุด ✅',schedLoadFail:'โหลดตารางสอบไม่สำเร็จ',emptySubNet:'อินเทอร์เน็ตอาจช้าหรือหลุด ตรวจสอบ Wi-Fi แล้วกดลองใหม่',btnRetry:'🔄 ลองใหม่',
 errTimeout:'เซิร์ฟเวอร์ตอบช้าเกินไป กรุณาลองใหม่อีกครั้ง',errHttp:'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ',errBusy:'ระบบมีผู้ใช้งานพร้อมกันจำนวนมาก กรุณารอสักครู่แล้วลองใหม่',errNetwork:'ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้ กรุณาตรวจสอบ Wi-Fi แล้วลองใหม่',errNoApi:'ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html',netOffline:'📡 ไม่มีการเชื่อมต่ออินเทอร์เน็ต — ระบบจะทำงานต่อเองเมื่อเน็ตกลับมา',netBack:'กลับมาออนไลน์แล้ว ✅',netUsingCache:'เน็ตไม่เสถียร — กำลังแสดงตารางสอบที่บันทึกไว้ล่าสุด',copyManual:'กดค้างที่รหัสเพื่อคัดลอก',imgDimOk:'✓ ขนาดรูป {w} x {h} px',imgDimBig:'⚠ รูปใหญ่ {w} x {h} px เกินจำเป็น (แนะนำกว้าง {r} px) ย่อรูปก่อนจะโหลดเร็วขึ้นมาก',imgDimSmall:'⚠ รูปเล็ก {w} x {h} px อาจแตกบนจอใหญ่ (แนะนำกว้าง {r} px)',
@@ -1302,7 +1792,7 @@ hClass:'ห้องเรียน',hDate:'วันที่สอบ',hTime:'
 proctorTitle:'โหมดครูผู้คุมสอบ',proctorDesc:'เลือกห้องที่คุณคุมสอบ เพื่อดูรหัสผ่านของแต่ละวิชาได้ทันที ไม่ต้องเข้าหน้าแอดมิน',proctorPickHint:'เลือกห้องที่คุณคุมสอบด้านบน เพื่อดูรหัสผ่านของแต่ละวิชา',
 soundOnMsg:'🔔 เปิดเสียงแจ้งเตือนแล้ว',soundOffMsg:'🔕 ปิดเสียงแจ้งเตือนแล้ว',examStartedToast:'⏰ เริ่มสอบแล้ว:',toastCopied:'คัดลอกแล้ว! ✅',emptySearch:'ไม่พบข้อมูลตามเงื่อนไขที่ค้นหา',
 btnStudentView:'👁️ มุมมองนักเรียน',pickClassPreview:'เลือกห้องที่ต้องการดูแบบที่นักเรียนเห็น',btnOpenView:'เปิดดู ➜',previewNoClass:'กรุณาเลือกห้องเรียนก่อน',btnBackToAdmin:'กลับหน้าแอดมิน',btnBackToProctor:'กลับหน้าผู้คุมสอบ',
-thAction:'เข้าสอบ',themeTitle:'🎨 เลือกธีม',themeNeo:'Neo Brutalism',themePixar:'Pixar 3D',themeGsb:'GSB Pink',themeNeonDark:'Dark Neon',themeCaramel:'Caramel Velvet',themeDescNeo:'คมเข้ม เส้นหนา สไตล์โปสเตอร์',themeDescPixar:'นุ่มฟู โค้งมน เงาแบบ 3D',themeDescGsb:'ชมพู-ขาว สดใส สไตล์ธนาคาร',themeDescNeonDark:'มืดจัด นีออนเรืองแสง สายไซไฟ',themeDescCaramel:'ครีมอุ่น น้ำตาลคาราเมล ขอบมน เงานุ่ม',themeChanged:'เปลี่ยนธีมแล้ว ✅',
+thAction:'เข้าสอบ',themeTitle:'🎨 เลือกธีม',themeNeo:'Neo Brutalism',themePixar:'Pixar 3D',themeGsb:'GSB Pink',themeNeonDark:'Dark Neon',themeCaramel:'Caramel Velvet',themeDescNeo:'คมเข้ม เส้นหนา สไตล์โปสเตอร์',themeDescPixar:'นุ่มฟู โค้งมน เงาแบบ 3D',themeDescGsb:'ชมพู-ขาว สดใส สไตล์ธนาคาร',themeDescNeonDark:'มืดจัด นีออนเรืองแสง สายไซไฟ',themeDescCaramel:'ครีมอุ่น น้ำตาลคาราเมล ขอบมน เงานุ่ม',themeGroupLux:'✨ ธีมหรู โทนน้ำตาล',themeGroupClassic:'ธีมพื้นฐาน',themeTeak:'ไม้สักทอง',themeDescTeak:'ไม้สักเข้ม ทองคำเปลว กรอบทองสองชั้น',themeEspresso:'เอสเพรสโซ่ทองคำ',themeDescEspresso:'น้ำตาลเกือบดำ ทองแชมเปญ หรูแบบโรงแรม (มืดเสมอ)',themeLibrary:'ห้องสมุดโบราณ',themeDescLibrary:'กระดาษเก่า ปกหนัง ทองเหลือง ตราครั่งสีไวน์',espressoAlwaysDark:'ธีม Espresso Gold เป็นธีมมืดตลอดเวลา ☕',themeChanged:'เปลี่ยนธีมแล้ว ✅',
 btnBroadcast:'📢 ส่งรหัสให้นักเรียน',bcConfirmTitle:'ส่งรหัสผ่านให้นักเรียน?',bcConfirmText:'นักเรียน {c} ที่เปิดหน้าตารางสอบอยู่ จะเห็นรหัสวิชา {s} เด้งขึ้นพร้อมเสียง ภายในไม่เกิน ~20 วินาที',btnSendNow:'📢 ส่งเลย',bcSending:'กำลังส่ง...',bcSent:'ส่งรหัสแล้ว! นักเรียนจะเห็นภายใน ~20 วินาที ✅',bcPopupTitle:'📢 รหัสผ่านจากครูผู้คุมสอบ',bcPopupNote:'ใช้รหัสนี้กดปุ่ม "เข้าสอบวิชานี้" ได้เลย',btnGotIt:'รับทราบ ✅',
 loadingShort:'กำลังโหลด...',
 btnAttendance:'👥 เช็คชื่อ',attTitle:'เช็คชื่อเข้าสอบ',attEntered:'เข้าสอบแล้ว',attMissing:'ยังไม่เข้าสอบ',attNone:'ยังไม่มีใครเข้าสอบ',attAllIn:'เข้าครบทุกคนแล้ว 🎉',
@@ -1319,7 +1809,27 @@ announceListEyebrow:'ประกาศที่มีอยู่',announceEmpt
 studentAnnounceTitle:'📢 ประกาศ',studentAnnounceEmpty:'ยังไม่มีประกาศสำหรับห้องนี้',
 actAnnounce:'📢 โพสต์ประกาศ',actDeleteAnnounce:'🗑️ ลบประกาศ',actMakeup:'🔓 ให้สอบย้อนหลัง',
 btnMakeup:'🔓 สอบย้อนหลัง',makeupPwModalTitle:'🔓 สอบย้อนหลัง — ให้คุณครูพิมพ์รหัส',makeupPwPh:'รหัสจากคุณครู (สำหรับสอบย้อนหลัง)'},
-en:{paBroadcast:'Announce',paAttendance:'Check-in',paProjector:'Project',cdDayUnit:'d',
+en:{admRights:'Exam eligibility',mRights:'⛔ Eligibility',rightsEyebrow:'Per-student exam eligibility',
+rightsDesc:'Block students who have not met requirements (e.g. incomplete grades). Their name disappears from the login page and they cannot log in or enter exams; anyone signed in is cut off immediately. Press <b>Restore</b> once they pass (no data is deleted). Teachers can still allow a makeup entry with the admin password.',
+rightsSearch:'Search name / student ID',rightsSelectAll:'Select all shown',rightsNotePh:'Reason (shown to the student), e.g. incomplete Math grade',
+btnBlockSel:'⛔ Block selected',btnUnblockSel:'✅ Restore selected',btnBlockOne:'⛔ Block',btnUnblockOne:'✅ Restore',
+rightsAllBlocked:'— Blocked students, all classes —',rightsSummary:'✅ Eligible {ok} · ⛔ Blocked {no}',rightsSummaryAll:'⛔ {no} blocked student(s) in all classes',rightsNoneBlocked:'No students are blocked',
+rightsPickWarn:'Tick at least 1 student',rightsConfirmBlock:'Block {n} students?',rightsBlockedN:'Blocked {n} student(s) ⛔',rightsUnblockedN:'Restored {n} student(s) ✅',
+codesEyebrow:'Block / restore by student ID (many at once)',codesDesc:'Paste student IDs, one per line (copy straight from an Excel list). All classes are searched.',codesWarn:'Paste at least 1 student ID',codesNotFound:'These IDs were not found:',
+actBlock:'⛔ Blocked exam access',btnBlockCodes:'⛔ Block listed IDs',btnUnblockCodes:'✅ Restore listed IDs',actUnblock:'✅ Restored exam access',
+lblStudentCodeOnly:'Student ID',fSiteTheme:'Website theme (all devices)',fSiteDark:'Light/dark mode (all devices)',optFreeChoice:'Let each device choose',optLight:'☀️ Always light',optDark:'🌙 Always dark',hintStudentLocked:'🔒 Choose your class, then type your student ID',warnClassOnly:'Please select your classroom',
+termTpl:'Semester {t} · Academic Year {y}',
+lockEyebrow:'Hide student names on login',lockDesc:'When locked, the login page shows no student names. Students choose their class and type their own student ID, so nobody can see classmates\' names. Teacher pages (device unlock, attendance) still show names.',
+lockOnState:'🔒 Locked — students log in with their student ID',lockOffState:'🔓 Unlocked — students pick their name from a list',btnLockOn:'🙈 Hide student names',btnLockOff:'👀 Show names again',lockSavedOn:'Student list locked 🔒',lockSavedOff:'Student list unlocked 🔓',
+siteEyebrow:'Customize website',siteDesc:'Change the exam name (e.g. Midterm), semester, year, school name, welcome text and classrooms — saved for every page and every device at once.',
+fExamNameTh:'Exam name (Thai)',fExamNameEn:'Exam name (English)',fTerm:'Semester',fYear:'Academic year',fSchoolTh:'School name (Thai)',fSchoolEn:'School name (English)',
+fHeroBadge:'Banner corner label (blank = from exam name)',fWelcomeTh:'Login welcome text (Thai)',fWelcomeEn:'Login welcome text (English)',fClassList:'Classrooms',
+classListHint:'One class per line: <b>class, program</b> e.g. ม.4/1, วิทย์-คณิต — card colour and icon are picked from words in the program. Class names must match the exam schedule and student list.',
+btnResetClasses:'Reset to default',siteBlankHint:'Blank fields use the system defaults',btnSaveSite:'💾 Save settings',siteSaved:'Settings saved ✅ Every device sees them on next load',classListEmpty:'Could not read the classroom list — one class per line',presetSet:'Filled in — press Save below to apply',
+btnDelAll:'Delete all exams',delAllTitle:'🗑️ Delete all exams',delAllDesc:'Use this at the start of a new term. Attendance and sent passwords for these exams are deleted too and <b>cannot be recovered</b>.',delAllScopeAll:'All classrooms',
+delAllCount:'<b>{n}</b> exam(s) will be deleted',delAllType:'Type <b>DELETE ALL</b> to confirm',delAllWord:'DELETE ALL',delAllMismatch:'Confirmation text does not match',delAllNone:'No exams to delete',
+btnDelAllYes:'Delete',delAllDone:'Deleted {n} exam(s) ✅',delAllExport:'💾 Export CSV first',actDeleteAll:'🗑️ Deleted all exams',actImport:'📥 Imported data',
+paBroadcast:'Announce',paAttendance:'Check-in',paProjector:'Project',cdDayUnit:'d',
 errOldBackend:'The server is still running an old version — paste the new Code.gs and deploy a new version',
 perfEyebrow:'System speed',perfDesc:'Frequently opened data (schedules, names, announcements) is kept in server memory for 1–5 minutes, making pages load several times faster and letting many students in at once. Edits made in the admin panel update instantly — if you edit the Sheet directly and do not see the change, press this button.',btnClearCache:'🔄 Clear data cache',cacheCleared:'Cache cleared — every device will see the latest data ✅',schedLoadFail:'Could not load the exam schedule',emptySubNet:'Your internet may be slow or disconnected — check your Wi-Fi and try again',btnRetry:'🔄 Try again',
 errTimeout:'The server took too long to respond — please try again',errHttp:'Could not reach the server',errBusy:'The system is busy with many users right now — please wait a moment and try again',errNetwork:'No internet connection — please check your Wi-Fi and try again',errNoApi:'API_URL has not been set in index.html',netOffline:'📡 You are offline — the page will resume automatically when the connection returns',netBack:'Back online ✅',netUsingCache:'Unstable connection — showing the last saved schedule',copyManual:'Press and hold the code to copy it',imgDimOk:'✓ Image size {w} x {h} px',imgDimBig:'⚠ Image is {w} x {h} px — larger than needed (recommended {r} px wide). Resize it to load much faster',imgDimSmall:'⚠ Image is only {w} x {h} px and may look blurry on large screens (recommended {r} px wide)',
@@ -1364,7 +1874,7 @@ hClass:'Classroom',hDate:'Exam date',hTime:'Time',hSubject:'Subject',hTeacher:'C
 proctorTitle:'Proctor Mode',proctorDesc:'Pick the class you are proctoring to see every exam password instantly — no need to open the admin panel.',proctorPickHint:'Select the class you proctor above to see exam passwords',
 soundOnMsg:'🔔 Sound alerts on',soundOffMsg:'🔕 Sound alerts off',examStartedToast:'⏰ Exam started:',toastCopied:'Copied! ✅',emptySearch:'No results match your search',
 btnStudentView:'👁️ Student view',pickClassPreview:'Pick a class to see exactly what students see',btnOpenView:'Open ➜',previewNoClass:'Please select a class first',btnBackToAdmin:'Back to admin',btnBackToProctor:'Back to proctor',
-thAction:'Enter',themeTitle:'🎨 Choose Theme',themeNeo:'Neo Brutalism',themePixar:'Pixar 3D',themeGsb:'GSB Pink',themeNeonDark:'Dark Neon',themeCaramel:'Caramel Velvet',themeDescNeo:'Bold borders, poster style',themeDescPixar:'Soft, rounded, glossy 3D',themeDescGsb:'Bright pink & white, bank-branded',themeDescNeonDark:'Deep dark, glowing neon, sci-fi vibe',themeDescCaramel:'Warm cream, caramel brown, soft shadows',themeChanged:'Theme changed ✅',
+thAction:'Enter',themeTitle:'🎨 Choose Theme',themeNeo:'Neo Brutalism',themePixar:'Pixar 3D',themeGsb:'GSB Pink',themeNeonDark:'Dark Neon',themeCaramel:'Caramel Velvet',themeDescNeo:'Bold borders, poster style',themeDescPixar:'Soft, rounded, glossy 3D',themeDescGsb:'Bright pink & white, bank-branded',themeDescNeonDark:'Deep dark, glowing neon, sci-fi vibe',themeDescCaramel:'Warm cream, caramel brown, soft shadows',themeGroupLux:'✨ Luxury brown themes',themeGroupClassic:'Classic themes',themeTeak:'Royal Teak',themeDescTeak:'Dark teak, gold leaf, double gold frames',themeEspresso:'Espresso Gold',themeDescEspresso:'Near-black coffee, champagne gold (always dark)',themeLibrary:'Heritage Library',themeDescLibrary:'Parchment, leather, brass, wine-red seals',espressoAlwaysDark:'Espresso Gold is always dark by design ☕',themeChanged:'Theme changed ✅',
 btnBroadcast:'📢 Send password to class',bcConfirmTitle:'Send password to students?',bcConfirmText:'Students of {c} with the schedule open will see the {s} password pop up with a sound within ~20 seconds',btnSendNow:'📢 Send now',bcSending:'Sending...',bcSent:'Sent! Students will see it within ~20s ✅',bcPopupTitle:'📢 Password from your proctor',bcPopupNote:'Use this password with the "Enter exam" button',btnGotIt:'Got it ✅',
 loadingShort:'Loading...',
 btnAttendance:'👥 Attendance',attTitle:'Exam Check-in',attEntered:'Entered',attMissing:'Not yet entered',attNone:'No one has entered yet',attAllIn:'Everyone is in 🎉',
@@ -1385,6 +1895,265 @@ function t(k){const d=I18N[uiLang]||I18N.th;return d[k]!=null?d[k]:(I18N.th[k]!=
 function tf(k,repl){let s=t(k);Object.keys(repl||{}).forEach(function(x){s=s.split('{'+x+'}').join(repl[x]);});return s;}
 const PLAN_EN={'วิทย์-คณิต':'Sci-Math','ศิลป์-ทั่วไป':'Arts-General','ศิลป์-ภาษา':'Arts-Language','กีฬา':'Sports'};
 function planName(cd){return uiLang==='en'?(PLAN_EN[cd.plan]||cd.plan):cd.plan;}
+
+/* ═══════════ ⚙️ ตั้งค่าเว็บไซต์ (หน้าแอดมิน -> ตั้งค่าระบบ) ═══════════
+   ชื่อการสอบ / ภาคเรียน / ปีการศึกษา / ชื่อโรงเรียน / ข้อความต้อนรับ / ห้องเรียน / ล็อกรายชื่อ
+   เก็บในตาราง settings ของ Supabase และจำไว้ในเครื่อง (siteCfg) ให้เปิดหน้าครั้งต่อไปขึ้นทันที */
+const SITE_DEFAULT={examNameTh:'ปลายภาค',examNameEn:'Final',term:'',year:'',schoolNameTh:'โรงเรียนธนาคารออมสิน',schoolNameEn:'Thanakhan Oomsin School',
+  welcomeTh:'',welcomeEn:'',heroBadge:'',classList:'',rosterLocked:'0',siteTheme:'',siteDark:''};
+const SITE_KEYS=Object.keys(SITE_DEFAULT);
+let SITE=Object.assign({},SITE_DEFAULT),I18N_BASE=null,rosterLocked=false;
+const DEFAULT_CLASS_DATA=classData.slice();
+const PLAN_ICON={sci:'🧬',art:'🎨',lang:'🗣️',sport:'⚽'};
+function siteVal(k){const v=String(SITE[k]==null?'':SITE[k]).trim();return v||SITE_DEFAULT[k];}
+function cleanTxt(v,n){return String(v==null?'':v).replace(/['"<>\\`]/g,'').trim().slice(0,n);}
+function planKind(p){p=String(p||'').toLowerCase();
+  if(/วิทย์|คณิต|sci|math/.test(p))return 'sci';
+  if(/ภาษา|lang|จีน|ญี่ปุ่น|อังกฤษ|ฝรั่งเศส|เกาหลี/.test(p))return 'lang';
+  if(/กีฬา|sport|พละ/.test(p))return 'sport';
+  return 'art';}
+function parseClassList(txt){
+  const out=[],seen={};
+  String(txt||'').split(/\r?\n/).forEach(function(line){
+    if(!line.trim())return;
+    const i=line.search(/[,|\t]/);
+    const cls=cleanTxt(i<0?line:line.slice(0,i),20),plan=cleanTxt(i<0?'':line.slice(i+1),40)||'ทั่วไป';
+    if(!cls||seen[cls])return;seen[cls]=1;
+    const k=planKind(plan);
+    out.push({cls:cls,plan:plan,icon:PLAN_ICON[k],plan_cls:'plan-'+k,icon_cls:'icon-'+k,text_cls:'text-'+k,pat:k});
+  });
+  return out;
+}
+function classListText(list){return (list||classData).map(function(c){return c.cls+', '+c.plan;}).join('\n');}
+function applyClassList(txt){
+  let list=String(txt||'').trim()?parseClassList(txt):[];
+  if(!list.length)list=DEFAULT_CLASS_DATA;
+  classData.length=0;list.forEach(function(c){classData.push(c);});
+}
+function termText(){
+  const tm=String(SITE.term||'').trim(),y=String(SITE.year||'').trim();
+  if(!tm&&!y)return '';
+  let yy=y;if(uiLang==='en'&&/^\d{4}$/.test(y)&&+y>2400)yy=String(+y-543);
+  return tf('termTpl',{t:tm||'-',y:yy||'-'});
+}
+function updateSiteBadges(){
+  const exEn=siteVal('examNameEn'),tt=termText();
+  const hb=document.getElementById('hero-badge-text');if(hb)hb.textContent=siteVal('heroBadge')||(exEn.toUpperCase()+' EXAM');
+  const mb=document.getElementById('mobile-badge-text');
+  if(mb){const tm=String(SITE.term||'').trim(),y=String(SITE.year||'').trim();mb.textContent=siteVal('heroBadge')||(exEn+' Exam'+(tm||y?' '+(tm||'-')+'/'+(y||'-'):''));}
+  const sp=document.getElementById('sf-portal');if(sp)sp.textContent=exEn+' Exam Portal';
+  document.querySelectorAll('.site-term').forEach(function(el){el.textContent=tt;el.style.display=tt?'':'none';});
+  document.querySelectorAll('.site-term-wrap').forEach(function(el){el.style.display=tt?'':'none';});
+}
+function applySiteConfig(cfg,initial){
+  if(!I18N_BASE)I18N_BASE=JSON.parse(JSON.stringify(I18N));
+  SITE=Object.assign({},SITE_DEFAULT);
+  SITE_KEYS.forEach(function(k){if(cfg&&cfg[k]!=null)SITE[k]=String(cfg[k]);});
+  const exTh=escHtml(siteVal('examNameTh')),exEn=escHtml(siteVal('examNameEn')),scTh=escHtml(siteVal('schoolNameTh')),scEn=escHtml(siteVal('schoolNameEn'));
+  ['th','en'].forEach(function(lang){
+    const base=I18N_BASE[lang],cur=I18N[lang];
+    Object.keys(base).forEach(function(k){
+      let v=base[k];
+      if(typeof v==='string'){
+        if(lang==='th')v=v.split('ปลายภาค').join(exTh).split('โรงเรียนธนาคารออมสิน').join(scTh);
+        else v=v.split('Final Exam').join(exEn+' Exam').split('final exam').join(exEn.toLowerCase()+' exam').split('Final_Exam').join(exEn+'_Exam').split('Thanakhan Oomsin School').join(scEn);
+      }
+      cur[k]=v;
+    });
+  });
+  if(String(SITE.welcomeTh).trim())I18N.th.sideDesc=escHtml(SITE.welcomeTh.trim()).replace(/\n/g,'<br>');
+  if(String(SITE.welcomeEn).trim())I18N.en.sideDesc=escHtml(SITE.welcomeEn.trim()).replace(/\n/g,'<br>');
+  applyClassList(SITE.classList);
+  try{localStorage.setItem('siteCfg',JSON.stringify(SITE));}catch(e){}
+  applyI18n();
+  applyRosterMode(SITE.rosterLocked==='1');
+  applyForcedTheme();
+  if(!initial)refreshDynamicForLang();
+}
+// 🎨 บังคับธีม/โหมดมืดให้ทุกเครื่อง (ตั้งจากหน้าแอดมิน) — ว่าง = ให้แต่ละเครื่องเลือกเอง
+const FORCE_THEMES=['neo','pixar','gsb','caramel','neon','teak','espresso','library'];
+function forcedTheme(){const th=String(SITE.siteTheme||'');return FORCE_THEMES.indexOf(th)>-1?th:'';}
+function forcedDark(){const th=forcedTheme();if(DARK_ONLY_THEMES.indexOf(th)>-1)return '1';const d=String(SITE.siteDark||'');return (d==='0'||d==='1')?d:'';}
+function applyForcedTheme(){
+  const th=forcedTheme(),dk=forcedDark(),cl=document.documentElement.classList;
+  const tb=document.getElementById('theme-toggle'),db=document.getElementById('dark-toggle');
+  if(tb)tb.style.display=th?'none':'';
+  if(db)db.style.display=dk?'none':'';
+  if(th){
+    THEME_CLASSES.forEach(function(x){cl.remove(x);});
+    if(th!=='neo')cl.add(th);
+    try{localStorage.setItem('uiTheme',th);}catch(e){}   // ให้สคริปต์ใน <head> ใส่ธีมได้ทันทีตอนเปิดหน้าครั้งถัดไป
+  }
+  if(dk){
+    cl.toggle('dark',dk==='1');
+    try{localStorage.setItem('darkMode',dk);}catch(e){}
+    if(db)db.innerText=dk==='1'?'☀️':'🌙';
+  }else if(!th&&!DARK_ONLY_THEMES.some(function(x){return cl.contains(x);})&&db){db.innerText=cl.contains('dark')?'☀️':'🌙';}
+}
+function applyRosterMode(on){
+  rosterLocked=!!on;
+  const nf=document.getElementById('login-name-field');if(nf)nf.style.display=on?'none':'';
+  const lbl=document.getElementById('lbl-student-pw');if(lbl){lbl.setAttribute('data-i18n',on?'lblStudentCodeOnly':'lblStudentPw');lbl.innerHTML=t(lbl.getAttribute('data-i18n'));}
+  const h=document.getElementById('hint-student');if(h){h.setAttribute('data-i18n',on?'hintStudentLocked':'hintStudent');h.innerHTML=t(h.getAttribute('data-i18n'));}
+  if(on){
+    const qa=document.getElementById('login-quick-access');if(qa){qa.style.display='none';qa.innerHTML='';}
+    // ลบรายชื่อที่เคยจำไว้ในเครื่อง ไม่ให้ใครเปิดดูได้
+    try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^namesCache_/.test(k))ks.push(k);}ks.forEach(function(k){localStorage.removeItem(k);});localStorage.removeItem('lastLogin');}catch(e){}
+  }
+  renderRosterToggle();
+}
+function renderRosterToggle(){
+  const st=document.getElementById('roster-lock-state'),b=document.getElementById('roster-lock-btn');
+  if(st){st.innerHTML=t(rosterLocked?'lockOnState':'lockOffState');st.style.background=rosterLocked?'#FBEBD2':'#eef4ea';st.style.color=rosterLocked?'#7A4A0F':'#2a6a3a';}
+  if(b){b.innerHTML=t(rosterLocked?'btnLockOff':'btnLockOn');b.className='nb-btn '+(rosterLocked?'nb-btn-white':'nb-btn-black');}
+}
+function toggleRosterLock(){
+  const next=rosterLocked?'0':'1';
+  Swal.fire({title:t('saving'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+  callAPI('saveSettings',{password:currentSession?currentSession.password:'',settings:{rosterLocked:next}}).then(function(res){
+    if(!res.success){Swal.fire(t('errTitle'),res.message,'error');return;}
+    SITE.rosterLocked=next;try{localStorage.setItem('siteCfg',JSON.stringify(SITE));}catch(e){}
+    applyRosterMode(next==='1');
+    Swal.fire({icon:'success',title:t(next==='1'?'lockSavedOn':'lockSavedOff'),timer:1600,showConfirmButton:false});
+  }).catch(handleScriptError);
+}
+const SITE_FORM_KEYS=['examNameTh','examNameEn','term','year','schoolNameTh','schoolNameEn','heroBadge','welcomeTh','welcomeEn','classList','siteTheme','siteDark'];
+function fillSiteForm(cfg){
+  SITE_FORM_KEYS.forEach(function(k){const el=document.getElementById('site-'+k);if(el)el.value=(cfg&&cfg[k])||'';});
+  const cl=document.getElementById('site-classList');if(cl&&!cl.value.trim())cl.value=classListText();
+}
+function resetClassListField(){const cl=document.getElementById('site-classList');if(cl)cl.value=classListText(DEFAULT_CLASS_DATA);}
+function setExamPreset(th,en){
+  const a=document.getElementById('site-examNameTh'),b=document.getElementById('site-examNameEn'),h=document.getElementById('site-heroBadge');
+  if(a)a.value=th;if(b)b.value=en;if(h)h.value='';
+  showToast('info',t('presetSet'));
+}
+function saveSiteSettings(){
+  const vals={};
+  SITE_FORM_KEYS.forEach(function(k){const el=document.getElementById('site-'+k);vals[k]=el?String(el.value||'').trim():'';});
+  if(vals.classList&&!parseClassList(vals.classList).length){Swal.fire(t('warnTitle'),t('classListEmpty'),'warning');return;}
+  if(vals.classList===classListText(DEFAULT_CLASS_DATA))vals.classList='';   // ค่าเริ่มต้น ไม่ต้องเก็บ
+  Swal.fire({title:t('saving'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+  callAPI('saveSettings',{password:currentSession?currentSession.password:'',settings:vals}).then(function(res){
+    if(!res.success){Swal.fire(t('errTitle'),res.message,'error');return;}
+    applySiteConfig(Object.assign({},SITE,vals));
+    fillSiteForm(SITE);
+    Swal.fire({icon:'success',title:t('siteSaved'),timer:2200,showConfirmButton:false});
+  }).catch(handleScriptError);
+}
+
+
+/* ⛔ สิทธิ์เข้าสอบรายคน — ระงับแล้วชื่อหายจากหน้าเข้าสู่ระบบ เข้าระบบ/เข้าสอบไม่ได้ จนกว่าครูจะคืนสิทธิ์ */
+let rightsData=[];
+function rebuildRightsClassSelect(){
+  const el=document.getElementById('rights-class');if(!el)return;const v=el.value;
+  el.innerHTML='<option value="">'+t('rightsAllBlocked')+'</option>'+classOptionsHtml(false);
+  el.value=v;
+}
+function loadStudentRights(){
+  const cls=document.getElementById('rights-class').value,list=document.getElementById('rights-list');
+  list.innerHTML='<div style="font-size:13px;color:#888;padding:8px;">'+t('loadingShort')+'</div>';
+  const rid=nextReq('rights');
+  callAPI('getStudentRights',{password:currentSession?currentSession.password:'',className:cls}).then(function(res){
+    if(!isLatest('rights',rid))return;
+    if(!res||!res.success){list.innerHTML='<div style="color:#c0392b;font-size:13px;padding:8px;">'+escHtml((res&&res.message)||t('errTitle'))+'</div>';return;}
+    rightsData=res.students||[];
+    const sa=document.getElementById('rights-all');if(sa)sa.checked=false;
+    renderStudentRights();
+  }).catch(function(){if(isLatest('rights',rid))list.innerHTML='<div style="color:#c0392b;font-size:13px;padding:8px;">'+t('serverErr')+'</div>';});
+}
+function rightsVisible(){
+  const q=(document.getElementById('rights-search').value||'').trim().toLowerCase();
+  return rightsData.filter(function(r){return !q||(r.name+' '+r.code).toLowerCase().indexOf(q)>-1;});
+}
+function renderStudentRights(){
+  const cls=document.getElementById('rights-class').value,list=document.getElementById('rights-list'),sum=document.getElementById('rights-summary');
+  const nb=rightsData.filter(function(r){return r.blocked;}).length;
+  sum.innerHTML=cls?tf('rightsSummary',{ok:rightsData.length-nb,no:nb}):tf('rightsSummaryAll',{no:nb});
+  const vis=rightsVisible();
+  if(!vis.length){list.innerHTML='<div style="font-size:13px;color:#888;padding:10px;">'+t(cls?'optNoNames':'rightsNoneBlocked')+'</div>';return;}
+  list.innerHTML=vis.map(function(r){
+    return `<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;margin-bottom:6px;background:${r.blocked?'#FDE8E4':'#f5f3ee'};">
+      <input type="checkbox" class="rights-chk" value="${encAttr(r.id)}">
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:800;font-size:13px;">${r.blocked?'⛔':'✅'} ${escHtml(r.name)} <span style="font-weight:600;color:#888;font-size:11px;">${escHtml(r.code)}${cls?'':' · '+escHtml(r.className)}</span></div>
+        ${r.blocked&&r.note?`<div style="font-size:11px;font-weight:700;color:#8A3116;margin-top:2px;">${escHtml(r.note)}</div>`:''}
+      </div>
+      <button onclick="setRightsFor(['${jsAttr(r.id)}'],${r.blocked?'false':'true'})" class="nb-btn ${r.blocked?'nb-btn-main':'nb-btn-white'}" style="font-size:11px;padding:7px 10px;white-space:nowrap;">${t(r.blocked?'btnUnblockOne':'btnBlockOne')}</button>
+    </div>`;
+  }).join('');
+}
+function toggleRightsAll(on){document.querySelectorAll('.rights-chk').forEach(function(c){c.checked=on;});}
+function applyRightsToSelected(block){
+  const ids=Array.from(document.querySelectorAll('.rights-chk:checked')).map(function(c){return c.value;});
+  if(!ids.length){Swal.fire(t('warnTitle'),t('rightsPickWarn'),'warning');return;}
+  setRightsFor(ids,block);
+}
+function setRightsFor(ids,block){
+  const note=(document.getElementById('rights-note').value||'').trim();
+  const go=function(){
+    Swal.fire({title:t('saving'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+    callAPI('setStudentRights',{password:currentSession?currentSession.password:'',ids:ids,blocked:block,note:note}).then(function(res){
+      if(!res.success){Swal.fire(t('errTitle'),res.message,'error');return;}
+      showToast('success',tf(block?'rightsBlockedN':'rightsUnblockedN',{n:res.count}));
+      Swal.close();loadStudentRights();
+    }).catch(handleScriptError);
+  };
+  if(block&&ids.length>1){
+    Swal.fire({title:tf('rightsConfirmBlock',{n:ids.length}),icon:'warning',showCancelButton:true,confirmButtonText:t('btnBlockSel'),cancelButtonText:t('btnCancel'),confirmButtonColor:'#8A3116'}).then(function(r){if(r.isConfirmed)go();});
+  }else go();
+}
+function applyRightsByCodes(block){
+  const codes=String(document.getElementById('codes-input').value||'').split(/[\s,;]+/).map(function(x){return x.trim();}).filter(Boolean);
+  if(!codes.length){Swal.fire(t('warnTitle'),t('codesWarn'),'warning');return;}
+  const note=(document.getElementById('codes-note').value||'').trim();
+  Swal.fire({title:t('saving'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+  callAPI('setRightsByCodes',{password:currentSession?currentSession.password:'',codes:codes,blocked:block,note:note}).then(function(res){
+    if(!res.success){Swal.fire(t('errTitle'),res.message,'error');return;}
+    const nf=res.notFound||[];
+    Swal.fire({icon:nf.length?'warning':'success',title:tf(block?'rightsBlockedN':'rightsUnblockedN',{n:res.count}),
+      html:nf.length?'<div style="font-size:13px;font-weight:700;color:#8A3116;">'+t('codesNotFound')+'<br>'+nf.map(escHtml).join(', ')+'</div>':'',confirmButtonColor:'#8A5A12'});
+    if(!nf.length)document.getElementById('codes-input').value='';
+    loadStudentRights();
+  }).catch(handleScriptError);
+}
+
+/* 🗑️ ลบวิชาสอบทั้งหมด (ทุกห้อง หรือเฉพาะห้องที่เลือก) */
+function promptDeleteAllExams(){
+  const fc=document.getElementById('filter-class').value||'';
+  const cnt=function(c){return allAdminExams.filter(function(e){return !c||e.className===c;}).length;};
+  const opts='<option value="">'+t('delAllScopeAll')+'</option>'+classData.map(function(cd){return '<option value="'+encAttr(cd.cls)+'"'+(cd.cls===fc?' selected':'')+'>'+escHtml(cd.cls)+'</option>';}).join('');
+  const sel="width:100%;font-family:'Prompt',sans-serif;font-weight:700;font-size:14px;padding:10px;border:2px solid #1a1a2e;border-radius:10px;background:#fff;color:#1a1a2e;margin-top:12px;";
+  Swal.fire({title:t('delAllTitle'),icon:'warning',
+    html:`<p style="font-size:13px;font-weight:600;color:#555;line-height:1.7;">${t('delAllDesc')}</p>
+      <select id="da-scope" style="${sel}">${opts}</select>
+      <div id="da-count" style="margin-top:10px;font-weight:800;color:#8A3116;"></div>
+      <button type="button" onclick="exportAdminCSV()" class="nb-btn nb-btn-white" style="margin-top:10px;font-size:12px;padding:7px 12px;">${t('delAllExport')}</button>
+      <p style="font-size:13px;font-weight:700;margin-top:14px;">${t('delAllType')}</p>
+      <input id="da-confirm" type="text" autocomplete="off" style="${sel}font-weight:600;">`,
+    showCancelButton:true,confirmButtonText:t('btnDelAllYes'),cancelButtonText:t('btnCancel'),confirmButtonColor:'#8A3116',focusConfirm:false,
+    didOpen:function(){
+      const sc=document.getElementById('da-scope'),out=document.getElementById('da-count');
+      const upd=function(){if(out)out.innerHTML=tf('delAllCount',{n:cnt(sc?sc.value:'')});};
+      if(sc)sc.onchange=upd;upd();
+    },
+    preConfirm:function(){
+      const sc=document.getElementById('da-scope'),c=sc?sc.value:'',inp=document.getElementById('da-confirm');
+      if(!inp||inp.value.trim()!==t('delAllWord')){Swal.showValidationMessage(t('delAllMismatch'));return false;}
+      if(!cnt(c)){Swal.showValidationMessage(t('delAllNone'));return false;}
+      return {cls:c};
+    }
+  }).then(function(r){
+    if(!r.isConfirmed||!r.value)return;
+    Swal.fire({title:t('deleting'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
+    callAPI('deleteAllExams',{password:currentSession?currentSession.password:'',className:r.value.cls,confirm:'DELETE'}).then(function(res){
+      if(!res.success){Swal.fire(t('errTitle'),res.message,'error');return;}
+      Swal.fire({icon:'success',title:tf('delAllDone',{n:res.count}),timer:2000,showConfirmButton:false});
+      adminFreshUntil=0;loadAdminData(true,true);
+    }).catch(handleScriptError);
+  });
+}
+
 function applyI18n(){
   document.querySelectorAll('[data-i18n]').forEach(function(el){el.innerHTML=t(el.dataset.i18n);});
   document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.placeholder=t(el.dataset.i18nPh);});
@@ -1394,6 +2163,7 @@ function applyI18n(){
   var sb=document.getElementById('sound-toggle');if(sb){sb.title=uiLang==='th'?'เสียงแจ้งเตือน':'Sound alerts';}
   document.documentElement.lang=uiLang;
   document.title=t('appTitle')+' - '+t('schoolName');
+  try{updateSiteBadges();renderRosterToggle();}catch(e){}
   updateFooterYear();
 }
 function updateFooterYear(){const y=document.getElementById('sf-year');if(y){const n=thaiParts(nowMs()).y;y.textContent=String(uiLang==='en'?n:n+543);}}
@@ -1406,6 +2176,7 @@ function rebuildClassSelect(id,phKey,withPlan,allKey){
   if(v)el.value=v;
 }
 function refreshClassSelects(){
+  try{rebuildRightsClassSelect();}catch(e){}
   rebuildClassSelect('login-class','optSelectClass',true);
   rebuildClassSelect('add-class','optSelectClass',true);
   rebuildClassSelect('unlock-class','optSelectClass',true);
@@ -1449,24 +2220,27 @@ function playChime(kind){
     });
   }catch(e){}
 }
-const THEME_CLASSES=['pixar','gsb','caramel','neon'];
+const THEME_CLASSES=['pixar','gsb','caramel','neon','teak','espresso','library'];
+const DARK_ONLY_THEMES=['neon','espresso'];
 function currentTheme(){
   const cl=document.documentElement.classList;
   for(let i=0;i<THEME_CLASSES.length;i++)if(cl.contains(THEME_CLASSES[i]))return THEME_CLASSES[i];
   return 'neo';
 }
 function openThemePicker(){
+  if(forcedTheme())return;
   const cur=currentTheme();
-  const opt=function(id,emoji,name,desc){const on=cur===id;return `<button onclick="setTheme('${id}')" class="nb-btn ${on?'nb-btn-main':'nb-btn-white'}" style="flex:1;min-width:140px;display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px;font-size:13px;"><span style="font-size:26px;">${emoji}</span><b>${name}</b><span style="font-size:11px;font-weight:600;opacity:.75;">${desc}</span></button>`;};
-  Swal.fire({title:t('themeTitle'),width:Math.min(560,window.innerWidth-24),html:`<div style="display:flex;gap:12px;flex-wrap:wrap;padding:4px 0;">${opt('neo','🟨',t('themeNeo'),t('themeDescNeo'))}${opt('pixar','🎈',t('themePixar'),t('themeDescPixar'))}${opt('gsb','🌸',t('themeGsb'),t('themeDescGsb'))}${opt('caramel','🍯',t('themeCaramel'),t('themeDescCaramel'))}${opt('neon','🌌',t('themeNeonDark'),t('themeDescNeonDark'))}</div>`,showConfirmButton:false,showCloseButton:true});
+  const opt=function(id,emoji,name,desc,sw){const on=cur===id;return `<button onclick="setTheme('${id}')" class="nb-btn ${on?'nb-btn-main':'nb-btn-white'}" style="flex:1 1 150px;min-width:140px;display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:${sw?'0 0 14px':'16px 12px'};font-size:13px;white-space:normal;line-height:1.35;text-align:center;overflow:hidden;${sw?'border-radius:18px;':''}">${sw?`<span style="display:block;width:100%;height:46px;background:${sw};border-bottom:1px solid rgba(0,0,0,.12);"></span>`:''}<span style="font-size:26px;${sw?'margin-top:-20px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));':''}">${emoji}</span><b style="padding:0 10px;">${name}</b><span style="font-size:11px;font-weight:600;opacity:.75;padding:0 10px;">${desc}</span></button>`;};
+  const grp=function(label){return `<div style="width:100%;text-align:left;font-size:12px;font-weight:800;letter-spacing:.3px;opacity:.75;margin:6px 2px 0;">${label}</div>`;};
+  Swal.fire({title:t('themeTitle'),width:Math.min(620,window.innerWidth-24),html:`<div style="display:flex;gap:12px;flex-wrap:wrap;padding:4px 0;max-height:68vh;overflow:auto;">${grp(t('themeGroupLux'))}${opt('teak','🏛️',t('themeTeak'),t('themeDescTeak'),'linear-gradient(120deg,#1C0D03,#6E4419 45%,#F2D27F 70%,#C99A3B)')}${opt('espresso','☕',t('themeEspresso'),t('themeDescEspresso'),'linear-gradient(120deg,#070403,#33200F 50%,#F1DDA8 78%,#A9844A)')}${opt('library','📜',t('themeLibrary'),t('themeDescLibrary'),'linear-gradient(120deg,#25100A,#7B2D26 45%,#EEDFC0 72%,#B08A45)')}${grp(t('themeGroupClassic'))}${opt('neo','🟨',t('themeNeo'),t('themeDescNeo'))}${opt('pixar','🎈',t('themePixar'),t('themeDescPixar'))}${opt('gsb','🌸',t('themeGsb'),t('themeDescGsb'))}${opt('caramel','🍯',t('themeCaramel'),t('themeDescCaramel'))}${opt('neon','🌌',t('themeNeonDark'),t('themeDescNeonDark'))}</div>`,showConfirmButton:false,showCloseButton:true});
 }
 function setTheme(th){
   const cl=document.documentElement.classList;
-  const wasNeon=cl.contains('neon');
+  const wasNeon=DARK_ONLY_THEMES.some(function(x){return cl.contains(x);});
 THEME_CLASSES.forEach(function(x){cl.remove(x);});
-if(wasNeon&&th!=='neon'){cl.remove('dark');try{localStorage.setItem('darkMode','0');}catch(e){}const db=document.getElementById('dark-toggle');if(db)db.innerText='🌙';}
-  if(th==='neon'){
-    cl.add('neon');cl.add('dark');
+if(wasNeon&&DARK_ONLY_THEMES.indexOf(th)<0){cl.remove('dark');try{localStorage.setItem('darkMode','0');}catch(e){}const db=document.getElementById('dark-toggle');if(db)db.innerText='🌙';}
+  if(DARK_ONLY_THEMES.indexOf(th)>-1){
+    cl.add(th);cl.add('dark');
     try{localStorage.setItem('darkMode','1');}catch(e){}
     const db=document.getElementById('dark-toggle');if(db)db.innerText='☀️';
   }else if(th!=='neo'){
@@ -1566,7 +2340,9 @@ function installSwalFallback(){
 
 /* ── DARK MODE ── */
 function toggleDarkMode(){
+  if(forcedDark())return;
   if(document.documentElement.classList.contains('neon')){showToast('info',t('neonAlwaysDark'));return;}
+  if(document.documentElement.classList.contains('espresso')){showToast('info',t('espressoAlwaysDark'));return;}
   const isDark=document.documentElement.classList.toggle('dark');
   try{localStorage.setItem('darkMode',isDark?'1':'0');}catch(e){}
   document.getElementById('dark-toggle').innerText=isDark?'☀️':'🌙';
@@ -1703,6 +2479,7 @@ function renderQuickAccess(){
 /* ── INIT ── */
 function initApp(){
   if(typeof window.Swal==='undefined')installSwalFallback();
+  try{const sc=JSON.parse(localStorage.getItem('siteCfg')||'null');if(sc)applySiteConfig(sc,true);}catch(e){}
   window.addEventListener('offline',updateNetBanner);
   window.addEventListener('online',function(){updateNetBanner();showToast('success',t('netBack'));setTimeout(catchUpNow,Math.random()*8000);});   // กระจายเวลา 0–8 วิ ไม่ให้ทุกเครื่องรุมพร้อมกัน
   document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(catchUpNow,Math.random()*1500);});   // ครูสั่งเปิดเครื่องพร้อมกันทั้งห้อง
@@ -1716,7 +2493,7 @@ function initApp(){
   let fitTimer=null;
   window.addEventListener('resize',function(){clearTimeout(fitTimer);fitTimer=setTimeout(function(){fitPasswords(document);},200);});
   updateNetBanner();
-  try{const _th=localStorage.getItem('uiTheme');if(_th==='neon'){document.documentElement.classList.add('neon','dark');}else if(_th&&_th!=='neo'){document.documentElement.classList.add(_th);}}catch(e){}
+  try{const _th=localStorage.getItem('uiTheme');if(_th==='neon'||_th==='espresso'){document.documentElement.classList.add(_th,'dark');}else if(_th&&_th!=='neo'){document.documentElement.classList.add(_th);}}catch(e){}
   if(document.documentElement.classList.contains('dark'))document.getElementById('dark-toggle').innerText='☀️';
   refreshClassSelects();renderLandingCards();startClock();
   hide('landing-view');hide('schedule-view');hide('proctor-view');document.getElementById('admin-view').style.display='none';
@@ -1776,10 +2553,14 @@ function loadNamesInto(sel,cls,channel,keep,onDone){
   const rid=nextReq(channel);
   if(!cls){sel.disabled=true;sel.innerHTML='<option value="">'+t('optSelectClassFirst')+'</option>';return;}
   // แสดงรายชื่อที่เคยโหลดไว้ในเครื่องทันที แล้วค่อยอัปเดตจากเซิร์ฟเวอร์เบื้องหลัง (เน็ตช้าก็เลือกชื่อได้เลย)
+  if(channel==='names'&&rosterLocked)return null;   // ล็อกรายชื่อ: ไม่โหลดรายชื่อมาแสดง
   const cached=readNamesCache(cls);
   if(cached)fillNameSelect(sel,cached,keep||'');
   else{sel.disabled=true;sel.innerHTML='<option value="">'+t('optLoadingNames')+'</option>';}
-  callAPI('getStudentsForClass',{className:cls}).then(function(res){
+  const q={className:cls};
+  if(currentSession&&(currentSession.role==='teacher'||currentSession.role==='proctor'))q.password=currentSession.password;   // ครูเห็นรายชื่อแม้ล็อกไว้
+  callAPI('getStudentsForClass',q).then(function(res){
+    if(channel==='names'&&res&&res.locked){applyRosterMode(true);return;}
     const okList=res.success&&res.students&&res.students.length;
     if(okList)writeNamesCache(cls,res.students);   // เก็บไว้เสมอ แม้จะมาช้า
     if(!isLatest(channel,rid))return;   // ระหว่างรอ ผู้ใช้เปลี่ยนห้องไปแล้ว ห้ามเอารายชื่อห้องเก่ามาทับ
@@ -1799,6 +2580,7 @@ function onLoginClassChange(){
   loadNamesInto(document.getElementById('login-name'),document.getElementById('login-class').value,'names');
 }
 function renderLoginQuickAccess(){
+  if(rosterLocked)return;
   try{
     const raw=localStorage.getItem('lastLogin');if(!raw)return;
     const{className,token,label}=JSON.parse(raw);if(!className||!token||!label)return;
@@ -1832,15 +2614,17 @@ function studentLogin(){
   const token=nameSel.value;
   const label=nameSel.options[nameSel.selectedIndex]?nameSel.options[nameSel.selectedIndex].text:'';
   const pw=document.getElementById('login-student-password').value.trim();
-  if(!cls||!token){Swal.fire(t('warnTitle'),t('warnClassName'),'warning');return;}
+  const locked=rosterLocked;
+  if(locked&&!cls){Swal.fire(t('warnTitle'),t('warnClassOnly'),'warning');return;}
+  if(!locked&&(!cls||!token)){Swal.fire(t('warnTitle'),t('warnClassName'),'warning');return;}
   if(!pw){Swal.fire(t('warnTitle'),t('warnPw'),'warning');return;}
   Swal.fire({title:t('verifying'),allowOutsideClick:false,didOpen:()=>Swal.showLoading()});
-  callAPI('verifyStudentLogin',{className:cls,studentToken:token,password:pw,deviceId:getDeviceId()}).then(function(res){
+  callAPI('verifyStudentLogin',{className:cls,studentToken:locked?'':token,password:pw,deviceId:getDeviceId()}).then(function(res){
     Swal.close();
     if(res.success){
       currentSession={role:'student',className:cls,name:res.studentName,token:res.studentToken||token};
       if(Array.isArray(res.schedule)){writeScheduleCache(cls,res.schedule);preloadedSched={cls:cls,exams:res.schedule,at:Date.now()};}
-      try{localStorage.setItem('lastLogin',JSON.stringify({className:cls,token:res.studentToken||token,label:label}));}catch(e){}
+      if(!locked){try{localStorage.setItem('lastLogin',JSON.stringify({className:cls,token:res.studentToken||token,label:label}));}catch(e){}}
       document.getElementById('login-student-password').value='';
       hide('login-view');updateHeaderAuthUI();
       const cd=classData.find(c=>c.cls===cls);
@@ -2777,25 +3561,17 @@ function switchAdminTab(tab){
   switchAdminTabUI(tab);
   if(tab==='list')loadAdminData();
   if(tab==='announce'){buildAnnounceClassGrid();loadAnnouncementsAdminList();}
-  if(tab==='settings'){loadPortalImageSettings();loadClassSessions();}
+  if(tab==='rights'){rebuildRightsClassSelect();loadStudentRights();}
+  if(tab==='settings'){fillSiteForm(SITE);renderRosterToggle();loadPortalImageSettings();loadClassSessions();}
 }
 // เปลี่ยนแค่หน้าตาแท็บ ไม่โหลดข้อมูล (ใช้ตอนเข้าสู่ระบบที่ได้ข้อมูลมาพร้อมแล้ว)
 function switchAdminTabUI(tab){
-  document.getElementById('admin-tab-list').style.display=tab==='list'?'':'none';
-  document.getElementById('admin-tab-add').style.display=tab==='add'?'':'none';
-  document.getElementById('admin-tab-announce').style.display=tab==='announce'?'':'none';
-  document.getElementById('admin-tab-settings').style.display=tab==='settings'?'':'none';
-  document.getElementById('btn-tab-list').classList.toggle('active',tab==='list');
-  document.getElementById('btn-tab-add').classList.toggle('active',tab==='add');
-  document.getElementById('btn-tab-announce').classList.toggle('active',tab==='announce');
-  document.getElementById('btn-tab-settings').classList.toggle('active',tab==='settings');
-  const mL=document.getElementById('m-btn-tab-list'),mA=document.getElementById('m-btn-tab-add'),mN=document.getElementById('m-btn-tab-announce'),mS=document.getElementById('m-btn-tab-settings');
-  mL.className='nb-btn '+(tab==='list'?'nb-btn-main':'nb-btn-white');
-  mA.className='nb-btn '+(tab==='add'?'nb-btn-main':'nb-btn-white');
-  mN.className='nb-btn '+(tab==='announce'?'nb-btn-main':'nb-btn-white');
-  mS.className='nb-btn '+(tab==='settings'?'nb-btn-main':'nb-btn-white');
-  const _mcss='flex:0 0 auto;font-size:12px;padding:8px 14px;white-space:nowrap;';
-  mL.style.cssText=_mcss;mA.style.cssText=_mcss;mN.style.cssText=_mcss;mS.style.cssText=_mcss;
+  ['list','add','announce','rights','settings'].forEach(function(k){
+    const pane=document.getElementById('admin-tab-'+k);if(pane)pane.style.display=tab===k?'':'none';
+    const b=document.getElementById('btn-tab-'+k);if(b)b.classList.toggle('active',tab===k);
+    const m=document.getElementById('m-btn-tab-'+k);
+    if(m){m.className='nb-btn '+(tab===k?'nb-btn-main':'nb-btn-white');m.style.cssText='flex:0 0 auto;font-size:12px;padding:8px 14px;white-space:nowrap;';}
+  });
 }
 
 function loadClassSessions(){
@@ -2867,7 +3643,10 @@ function applyPortalImages(s){
 function loadPortalImages(){
   lastWarm=Date.now();   // คำขอนี้ปลุกเซิร์ฟเวอร์ไปในตัวแล้ว
   callAPI('getSettings').then(function(res){
-    if(res&&res.success)applyPortalImages(res.settings);
+    if(!res||!res.success)return;
+    applyPortalImages(res.settings);
+    const next={};SITE_KEYS.forEach(function(k){next[k]=res.settings[k]==null?SITE_DEFAULT[k]:String(res.settings[k]);});
+    if(JSON.stringify(next)!==JSON.stringify(SITE))applySiteConfig(next);
   }).catch(function(){});
 }
 function previewPortalImage(which){
@@ -2899,6 +3678,9 @@ function loadPortalImageSettings(){
     });
     previewPortalImage('hero');previewPortalImage('login');previewPortalImage('mobile');
     applyPortalImages(res.settings);
+    const next={};SITE_KEYS.forEach(function(k){next[k]=res.settings[k]==null?SITE_DEFAULT[k]:String(res.settings[k]);});
+    if(JSON.stringify(next)!==JSON.stringify(SITE))applySiteConfig(next);
+    fillSiteForm(SITE);
   }).catch(function(){});
 }
 function collectPortalImages(){
@@ -2938,7 +3720,7 @@ function clearAllCaches(){
 }
 
 /* ── AUDIT LOG ── */
-const AUDIT_ACTION_KEYS={add:'actAdd',edit:'actEdit',delete:'actDelete',broadcast:'actBroadcast',unlock:'actUnlock',duplicate:'actDuplicate',settings:'actSettings',announce:'actAnnounce',delete_announce:'actDeleteAnnounce',makeup:'actMakeup'};
+const AUDIT_ACTION_KEYS={add:'actAdd',edit:'actEdit',delete:'actDelete',broadcast:'actBroadcast',unlock:'actUnlock',duplicate:'actDuplicate',settings:'actSettings',announce:'actAnnounce',delete_announce:'actDeleteAnnounce',makeup:'actMakeup',delete_all:'actDeleteAll',block:'actBlock',unblock:'actUnblock',import:'actImport'};
 function viewAuditLog(){
   Swal.fire({
     title:t('auditTitle'),width:Math.min(560,window.innerWidth-24),
